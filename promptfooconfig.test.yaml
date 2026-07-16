@@ -1,0 +1,51 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+- id: openai:chat:qwen3.5-ocr
+  label: qwen3.5-ocr
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+tests:
+- description: config_parser
+  vars:
+    statement: |
+      实现一个函数 parse_config(lines: list[str]) -> list[dict[str, str]]，解析配置文件行列表。每行可为空行、注释（以#开头）或配置条目。配置条目格式为 section.key=value，其中 section 和 key 不能为空字符串，value 可以为空。解析时忽略空行和注释行；对有效行，先用'='分割左边和值，再对左边用第一个'.'分割 section 和 key；所有部分需 strip 前后空格。如果有重复的 (section, key)，后面的值覆盖前面的。最终结果按 section 字典序升序，相同 section 按 key 字典序升序，每个条目表示为字典 {"section": section, "key": key, "value": value}。
+    input_desc: 'lines: 字符串列表，每行代表配置文件的一行。'
+    output_desc: 列表，每个元素为字典，包含 section、key、value 三个键，按指定顺序排序。
+    public_examples: |
+      输入：{"lines":["db.host=localhost","db.port=3306","# comment","","app.name=myapp"]}
+      输出：[{"section":"app","key":"name","value":"myapp"},{"section":"db","key":"host","value":"localhost"},{"section":"db","key":"port","value":"3306"}]
+
+      输入：{"lines":["a.b=1","a.b=2"]}
+      输出：[{"section":"a","key":"b","value":"2"}]
+    signature: 'def parse_config(lines: list[str]) -> list[dict[str, str]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: candidates/config_parser.json
+      timeout: 2

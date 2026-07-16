@@ -1,0 +1,76 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen-coder-turbo
+  label: qwen-coder-turbo
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+tests:
+- description: timestamp_batch_locker_state
+  vars:
+    statement: |
+      实现函数 simulate_lockers(events)，模拟一组柜位的占用状态。events 是若干条操作，每条操作为 [time, locker, user, action]，其中 time 是整数时间戳，locker 和 user 是非空字符串，action 只可能是 "take"、"drop"、"bump" 或其他字符串。所有柜位初始为空，所有用户初始不占用任何柜位；只需要统计在 events 中出现过的柜位。必须按 time 从小到大处理；同一 time 内的所有操作必须先基于该时刻开始前的统一快照判断是否有资格，不能按输入顺序即时修改。资格规则：take 有资格当且仅当快照中该 locker 为空且该 user 在快照中没有占用任何柜位；drop 有资格当且仅当快照中该 locker 正由该 user 占用；bump 有资格当且仅当快照中该 locker 被其他 user 占用且该 user 在快照中没有占用任何柜位；其他 action 永远无效。某一时刻判定完资格后按批量规则结算：先结算所有有资格的 drop，使对应柜位变为空；再结算有资格的 bump，按 locker 分组，每个 locker 最多成功一个 bump，胜者为 user 字典序最小者，若 user 相同则取原输入下标最小者，成功后该 locker 的持有人变为胜者；最后结算有资格的 take，按 locker 分组，每个 locker 最多成功一个 take，胜者同样为 user 字典序最小者，若 user 相同则取原输入下标最小者，成功后该 locker 的持有人变为胜者。注意 take 的资格仍取决于该时刻开始前快照，因此同一时刻刚被 drop 腾出的柜位不能被 take；同一时刻刚被 bump 抢到柜位的用户也不影响本时刻其他操作的资格。输出必须确定：返回最终非空柜位和全部出现过柜位的摘要，柜位名按字典序排序。
+    input_desc: events：操作列表；每条操作是长度为 4 的列表 [time, locker, user, action]。time 为整数，locker/user/action 为字符串。
+    output_desc: 返回 dict，包含 occupied 和 summary 两个键。occupied 是最终仍被占用的柜位到持有人字符串的映射，只包含非空柜位，按柜位名升序插入；summary 是列表，每项为 [locker,
+      holder]，覆盖所有在输入中出现过的柜位并按柜位名升序排列，空柜位的 holder 为 null。
+    public_examples: |
+      输入：{"events":[[1,"A","tom","take"],[2,"A","tom","drop"],[2,"A","ann","take"],[3,"A","ann","take"]]}
+      输出：{"occupied":{"A":"ann"},"summary":[["A","ann"]]}
+
+      输入：{"events":[[5,"B","bob","take"],[5,"B","amy","take"],[6,"B","zoe","bump"],[6,"B","amy","bump"],[7,"C","bob","take"]]}
+      输出：{"occupied":{"B":"zoe","C":"bob"},"summary":[["B","zoe"],["C","bob"]]}
+    signature: 'def simulate_lockers(events: list[list]) -> dict:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: candidates/timestamp_batch_locker_state.enriched_smoke.json
+      timeout: 2
+      wallTimeout: 60

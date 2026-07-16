@@ -1,0 +1,350 @@
+{
+  "source_problem": "candidates\\timestamp_batch_locker_state.json",
+  "raw_output": "{\n  \"target_weaknesses\": [\n    \"same_time_snapshot_vs_sequential_update\",\n    \"batch_resolution_order_drop_bump_take\",\n    \"lexicographic_tie_breaking_with_input_index\",\n    \"user_global_single_locker_constraint\",\n    \"invalid_action_and_empty_input_handling\"\n  ],\n  \"coverage_notes\": [\n    \"覆盖空事件、单时刻批量快照、同柜位多 take/bump 冲突、同用户跨柜位资格限制\",\n    \"覆盖同一时刻 drop 后不能立刻 take、drop 后仍不影响本时刻 bump 资格、无效 action 不改变状态\",\n    \"覆盖柜位名排序、重复操作、同 user 重复候选按原输入下标稳定决胜\"\n  ],\n  \"public_tests\": [\n    {\n      \"id\": \"p-0\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            1,\n            \"A\",\n            \"tom\",\n            \"take\"\n          ],\n          [\n            2,\n            \"A\",\n            \"tom\",\n            \"drop\"\n          ],\n          [\n            2,\n            \"A\",\n            \"ann\",\n            \"take\"\n          ],\n          [\n            3,\n            \"A\",\n            \"ann\",\n            \"take\"\n          ]\n        ]\n      }\n    },\n    {\n      \"id\": \"p-1\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            5,\n            \"B\",\n            \"bob\",\n            \"take\"\n          ],\n          [\n            5,\n            \"B\",\n            \"amy\",\n            \"take\"\n          ],\n          [\n            6,\n            \"B\",\n            \"zoe\",\n            \"bump\"\n          ],\n          [\n            6,\n            \"B\",\n            \"amy\",\n            \"bump\"\n          ],\n          [\n            7,\n            \"A\",\n            \"bob\",\n            \"take\"\n          ]\n        ]\n      }\n    }\n  ],\n  \"hidden_tests\": [\n    {\n      \"id\": \"a-0\",\n      \"kwargs\": {\n        \"events\": []\n      }\n    },\n    {\n      \"id\": \"a-1\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            0,\n            \"L2\",\n            \"sam\",\n            \"take\"\n          ],\n          [\n            0,\n            \"L1\",\n            \"sam\",\n            \"take\"\n          ],\n          [\n            0,\n            \"L3\",\n            \"sam\",\n            \"take\"\n          ],\n          [\n            1,\n            \"L2\",\n            \"sam\",\n            \"drop\"\n          ],\n          [\n            1,\n            \"L1\",\n            \"sam\",\n            \"take\"\n          ]\n        ]\n      }\n    },\n    {\n      \"id\": \"a-2\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            1,\n            \"K\",\n            \"mike\",\n            \"take\"\n          ],\n          [\n            2,\n            \"K\",\n            \"zoe\",\n            \"bump\"\n          ],\n          [\n            2,\n            \"K\",\n            \"anna\",\n            \"bump\"\n          ],\n          [\n            2,\n            \"K\",\n            \"anna\",\n            \"bump\"\n          ],\n          [\n            2,\n            \"K\",\n            \"aaron\",\n            \"bump\"\n          ],\n          [\n            3,\n            \"K\",\n            \"mike\",\n            \"bump\"\n          ]\n        ]\n      }\n    },\n    {\n      \"id\": \"a-3\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            1,\n            \"A\",\n            \"u1\",\n            \"take\"\n          ],\n          [\n            1,\n            \"B\",\n            \"u2\",\n            \"take\"\n          ],\n          [\n            2,\n            \"A\",\n            \"u1\",\n            \"drop\"\n          ],\n          [\n            2,\n            \"A\",\n            \"u3\",\n            \"take\"\n          ],\n          [\n            2,\n            \"B\",\n            \"u1\",\n            \"bump\"\n          ],\n          [\n            3,\n            \"A\",\n            \"u3\",\n            \"take\"\n          ],\n          [\n            3,\n            \"B\",\n            \"u1\",\n            \"bump\"\n          ]\n        ]\n      }\n    },\n    {\n      \"id\": \"a-4\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            -2,\n            \"z\",\n            \"x\",\n            \"take\"\n          ],\n          [\n            -2,\n            \"a\",\n            \"y\",\n            \"hold\"\n          ],\n          [\n            -1,\n            \"a\",\n            \"y\",\n            \"take\"\n          ],\n          [\n            0,\n            \"z\",\n            \"x\",\n            \"noop\"\n          ],\n          [\n            0,\n            \"a\",\n            \"x\",\n            \"bump\"\n          ],\n          [\n            0,\n            \"z\",\n            \"y\",\n            \"bump\"\n          ],\n          [\n            1,\n            \"a\",\n            \"y\",\n            \"drop\"\n          ],\n          [\n            1,\n            \"z\",\n            \"x\",\n            \"drop\"\n          ]\n        ]\n      }\n    },\n    {\n      \"id\": \"a-5\",\n      \"kwargs\": {\n        \"events\": [\n          [\n            3,\n            \"M\",\n            \"c\",\n            \"take\"\n          ],\n          [\n            3,\n            \"N\",\n            \"b\",\n            \"take\"\n          ],\n          [\n            4,\n            \"M\",\n            \"a\",\n            \"bump\"\n          ],\n          [\n            4,\n            \"N\",\n            \"a\",\n            \"bump\"\n          ],\n          [\n            4,\n            \"M\",\n            \"b\",\n            \"bump\"\n          ],\n          [\n            4,\n            \"N\",\n            \"c\",\n            \"bump\"\n          ],\n          [\n            5,\n            \"M\",\n            \"a\",\n            \"drop\"\n          ],\n          [\n            5,\n            \"N\",\n            \"a\",\n            \"take\"\n          ],\n          [\n            5,\n            \"M\",\n            \"d\",\n            \"take\"\n          ],\n          [\n            6,\n            \"M\",\n            \"d\",\n            \"take\"\n          ]\n        ]\n      }\n    }\n  ]\n}",
+  "generated": {
+    "target_weaknesses": [
+      "same_time_snapshot_vs_sequential_update",
+      "batch_resolution_order_drop_bump_take",
+      "lexicographic_tie_breaking_with_input_index",
+      "user_global_single_locker_constraint",
+      "invalid_action_and_empty_input_handling"
+    ],
+    "coverage_notes": [
+      "覆盖空事件、单时刻批量快照、同柜位多 take/bump 冲突、同用户跨柜位资格限制",
+      "覆盖同一时刻 drop 后不能立刻 take、drop 后仍不影响本时刻 bump 资格、无效 action 不改变状态",
+      "覆盖柜位名排序、重复操作、同 user 重复候选按原输入下标稳定决胜"
+    ],
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "A",
+              "tom",
+              "take"
+            ],
+            [
+              2,
+              "A",
+              "tom",
+              "drop"
+            ],
+            [
+              2,
+              "A",
+              "ann",
+              "take"
+            ],
+            [
+              3,
+              "A",
+              "ann",
+              "take"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "events": [
+            [
+              5,
+              "B",
+              "bob",
+              "take"
+            ],
+            [
+              5,
+              "B",
+              "amy",
+              "take"
+            ],
+            [
+              6,
+              "B",
+              "zoe",
+              "bump"
+            ],
+            [
+              6,
+              "B",
+              "amy",
+              "bump"
+            ],
+            [
+              7,
+              "A",
+              "bob",
+              "take"
+            ]
+          ]
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "events": []
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "events": [
+            [
+              0,
+              "L2",
+              "sam",
+              "take"
+            ],
+            [
+              0,
+              "L1",
+              "sam",
+              "take"
+            ],
+            [
+              0,
+              "L3",
+              "sam",
+              "take"
+            ],
+            [
+              1,
+              "L2",
+              "sam",
+              "drop"
+            ],
+            [
+              1,
+              "L1",
+              "sam",
+              "take"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "K",
+              "mike",
+              "take"
+            ],
+            [
+              2,
+              "K",
+              "zoe",
+              "bump"
+            ],
+            [
+              2,
+              "K",
+              "anna",
+              "bump"
+            ],
+            [
+              2,
+              "K",
+              "anna",
+              "bump"
+            ],
+            [
+              2,
+              "K",
+              "aaron",
+              "bump"
+            ],
+            [
+              3,
+              "K",
+              "mike",
+              "bump"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "A",
+              "u1",
+              "take"
+            ],
+            [
+              1,
+              "B",
+              "u2",
+              "take"
+            ],
+            [
+              2,
+              "A",
+              "u1",
+              "drop"
+            ],
+            [
+              2,
+              "A",
+              "u3",
+              "take"
+            ],
+            [
+              2,
+              "B",
+              "u1",
+              "bump"
+            ],
+            [
+              3,
+              "A",
+              "u3",
+              "take"
+            ],
+            [
+              3,
+              "B",
+              "u1",
+              "bump"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "events": [
+            [
+              -2,
+              "z",
+              "x",
+              "take"
+            ],
+            [
+              -2,
+              "a",
+              "y",
+              "hold"
+            ],
+            [
+              -1,
+              "a",
+              "y",
+              "take"
+            ],
+            [
+              0,
+              "z",
+              "x",
+              "noop"
+            ],
+            [
+              0,
+              "a",
+              "x",
+              "bump"
+            ],
+            [
+              0,
+              "z",
+              "y",
+              "bump"
+            ],
+            [
+              1,
+              "a",
+              "y",
+              "drop"
+            ],
+            [
+              1,
+              "z",
+              "x",
+              "drop"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-5",
+        "kwargs": {
+          "events": [
+            [
+              3,
+              "M",
+              "c",
+              "take"
+            ],
+            [
+              3,
+              "N",
+              "b",
+              "take"
+            ],
+            [
+              4,
+              "M",
+              "a",
+              "bump"
+            ],
+            [
+              4,
+              "N",
+              "a",
+              "bump"
+            ],
+            [
+              4,
+              "M",
+              "b",
+              "bump"
+            ],
+            [
+              4,
+              "N",
+              "c",
+              "bump"
+            ],
+            [
+              5,
+              "M",
+              "a",
+              "drop"
+            ],
+            [
+              5,
+              "N",
+              "a",
+              "take"
+            ],
+            [
+              5,
+              "M",
+              "d",
+              "take"
+            ],
+            [
+              6,
+              "M",
+              "d",
+              "take"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "enriched_problem": null,
+  "meta": null,
+  "error": "ValueError: hidden_tests must contain exactly 5 cases, got 6"
+}

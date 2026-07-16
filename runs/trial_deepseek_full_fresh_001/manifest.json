@@ -1,0 +1,12 @@
+{
+  "run_id": "trial_deepseek_full_fresh_001",
+  "created_at": "20260715_195842",
+  "ideas": ".\\ideas\\seed_ideas.jsonl",
+  "generator_base_url": "https://api.deepseek.com",
+  "generator_model": "deepseek-v4-flash",
+  "cycles": 1,
+  "attempts": 3,
+  "max_valid": 1,
+  "target_models": "deepseek-v4-flash,qwen3.7-plus",
+  "eval_repeats": 1
+}

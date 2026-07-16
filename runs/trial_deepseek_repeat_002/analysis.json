@@ -1,0 +1,110 @@
+{
+  "eval_ids": [
+    "eval-5Qy-2026-07-15T11:58:15",
+    "eval-zc0-2026-07-15T11:58:21"
+  ],
+  "total_problems": 1,
+  "submission_ready_count": 0,
+  "total_provider_labels": 3,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus"
+  ],
+  "problems": [
+    {
+      "problem": "multi_field_stable_sort",
+      "num_evals": 2,
+      "num_providers": 6,
+      "effective_provider_count": 6,
+      "unique_models": 3,
+      "pass_count": 4,
+      "fail_count": 2,
+      "fail_rate": 0.3333,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus"
+      ],
+      "target_provider_count": 4,
+      "target_fail_count": 0,
+      "target_fail_rate": 0.0,
+      "weak_provider_count": 2,
+      "weak_fail_count": 2,
+      "weak_fail_rate": 1.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 1.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "passed": 4,
+        "wrong_output": 2
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-5Qy-2026-07-15T11:58:15",
+        "eval-zc0-2026-07-15T11:58:21"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-5Qy-2026-07-15T11:58:15"
+        },
+        {
+          "label": "qwen3.5-ocr",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: expected [[\"a\",\"\"],[\"a\",\"1\"],[\"b\",\"2\"]] got null; p-1: expected [[\"a\"],[\"a\",\"b\"],[\"c\"]] got null; a-0: expected [] got null; a-1: expected [[\"\"],[\"\"],[\"a\"]] got null",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-5Qy-2026-07-15T11:58:15"
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-5Qy-2026-07-15T11:58:15"
+        },
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-zc0-2026-07-15T11:58:21"
+        },
+        {
+          "label": "qwen3.5-ocr",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: expected [[\"a\",\"\"],[\"a\",\"1\"],[\"b\",\"2\"]] got null; p-1: expected [[\"a\"],[\"a\",\"b\"],[\"c\"]] got null; a-0: expected [] got null; a-1: expected [[\"\"],[\"\"],[\"a\"]] got null",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-zc0-2026-07-15T11:58:21"
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-zc0-2026-07-15T11:58:21"
+        }
+      ]
+    }
+  ]
+}

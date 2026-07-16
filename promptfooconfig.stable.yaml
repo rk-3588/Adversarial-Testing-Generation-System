@@ -1,0 +1,55 @@
+description: Generated candidate evaluation
+
+prompts:
+  - file://prompts/solve_problem.txt
+
+providers:
+  - id: openai:chat:deepseek-v4-flash
+    label: deepseek-v4-flash
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+  - id: openai:chat:qwen3.7-plus
+    label: qwen3.7-plus
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+  - id: openai:chat:qwen3.5-ocr
+    label: qwen3.5-ocr
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+
+tests:
+  - description: stable_multi_field_sort
+    vars:
+      statement: |
+        编写函数 sort_records(records, key_index, reverse)，对记录列表进行稳定排序。records 是一个列表的列表，每个子列表表示一条记录，元素均为字符串。key_index 是排序依据的字段索引（从0开始）。reverse 为布尔值，True 表示降序，False 表示升序。排序规则：1）空字符串视为最小值；2）非空字符串忽略大小写进行比较（即不区分大小写）；3）如果排序键相同，则保持它们在原列表中的相对顺序（稳定排序）。返回排序后的新列表。
+      input_desc: "records: list[list[str]], 每条记录长度相同; key_index: int, 排序字段索引; reverse: bool, 是否降序"
+      output_desc: "list[list[str]], 排序后的记录列表"
+      public_examples: |
+        输入：{"records":[["a","b"],["","c"],["A","d"]],"key_index":0,"reverse":false}
+        输出：[["","c"],["a","b"],["A","d"]]
+
+        输入：{"records":[["b","x"],["a","y"],["c","z"]],"key_index":0,"reverse":true}
+        输出：[["c","z"],["b","x"],["a","y"]]
+
+      signature: "def sort_records(records: list[list[str]], key_index: int, reverse: bool) -> list[list[str]]:"
+    assert:
+      - type: javascript
+        value: file://assertions/judge_code.js
+        config:
+          problemPath: candidates/stable_multi_field_sort.json
+          timeout: 2

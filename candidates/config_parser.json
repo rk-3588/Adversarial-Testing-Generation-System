@@ -1,0 +1,141 @@
+{
+  "id": "config_parser",
+  "title": "配置解析器",
+  "statement": "实现一个函数 parse_config(lines: list[str]) -> list[dict[str, str]]，解析配置文件行列表。每行可为空行、注释（以#开头）或配置条目。配置条目格式为 section.key=value，其中 section 和 key 不能为空字符串，value 可以为空。解析时忽略空行和注释行；对有效行，先用'='分割左边和值，再对左边用第一个'.'分割 section 和 key；所有部分需 strip 前后空格。如果有重复的 (section, key)，后面的值覆盖前面的。最终结果按 section 字典序升序，相同 section 按 key 字典序升序，每个条目表示为字典 {\"section\": section, \"key\": key, \"value\": value}。",
+  "input_desc": "lines: 字符串列表，每行代表配置文件的一行。",
+  "output_desc": "列表，每个元素为字典，包含 section、key、value 三个键，按指定顺序排序。",
+  "signature": "def parse_config(lines: list[str]) -> list[dict[str, str]]:",
+  "forbidden": [],
+  "reference_solution": "def parse_config(lines: list[str]) -> list[dict[str, str]]:\n    config = {}\n    for line in lines:\n        stripped = line.strip()\n        if not stripped or stripped.startswith('#'):\n            continue\n        if '=' not in stripped:\n            continue\n        left, value = stripped.split('=', 1)\n        left = left.strip()\n        value = value.strip()\n        if '.' not in left:\n            continue\n        section, key = left.split('.', 1)\n        section = section.strip()\n        key = key.strip()\n        if not section or not key:\n            continue\n        config[(section, key)] = value\n    result = []\n    for (section, key) in sorted(config.keys(), key=lambda k: (k[0], k[1])):\n        result.append({\"section\": section, \"key\": key, \"value\": config[(section, key)]})\n    return result",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "lines": [
+          "db.host=localhost",
+          "db.port=3306",
+          "# comment",
+          "",
+          "app.name=myapp"
+        ]
+      },
+      "expected": [
+        {
+          "section": "app",
+          "key": "name",
+          "value": "myapp"
+        },
+        {
+          "section": "db",
+          "key": "host",
+          "value": "localhost"
+        },
+        {
+          "section": "db",
+          "key": "port",
+          "value": "3306"
+        }
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "lines": [
+          "a.b=1",
+          "a.b=2"
+        ]
+      },
+      "expected": [
+        {
+          "section": "a",
+          "key": "b",
+          "value": "2"
+        }
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "lines": [
+          " x.y = value with spaces ",
+          "x.y=another"
+        ]
+      },
+      "expected": [
+        {
+          "section": "x",
+          "key": "y",
+          "value": "another"
+        }
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "lines": [
+          "=no",
+          "no=",
+          "a.b=valid"
+        ]
+      },
+      "expected": [
+        {
+          "section": "a",
+          "key": "b",
+          "value": "valid"
+        }
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "lines": [
+          "a.b.c=value",
+          "a.b=other"
+        ]
+      },
+      "expected": [
+        {
+          "section": "a",
+          "key": "b",
+          "value": "other"
+        },
+        {
+          "section": "a",
+          "key": "b.c",
+          "value": "value"
+        }
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "lines": [
+          "a.B=1",
+          "a.b=2"
+        ]
+      },
+      "expected": [
+        {
+          "section": "a",
+          "key": "B",
+          "value": "1"
+        },
+        {
+          "section": "a",
+          "key": "b",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "lines": []
+      },
+      "expected": []
+    }
+  ]
+}

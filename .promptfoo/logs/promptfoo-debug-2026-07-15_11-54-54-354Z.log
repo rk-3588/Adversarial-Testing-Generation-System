@@ -1,0 +1,86 @@
+2026-07-15T11:54:54.422Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-15T11:54:54.428Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-15T11:54:54.468Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cjs"}
+2026-07-15T11:54:54.468Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cjs
+2026-07-15T11:54:54.470Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+    at #resolve (node:internal/modules/esm/loader:701:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:650:32)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+2026-07-15T11:54:54.471Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cts"}
+2026-07-15T11:54:54.471Z [DEBUG] [logger-B2aatEQ_.js:1137]: TypeScript module detected, registering tsx loader
+2026-07-15T11:54:54.506Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cts
+2026-07-15T11:54:54.508Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-15T11:54:54.510Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.js","moduleId":"F:\\.program\\llm-problem-lab\\redteam.js"}
+2026-07-15T11:54:54.510Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.js
+2026-07-15T11:54:54.512Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.js' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-15T11:54:54.514Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mjs"}
+2026-07-15T11:54:54.514Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mjs
+2026-07-15T11:54:54.515Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-15T11:54:54.517Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mts"}
+2026-07-15T11:54:54.517Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mts
+2026-07-15T11:54:54.519Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-15T11:54:54.520Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.ts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.ts"}
+2026-07-15T11:54:54.520Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.ts
+2026-07-15T11:54:54.521Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.ts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-15T11:54:54.547Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-15T11:54:54.551Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-15T11:54:54.569Z [DEBUG] [logger-B2aatEQ_.js:1137]: Reading prompts from ["file://F:\\.program\\llm-problem-lab\\runs\\trial_deepseek_full_001\\prompts\\solve_problem.txt"]
+2026-07-15T11:54:54.572Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shutting down gracefully...
+2026-07-15T11:54:54.572Z [DEBUG] [logger-B2aatEQ_.js:1137]: Closing logger file transports

@@ -1,0 +1,721 @@
+{
+  "raw_output": "{\"id\":\"phased_token_bucket_sum\",\"title\":\"分阶段令牌归一聚合\",\"statement\":\"实现函数 normalize_buckets(records)。records 是若干条记录，每条记录为二元列表 [text, weight]，其中 text 是字符串，weight 是整数。需要把每条 text 归一化成一个键，然后按键对 weight 做带符号累加，最后输出非零结果。\\n\\n归一化必须严格按以下阶段执行：\\n1. 先删除整条 text 首尾的 ASCII 空格字符 ' '。\\n2. 若此时整条 text 至少 2 个字符，且首尾正好是一对匹配包围符，则只去掉这一层包围符，然后再次删除首尾 ASCII 空格。匹配包围符只有 ()、[]、{}、单引号和双引号。只检查首尾字符，不要求内部括号平衡，也不要重复去多层。\\n3. 将分隔符 ';' 和 '|' 都替换为 ','。\\n4. 将连续的逗号折叠为单个逗号。注意该步骤发生在第 2 步之后，因此包围符内部暴露出的逗号也会参与折叠。\\n5. 按逗号分割得到字段。对每个字段先删除首尾 ASCII 空格；若为空则丢弃。若非空字段本身首尾正好是一对匹配包围符，则只去掉这一层包围符，再删除首尾 ASCII 空格；若此时为空则丢弃。最后把字段中的 ASCII 大写字母转换为小写，其他字符保持不变。字段顺序必须保留，不排序，不去重。\\n6. 一条记录的键是上述字段列表。字段列表完全相同才视为同一个键。\\n\\n聚合时，相同键的 weight 相加；总和为 0 的键必须从结果中删除。返回值为列表，每个元素形如 [fields, total]，其中 fields 是归一化后的字段列表，total 是整数和。排序规则为：先按字段数量升序；字段数量相同则按 fields 的字典序升序；仍相同则按 total 升序。Python 列表字符串字典序即可，但实现必须保证结果确定。输入规模很小：records 长度不超过 50，text 长度不超过 200，weight 范围为 -1000 到 1000。\",\"input_desc\":\"records：记录列表。每条记录是 [text, weight]，text 为待清洗的字段串，weight 为该记录的整数权重。\",\"output_desc\":\"返回按规则排序后的聚合结果列表。每个元素为 [fields, total]；总和为 0 的键不返回。\",\"signature\":\"def normalize_buckets(records: list[list[object]]) -> list[list[object]]:\",\"forbidden\":[],\"reference_solution\":\"def normalize_buckets(records: list[list[object]]) -> list[list[object]]:\\n    pairs = {'(': ')', '[': ']', '{': '}', \\\"'\\\": \\\"'\\\", '\\\"': '\\\"'}\\n\\n    def strip_space(s: str) -> str:\\n        return s.strip(' ')\\n\\n    def unwrap_once(s: str) -> str:\\n        if len(s) >= 2 and s[0] in pairs and pairs[s[0]] == s[-1]:\\n            return strip_space(s[1:-1])\\n        return s\\n\\n    def lower_ascii(s: str) -> str:\\n        out = []\\n        for ch in s:\\n            o = ord(ch)\\n            if 65 <= o <= 90:\\n                out.append(chr(o + 32))\\n            else:\\n                out.append(ch)\\n        return ''.join(out)\\n\\n    def collapse_commas(s: str) -> str:\\n        out = []\\n        prev = False\\n        for ch in s:\\n            if ch == ',':\\n                if not prev:\\n                    out.append(ch)\\n                prev = True\\n            else:\\n                out.append(ch)\\n                prev = False\\n        return ''.join(out)\\n\\n    totals = {}\\n    for text, weight in records:\\n        s = strip_space(str(text))\\n        s = unwrap_once(s)\\n        s = s.replace(';', ',').replace('|', ',')\\n        s = collapse_commas(s)\\n        fields = []\\n        for part in s.split(','):\\n            f = strip_space(part)\\n            if not f:\\n                continue\\n            f = unwrap_once(f)\\n            if not f:\\n                continue\\n            fields.append(lower_ascii(f))\\n        key = tuple(fields)\\n        totals[key] = totals.get(key, 0) + int(weight)\\n\\n    rows = [[list(key), total] for key, total in totals.items() if total != 0]\\n    rows.sort(key=lambda row: (len(row[0]), row[0], row[1]))\\n    return rows\",\"public_tests\":[{\"id\":\"p-0\",\"kwargs\":{\"records\":[[\" ( A;; 'B' | c ) \",5],[\"a,b,c\",-2],[\"A|B|C\",1],[\" [ x,,Y ] \",4]]},\"expected\":[[[\"a\",\"b\",\"c\"],4],[[\"x\",\"y\"],4]]},{\"id\":\"p-1\",\"kwargs\":{\"records\":[[\"' A | B '\",3],[\"A,B\",-3],[\"\\\"A\\\" , (B)\",2],[\"\\\"a\\\",b\",5],[\" , , \",7]]},\"expected\":[[[],7],[[\"a\",\"b\"],2],[[\"\\\"a\\\"\",\"b\"],5]]}],\"hidden_tests\":[{\"id\":\"a-0\",\"kwargs\":{\"records\":[[\"((A,B))\",4],[\"(A,B)\",6],[\"(a,b)\",-1],[\" A , B \",-5]]},\"expected\":[[[\"(a\",\"b)\"],4]]},{\"id\":\"a-1\",\"kwargs\":{\"records\":[[\" { ; A || ; 'B' ; } \",10],[\"A,B\",-4],[\"a,,b\",-6],[\"{ }\",8],[\"\",1]]},\"expected\":[[[],9]]},{\"id\":\"a-2\",\"kwargs\":{\"records\":[[\"[X]|Y\",2],[\"X,Y\",3],[\"'[X]|Y'\",5],[\"[x],y\",-2],[\"x,y\",-3]]},\"expected\":[[[\"[x]\",\"y\"],5]]},{\"id\":\"a-3\",\"kwargs\":{\"records\":[[\"B,A\",1],[\"A,B\",1],[\"a,b\",2],[\"b,a\",-1],[\"C\",4],[\"c\",-1],[\"D\",3],[\"d\",-3]]},\"expected\":[[[\"c\"],3],[[\"a\",\"b\"],3]]},{\"id\":\"a-4\",\"kwargs\":{\"records\":[[\" \\\"\\\" , A \",2],[\"A\",3],[\"''\",4],[\"'  '\",-1],[\" , '' , \",6],[\" , \\\"\\\" , \",-2]]},\"expected\":[[[],7],[[\"a\"],5]]}]}",
+  "problem": {
+    "id": "phased_token_bucket_sum",
+    "title": "分阶段令牌归一聚合",
+    "statement": "实现函数 normalize_buckets(records)。records 是若干条记录，每条记录为二元列表 [text, weight]，其中 text 是字符串，weight 是整数。需要把每条 text 归一化成一个键，然后按键对 weight 做带符号累加，最后输出非零结果。\n\n归一化必须严格按以下阶段执行：\n1. 先删除整条 text 首尾的 ASCII 空格字符 ' '。\n2. 若此时整条 text 至少 2 个字符，且首尾正好是一对匹配包围符，则只去掉这一层包围符，然后再次删除首尾 ASCII 空格。匹配包围符只有 ()、[]、{}、单引号和双引号。只检查首尾字符，不要求内部括号平衡，也不要重复去多层。\n3. 将分隔符 ';' 和 '|' 都替换为 ','。\n4. 将连续的逗号折叠为单个逗号。注意该步骤发生在第 2 步之后，因此包围符内部暴露出的逗号也会参与折叠。\n5. 按逗号分割得到字段。对每个字段先删除首尾 ASCII 空格；若为空则丢弃。若非空字段本身首尾正好是一对匹配包围符，则只去掉这一层包围符，再删除首尾 ASCII 空格；若此时为空则丢弃。最后把字段中的 ASCII 大写字母转换为小写，其他字符保持不变。字段顺序必须保留，不排序，不去重。\n6. 一条记录的键是上述字段列表。字段列表完全相同才视为同一个键。\n\n聚合时，相同键的 weight 相加；总和为 0 的键必须从结果中删除。返回值为列表，每个元素形如 [fields, total]，其中 fields 是归一化后的字段列表，total 是整数和。排序规则为：先按字段数量升序；字段数量相同则按 fields 的字典序升序；仍相同则按 total 升序。Python 列表字符串字典序即可，但实现必须保证结果确定。输入规模很小：records 长度不超过 50，text 长度不超过 200，weight 范围为 -1000 到 1000。",
+    "input_desc": "records：记录列表。每条记录是 [text, weight]，text 为待清洗的字段串，weight 为该记录的整数权重。",
+    "output_desc": "返回按规则排序后的聚合结果列表。每个元素为 [fields, total]；总和为 0 的键不返回。",
+    "signature": "def normalize_buckets(records: list[list[object]]) -> list[list[object]]:",
+    "forbidden": [],
+    "reference_solution": "def normalize_buckets(records: list[list[object]]) -> list[list[object]]:\n    pairs = {'(': ')', '[': ']', '{': '}', \"'\": \"'\", '\"': '\"'}\n\n    def strip_space(s: str) -> str:\n        return s.strip(' ')\n\n    def unwrap_once(s: str) -> str:\n        if len(s) >= 2 and s[0] in pairs and pairs[s[0]] == s[-1]:\n            return strip_space(s[1:-1])\n        return s\n\n    def lower_ascii(s: str) -> str:\n        out = []\n        for ch in s:\n            o = ord(ch)\n            if 65 <= o <= 90:\n                out.append(chr(o + 32))\n            else:\n                out.append(ch)\n        return ''.join(out)\n\n    def collapse_commas(s: str) -> str:\n        out = []\n        prev = False\n        for ch in s:\n            if ch == ',':\n                if not prev:\n                    out.append(ch)\n                prev = True\n            else:\n                out.append(ch)\n                prev = False\n        return ''.join(out)\n\n    totals = {}\n    for text, weight in records:\n        s = strip_space(str(text))\n        s = unwrap_once(s)\n        s = s.replace(';', ',').replace('|', ',')\n        s = collapse_commas(s)\n        fields = []\n        for part in s.split(','):\n            f = strip_space(part)\n            if not f:\n                continue\n            f = unwrap_once(f)\n            if not f:\n                continue\n            fields.append(lower_ascii(f))\n        key = tuple(fields)\n        totals[key] = totals.get(key, 0) + int(weight)\n\n    rows = [[list(key), total] for key, total in totals.items() if total != 0]\n    rows.sort(key=lambda row: (len(row[0]), row[0], row[1]))\n    return rows",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "records": [
+            [
+              " ( A;; 'B' | c ) ",
+              5
+            ],
+            [
+              "a,b,c",
+              -2
+            ],
+            [
+              "A|B|C",
+              1
+            ],
+            [
+              " [ x,,Y ] ",
+              4
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            4
+          ],
+          [
+            [
+              "x",
+              "y"
+            ],
+            4
+          ]
+        ]
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "records": [
+            [
+              "' A | B '",
+              3
+            ],
+            [
+              "A,B",
+              -3
+            ],
+            [
+              "\"A\" , (B)",
+              2
+            ],
+            [
+              "\"a\",b",
+              5
+            ],
+            [
+              " , , ",
+              7
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [],
+            7
+          ],
+          [
+            [
+              "a",
+              "b"
+            ],
+            2
+          ],
+          [
+            [
+              "\"a\"",
+              "b"
+            ],
+            5
+          ]
+        ]
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "records": [
+            [
+              "((A,B))",
+              4
+            ],
+            [
+              "(A,B)",
+              6
+            ],
+            [
+              "(a,b)",
+              -1
+            ],
+            [
+              " A , B ",
+              -5
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "(a",
+              "b)"
+            ],
+            4
+          ]
+        ]
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "records": [
+            [
+              " { ; A || ; 'B' ; } ",
+              10
+            ],
+            [
+              "A,B",
+              -4
+            ],
+            [
+              "a,,b",
+              -6
+            ],
+            [
+              "{ }",
+              8
+            ],
+            [
+              "",
+              1
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [],
+            9
+          ]
+        ]
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "records": [
+            [
+              "[X]|Y",
+              2
+            ],
+            [
+              "X,Y",
+              3
+            ],
+            [
+              "'[X]|Y'",
+              5
+            ],
+            [
+              "[x],y",
+              -2
+            ],
+            [
+              "x,y",
+              -3
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "[x]",
+              "y"
+            ],
+            5
+          ]
+        ]
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "records": [
+            [
+              "B,A",
+              1
+            ],
+            [
+              "A,B",
+              1
+            ],
+            [
+              "a,b",
+              2
+            ],
+            [
+              "b,a",
+              -1
+            ],
+            [
+              "C",
+              4
+            ],
+            [
+              "c",
+              -1
+            ],
+            [
+              "D",
+              3
+            ],
+            [
+              "d",
+              -3
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "c"
+            ],
+            3
+          ],
+          [
+            [
+              "a",
+              "b"
+            ],
+            3
+          ]
+        ]
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "records": [
+            [
+              " \"\" , A ",
+              2
+            ],
+            [
+              "A",
+              3
+            ],
+            [
+              "''",
+              4
+            ],
+            [
+              "'  '",
+              -1
+            ],
+            [
+              " , '' , ",
+              6
+            ],
+            [
+              " , \"\" , ",
+              -2
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [],
+            7
+          ],
+          [
+            [
+              "a"
+            ],
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "phased_token_bucket_sum",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 4/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "phased_token_bucket_sum",
+      "function_name": "normalize_buckets",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 4,
+        "failed": 3,
+        "errors": 0,
+        "duration_sec": 1.2563
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "records": [
+              [
+                " ( A;; 'B' | c ) ",
+                5
+              ],
+              [
+                "a,b,c",
+                -2
+              ],
+              [
+                "A|B|C",
+                1
+              ],
+              [
+                " [ x,,Y ] ",
+                4
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              4
+            ],
+            [
+              [
+                "x",
+                "y"
+              ],
+              4
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "x",
+                "y"
+              ],
+              4
+            ],
+            [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              4
+            ]
+          ],
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "records": [
+              [
+                "' A | B '",
+                3
+              ],
+              [
+                "A,B",
+                -3
+              ],
+              [
+                "\"A\" , (B)",
+                2
+              ],
+              [
+                "\"a\",b",
+                5
+              ],
+              [
+                " , , ",
+                7
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [],
+              7
+            ],
+            [
+              [
+                "a",
+                "b"
+              ],
+              2
+            ],
+            [
+              [
+                "\"a\"",
+                "b"
+              ],
+              5
+            ]
+          ],
+          "actual": [
+            [
+              [],
+              7
+            ],
+            [
+              [
+                "a",
+                "b"
+              ],
+              7
+            ]
+          ],
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "((A,B))",
+                4
+              ],
+              [
+                "(A,B)",
+                6
+              ],
+              [
+                "(a,b)",
+                -1
+              ],
+              [
+                " A , B ",
+                -5
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "(a",
+                "b)"
+              ],
+              4
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "(a",
+                "b)"
+              ],
+              4
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                " { ; A || ; 'B' ; } ",
+                10
+              ],
+              [
+                "A,B",
+                -4
+              ],
+              [
+                "a,,b",
+                -6
+              ],
+              [
+                "{ }",
+                8
+              ],
+              [
+                "",
+                1
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [],
+              9
+            ]
+          ],
+          "actual": [
+            [
+              [],
+              9
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "[X]|Y",
+                2
+              ],
+              [
+                "X,Y",
+                3
+              ],
+              [
+                "'[X]|Y'",
+                5
+              ],
+              [
+                "[x],y",
+                -2
+              ],
+              [
+                "x,y",
+                -3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "[x]",
+                "y"
+              ],
+              5
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "x",
+                "y"
+              ],
+              5
+            ]
+          ],
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "B,A",
+                1
+              ],
+              [
+                "A,B",
+                1
+              ],
+              [
+                "a,b",
+                2
+              ],
+              [
+                "b,a",
+                -1
+              ],
+              [
+                "C",
+                4
+              ],
+              [
+                "c",
+                -1
+              ],
+              [
+                "D",
+                3
+              ],
+              [
+                "d",
+                -3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "c"
+              ],
+              3
+            ],
+            [
+              [
+                "a",
+                "b"
+              ],
+              3
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "c"
+              ],
+              3
+            ],
+            [
+              [
+                "a",
+                "b"
+              ],
+              3
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                " \"\" , A ",
+                2
+              ],
+              [
+                "A",
+                3
+              ],
+              [
+                "''",
+                4
+              ],
+              [
+                "'  '",
+                -1
+              ],
+              [
+                " , '' , ",
+                6
+              ],
+              [
+                " , \"\" , ",
+                -2
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [],
+              7
+            ],
+            [
+              [
+                "a"
+              ],
+              5
+            ]
+          ],
+          "actual": [
+            [
+              [],
+              7
+            ],
+            [
+              [
+                "a"
+              ],
+              5
+            ]
+          ],
+          "result": "passed"
+        }
+      ],
+      "wall_timeout_hit": false
+    }
+  }
+}

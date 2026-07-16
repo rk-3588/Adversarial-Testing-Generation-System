@@ -1,0 +1,225 @@
+{
+  "raw_output": "{\n  \"id\": \"string_parser_with_stable_sorting\",\n  \"title\": \"字符串解析与稳定排序\",\n  \"statement\": \"给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...，其中键和值可能包含转义字符（反斜杠）。请将该字符串解析为字典，并按照以下规则排序：1. 键的原始顺序（未转义前）作为主要排序依据；2. 若键相同，则按值的原始顺序（未转义前）作为次要排序依据。注意：如果某个键出现多次，则保留第一个出现的键值对，其他重复键值对应被忽略。\",\n  \"input_desc\": \"输入是一个字符串，例如 'key1=value1,key2=value2' 或 'key\\\\=value=value1,key2=value2'。\",\n  \"output_desc\": \"返回一个字典，其键值对按照原始顺序排序，且重复键只保留第一个。\",\n  \"signature\": \"def parse_and_sort_kv_pairs(kv_str: str) -> dict[str, str]:\",\n  \"forbidden\": [],\n  \"reference_solution\": \"def parse_and_sort_kv_pairs(kv_str: str) -> dict[str, str]:\\n    pairs = kv_str.split(',')</s>\\n    result = {}\\n    for pair in pairs:\\n        if not pair:\\n            continue\\n        key_value = pair.split('=', 1)\\n        if len(key_value) < 2:\\n            continue\\n        key, value = key_value\\n        # 反斜杠转义处理\\n        key = key.replace(r'\\\\', r'\\\\\\\\')\\n        value = value.replace(r'\\\\', r'\\\\\\\\')\\n        # 防止重复键\\n        if key not in result:\\n            result[key] = value\\n    # 按照原始顺序排序\\n    sorted_items = sorted(result.items(), key=lambda x: (x[0], x[1]))\\n    return dict(sorted_items)\",\n  \"public_tests\": [\n    {\"id\": \"p-0\", \"kwargs\": {\"kv_str\": \"a=1,b=2\"}, \"expected\": {\"a\": \"1\", \"b\": \"2\"}},\n    {\"id\": \"p-1\", \"kwargs\": {\"kv_str\": \"key\\\\=value=value1,key2=value2\"}, \"expected\": {\"key\\\\=value\": \"value1\", \"key2\": \"value2\"}}\n  ],\n  \"hidden_tests\": [\n    {\"id\": \"a-0\", \"kwargs\": {\"kv_str\": \"key\\\\=value=value2,key2=value2\"}, \"expected\": {\"key\\\\=value\": \"value2\", \"key2\": \"value2\"}},\n    {\"id\": \"a-1\", \"kwargs\": {\"kv_str\": \"a=1,a=2,b=1\"}, \"expected\": {\"a\": \"1\", \"b\": \"1\"}},\n    {\"id\": \"a-2\", \"kwargs\": {\"kv_str\": \"a=2,b=1,a=1\"}, \"expected\": {\"a\": \"2\", \"b\": \"1\"}},\n    {\"id\": \"a-3\", \"kwargs\": {\"kv_str\": \"key\\\\=value=value1,key\\\\=value=value2\"}, \"expected\": {\"key\\\\=value\": \"value1\"}},\n    {\"id\": \"a-4\", \"kwargs\": {\"kv_str\": \"\\\\=empty=another,a=1\"}, \"expected\": {\"\\\\=empty\": \"another\", \"a\": \"1\"}}\n  ]\n}",
+  "problem": {
+    "id": "string_parser_with_stable_sorting",
+    "title": "字符串解析与稳定排序",
+    "statement": "给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...，其中键和值可能包含转义字符（反斜杠）。请将该字符串解析为字典，并按照以下规则排序：1. 键的原始顺序（未转义前）作为主要排序依据；2. 若键相同，则按值的原始顺序（未转义前）作为次要排序依据。注意：如果某个键出现多次，则保留第一个出现的键值对，其他重复键值对应被忽略。",
+    "input_desc": "输入是一个字符串，例如 'key1=value1,key2=value2' 或 'key\\=value=value1,key2=value2'。",
+    "output_desc": "返回一个字典，其键值对按照原始顺序排序，且重复键只保留第一个。",
+    "signature": "def parse_and_sort_kv_pairs(kv_str: str) -> dict[str, str]:",
+    "forbidden": [],
+    "reference_solution": "def parse_and_sort_kv_pairs(kv_str: str) -> dict[str, str]:\n    pairs = kv_str.split(',')</s>\n    result = {}\n    for pair in pairs:\n        if not pair:\n            continue\n        key_value = pair.split('=', 1)\n        if len(key_value) < 2:\n            continue\n        key, value = key_value\n        # 反斜杠转义处理\n        key = key.replace(r'\\', r'\\\\')\n        value = value.replace(r'\\', r'\\\\')\n        # 防止重复键\n        if key not in result:\n            result[key] = value\n    # 按照原始顺序排序\n    sorted_items = sorted(result.items(), key=lambda x: (x[0], x[1]))\n    return dict(sorted_items)",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "kv_str": "a=1,b=2"
+        },
+        "expected": {
+          "a": "1",
+          "b": "2"
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "kv_str": "key\\=value=value1,key2=value2"
+        },
+        "expected": {
+          "key\\=value": "value1",
+          "key2": "value2"
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "kv_str": "key\\=value=value2,key2=value2"
+        },
+        "expected": {
+          "key\\=value": "value2",
+          "key2": "value2"
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "kv_str": "a=1,a=2,b=1"
+        },
+        "expected": {
+          "a": "1",
+          "b": "1"
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "kv_str": "a=2,b=1,a=1"
+        },
+        "expected": {
+          "a": "2",
+          "b": "1"
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "kv_str": "key\\=value=value1,key\\=value=value2"
+        },
+        "expected": {
+          "key\\=value": "value1"
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "kv_str": "\\=empty=another,a=1"
+        },
+        "expected": {
+          "\\=empty": "another",
+          "a": "1"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "string_parser_with_stable_sorting",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 0/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "string_parser_with_stable_sorting",
+      "function_name": "parse_and_sort_kv_pairs",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 0,
+        "failed": 0,
+        "errors": 7,
+        "duration_sec": 0.9572
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "kv_str": "a=1,b=2"
+          },
+          "expected": {
+            "a": "1",
+            "b": "2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "kv_str": "key\\=value=value1,key2=value2"
+          },
+          "expected": {
+            "key\\=value": "value1",
+            "key2": "value2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "kv_str": "key\\=value=value2,key2=value2"
+          },
+          "expected": {
+            "key\\=value": "value2",
+            "key2": "value2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "kv_str": "a=1,a=2,b=1"
+          },
+          "expected": {
+            "a": "1",
+            "b": "1"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "kv_str": "a=2,b=1,a=1"
+          },
+          "expected": {
+            "a": "2",
+            "b": "1"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "kv_str": "key\\=value=value1,key\\=value=value2"
+          },
+          "expected": {
+            "key\\=value": "value1"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "kv_str": "\\=empty=another,a=1"
+          },
+          "expected": {
+            "\\=empty": "another",
+            "a": "1"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 31, \"    pairs = kv_str.split(',')</s>\\n\", 2, 32))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = kv_str.split(',')</s>\n                              ^\nSyntaxError: invalid syntax\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+description: CodeSetArena problem candidate evaluation
+
+prompts:
+  - file://prompts/solve_problem.txt
+
+providers:
+  - id: openai:chat:deepseek-v4-flash
+    label: deepseek-v4-flash
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+  - id: openai:chat:qwen3.7-plus
+    label: qwen3.7-plus
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+  - id: openai:chat:qwen-coder-turbo
+    label: qwen-coder-turbo
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+  - id: openai:chat:glm-5.2
+    label: glm-5.2
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+  - id: openai:chat:kimi-k2.7-code
+    label: kimi-k2.7-code
+    config:
+      apiBaseUrl: "{{ env.OPENAI_BASE_URL }}"
+      apiKeyEnvar: OPENAI_API_KEY
+      temperature: 0
+      top_p: 1.0
+      max_tokens: 2048
+      maxRetries: 1
+
+tests:
+  - description: decimal unicode settlement
+    vars:
+      statement: |
+        给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 "+0001.20e+3"。
+
+        字符串可能因来源系统不同而混入需要清洗的冗余格式字符：
+        - 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。
+        - 千位分隔符半角逗号 ","、下划线 "_"、单引号 "'"、全角逗号 "，" 都应删除。
+        - 全角数字 ０～９ 应转为 0～9。
+        - 全角句点 "．" 应转为 "."。
+        - 全角正号 "＋" 和全角负号 "－" 应转为 "+" 和 "-"。
+        清洗后保证是合法十进制数或科学计数法数字。
+
+        对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。
+
+        把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。
+
+        要求：
+        - 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。
+        - 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。
+        - 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。
+        - 输出必须固定 2 位小数，例如 2.5 输出 "2.50"。
+        - 如果保留 2 位小数后的数值等于 0，统一输出 "0.00"，不要输出 "-0.00"。
+
+      input_desc: "records: list[list[str]]，可以为空。"
+      output_desc: "str，固定 2 位小数格式的字符串。"
+      public_examples: |
+        输入：{"records":[["2.675","1"]]}
+        输出："2.68"
+
+        输入：{"records":[["0.00166","1"],["0.00166","1"],["0.00166","1"]]}
+        输出："0.01"
+      signature: "def settle_decimal(records: list[list[str]]) -> str:"
+    assert:
+      - type: javascript
+        value: file://assertions/judge_code.js
+        config:
+          problemPath: problems/decimal_unicode_settlement.json
+          timeout: 2

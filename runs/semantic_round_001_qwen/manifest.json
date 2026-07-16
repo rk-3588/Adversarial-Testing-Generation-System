@@ -1,0 +1,14 @@
+{
+  "run_id": "semantic_round_001_qwen",
+  "created_at": "20260716_123659",
+  "ideas": ".\\ideas\\semantic_round_001.jsonl",
+  "generator_base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "generator_model": "qwen-coder-turbo",
+  "generator_env_file": ".\\.env.solvers",
+  "solver_env_file": "F:\\.program\\llm-problem-lab\\.env.solvers",
+  "cycles": 1,
+  "attempts": 2,
+  "max_valid": 2,
+  "target_models": "deepseek-v4-flash,qwen3.7-plus,qwen-coder-turbo,glm-5.2,kimi-k2.7-code",
+  "eval_repeats": 1
+}

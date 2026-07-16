@@ -1,0 +1,982 @@
+{
+  "raw_output": "{\"id\":\"batched_event_snapshot_state\",\"title\":\"同刻快照批量事件机\",\"statement\":\"实现函数 simulate(events)，模拟一组小规模离散事件。events 是若干操作，每条操作为 [time, name, action]：time 为整数时间戳，name 为非空字符串对象名，action 为字符串动作。对象初始状态均视为 closed，计数 marks 为 0；只要对象名在任意输入操作中出现过，最终摘要中就必须包含该对象，即使它的操作全都无效。有效动作只有 open、close、mark，其他动作无效并忽略。\\n\\n必须按时间戳从小到大处理；同一时间戳内不能按输入顺序逐条即时修改状态，而要先取该时间戳开始前所有对象状态的统一快照，并用这个快照判定每条操作是否有资格：open 仅当该对象在快照中为 closed 时有资格；close 仅当该对象在快照中为 open 时有资格；mark 仅当该对象在快照中为 open 时有资格；未知动作永远无资格。\\n\\n同一时间戳内完成资格判定后，只结算有资格的操作。结算优先级为 close 先于 open，open 先于 mark。若同一时间戳、同一对象、同一动作有多条有资格操作，只保留输入中最早出现的那一条，其余重复操作忽略。不同对象之间同优先级操作的结算顺序不影响结果，但为了确定性，应按对象名升序处理；对象名相同时按该时间戳内原始输入顺序处理。\\n\\n操作效果：close 将对象状态设为 closed；open 将对象状态设为 open；mark 使对象 marks 加 1，哪怕该对象已在同一时间戳较高优先级操作中被 close 关闭，只要 mark 在该时间戳开始快照中有资格就要生效。\\n\\n返回最终状态和摘要。摘要必须按对象名升序排列。每个摘要项为 [name, state, marks]，state 是字符串 open 或 closed。返回值为字典 {\\\"open\\\": 当前最终为 open 的对象名列表, \\\"summary\\\": 摘要列表}，其中 open 列表也按对象名升序排列。输入 events 长度不超过 100，time 为整数，name 和 action 均为字符串。\",\"input_desc\":\"events：操作列表，每条操作是 [time, name, action]，表示在 time 时刻对对象 name 发起动作 action。\",\"output_desc\":\"返回字典，包含按对象名排序的最终 open 对象列表，以及按对象名排序的 [name, state, marks] 摘要。\",\"signature\":\"def simulate(events: list) -> dict:\",\"forbidden\":[],\"reference_solution\":\"def simulate(events: list) -> dict:\\n    states = {}\\n    marks = {}\\n    names = set()\\n    indexed = []\\n    for i, event in enumerate(events):\\n        t, name, action = event\\n        names.add(name)\\n        states.setdefault(name, \\\"closed\\\")\\n        marks.setdefault(name, 0)\\n        indexed.append((t, i, name, action))\\n\\n    by_time = {}\\n    for item in indexed:\\n        by_time.setdefault(item[0], []).append(item)\\n\\n    priority = {\\\"close\\\": 0, \\\"open\\\": 1, \\\"mark\\\": 2}\\n\\n    for t in sorted(by_time):\\n        group = by_time[t]\\n        snapshot = {name: states.get(name, \\\"closed\\\") for name in names}\\n        chosen = {}\\n        for _, idx, name, action in group:\\n            if action == \\\"open\\\":\\n                eligible = snapshot.get(name, \\\"closed\\\") == \\\"closed\\\"\\n            elif action == \\\"close\\\":\\n                eligible = snapshot.get(name, \\\"closed\\\") == \\\"open\\\"\\n            elif action == \\\"mark\\\":\\n                eligible = snapshot.get(name, \\\"closed\\\") == \\\"open\\\"\\n            else:\\n                eligible = False\\n            if not eligible:\\n                continue\\n            key = (name, action)\\n            if key not in chosen:\\n                chosen[key] = (priority[action], name, idx, action)\\n\\n        for _, name, _, action in sorted(chosen.values()):\\n            if action == \\\"close\\\":\\n                states[name] = \\\"closed\\\"\\n            elif action == \\\"open\\\":\\n                states[name] = \\\"open\\\"\\n            else:\\n                marks[name] = marks.get(name, 0) + 1\\n\\n    ordered = sorted(names)\\n    return {\\n        \\\"open\\\": [name for name in ordered if states.get(name, \\\"closed\\\") == \\\"open\\\"],\\n        \\\"summary\\\": [[name, states.get(name, \\\"closed\\\"), marks.get(name, 0)] for name in ordered],\\n    }\\n\",\"public_tests\":[{\"id\":\"p-0\",\"kwargs\":{\"events\":[[1,\"a\",\"open\"],[1,\"a\",\"mark\"],[2,\"a\",\"mark\"],[2,\"a\",\"close\"]]},\"expected\":{\"open\":[],\"summary\":[[\"a\",\"closed\",1]]}},{\"id\":\"p-1\",\"kwargs\":{\"events\":[[5,\"b\",\"mark\"],[5,\"a\",\"open\"],[5,\"b\",\"open\"],[6,\"a\",\"mark\"],[6,\"a\",\"mark\"],[6,\"a\",\"close\"],[7,\"c\",\"noop\"]]},\"expected\":{\"open\":[\"b\"],\"summary\":[[\"a\",\"closed\",1],[\"b\",\"open\",0],[\"c\",\"closed\",0]]}}],\"hidden_tests\":[{\"id\":\"a-0\",\"kwargs\":{\"events\":[[1,\"x\",\"open\"],[1,\"x\",\"close\"],[2,\"x\",\"close\"],[2,\"x\",\"open\"],[2,\"x\",\"mark\"]]},\"expected\":{\"open\":[],\"summary\":[[\"x\",\"closed\",1]]}},{\"id\":\"a-1\",\"kwargs\":{\"events\":[[1,\"m\",\"open\"],[2,\"m\",\"close\"],[2,\"m\",\"mark\"],[2,\"n\",\"open\"],[2,\"n\",\"mark\"],[3,\"n\",\"mark\"]]},\"expected\":{\"open\":[\"n\"],\"summary\":[[\"m\",\"closed\",1],[\"n\",\"open\",1]]}},{\"id\":\"a-2\",\"kwargs\":{\"events\":[[3,\"z\",\"close\"],[1,\"z\",\"spin\"],[2,\"z\",\"open\"],[2,\"z\",\"open\"],[2,\"z\",\"mark\"],[4,\"z\",\"mark\"],[4,\"z\",\"mark\"]]},\"expected\":{\"open\":[\"z\"],\"summary\":[[\"z\",\"open\",1]]}},{\"id\":\"a-3\",\"kwargs\":{\"events\":[[1,\"b\",\"open\"],[1,\"a\",\"open\"],[2,\"b\",\"mark\"],[2,\"a\",\"mark\"],[2,\"b\",\"close\"],[2,\"a\",\"close\"],[2,\"a\",\"mark\"],[3,\"a\",\"open\"],[3,\"b\",\"open\"]]},\"expected\":{\"open\":[\"a\",\"b\"],\"summary\":[[\"a\",\"open\",1],[\"b\",\"open\",1]]}},{\"id\":\"a-4\",\"kwargs\":{\"events\":[[10,\"u\",\"open\"],[10,\"v\",\"bad\"],[11,\"u\",\"mark\"],[11,\"u\",\"close\"],[11,\"u\",\"open\"],[11,\"v\",\"open\"],[11,\"v\",\"close\"],[11,\"v\",\"mark\"],[12,\"u\",\"open\"],[12,\"u\",\"mark\"],[12,\"v\",\"mark\"],[12,\"v\",\"close\"]]},\"expected\":{\"open\":[\"u\"],\"summary\":[[\"u\",\"open\",1],[\"v\",\"closed\",1]]}}]}",
+  "problem": {
+    "id": "batched_event_snapshot_state",
+    "title": "同刻快照批量事件机",
+    "statement": "实现函数 simulate(events)，模拟一组小规模离散事件。events 是若干操作，每条操作为 [time, name, action]：time 为整数时间戳，name 为非空字符串对象名，action 为字符串动作。对象初始状态均视为 closed，计数 marks 为 0；只要对象名在任意输入操作中出现过，最终摘要中就必须包含该对象，即使它的操作全都无效。有效动作只有 open、close、mark，其他动作无效并忽略。\n\n必须按时间戳从小到大处理；同一时间戳内不能按输入顺序逐条即时修改状态，而要先取该时间戳开始前所有对象状态的统一快照，并用这个快照判定每条操作是否有资格：open 仅当该对象在快照中为 closed 时有资格；close 仅当该对象在快照中为 open 时有资格；mark 仅当该对象在快照中为 open 时有资格；未知动作永远无资格。\n\n同一时间戳内完成资格判定后，只结算有资格的操作。结算优先级为 close 先于 open，open 先于 mark。若同一时间戳、同一对象、同一动作有多条有资格操作，只保留输入中最早出现的那一条，其余重复操作忽略。不同对象之间同优先级操作的结算顺序不影响结果，但为了确定性，应按对象名升序处理；对象名相同时按该时间戳内原始输入顺序处理。\n\n操作效果：close 将对象状态设为 closed；open 将对象状态设为 open；mark 使对象 marks 加 1，哪怕该对象已在同一时间戳较高优先级操作中被 close 关闭，只要 mark 在该时间戳开始快照中有资格就要生效。\n\n返回最终状态和摘要。摘要必须按对象名升序排列。每个摘要项为 [name, state, marks]，state 是字符串 open 或 closed。返回值为字典 {\"open\": 当前最终为 open 的对象名列表, \"summary\": 摘要列表}，其中 open 列表也按对象名升序排列。输入 events 长度不超过 100，time 为整数，name 和 action 均为字符串。",
+    "input_desc": "events：操作列表，每条操作是 [time, name, action]，表示在 time 时刻对对象 name 发起动作 action。",
+    "output_desc": "返回字典，包含按对象名排序的最终 open 对象列表，以及按对象名排序的 [name, state, marks] 摘要。",
+    "signature": "def simulate(events: list) -> dict:",
+    "forbidden": [],
+    "reference_solution": "def simulate(events: list) -> dict:\n    states = {}\n    marks = {}\n    names = set()\n    indexed = []\n    for i, event in enumerate(events):\n        t, name, action = event\n        names.add(name)\n        states.setdefault(name, \"closed\")\n        marks.setdefault(name, 0)\n        indexed.append((t, i, name, action))\n\n    by_time = {}\n    for item in indexed:\n        by_time.setdefault(item[0], []).append(item)\n\n    priority = {\"close\": 0, \"open\": 1, \"mark\": 2}\n\n    for t in sorted(by_time):\n        group = by_time[t]\n        snapshot = {name: states.get(name, \"closed\") for name in names}\n        chosen = {}\n        for _, idx, name, action in group:\n            if action == \"open\":\n                eligible = snapshot.get(name, \"closed\") == \"closed\"\n            elif action == \"close\":\n                eligible = snapshot.get(name, \"closed\") == \"open\"\n            elif action == \"mark\":\n                eligible = snapshot.get(name, \"closed\") == \"open\"\n            else:\n                eligible = False\n            if not eligible:\n                continue\n            key = (name, action)\n            if key not in chosen:\n                chosen[key] = (priority[action], name, idx, action)\n\n        for _, name, _, action in sorted(chosen.values()):\n            if action == \"close\":\n                states[name] = \"closed\"\n            elif action == \"open\":\n                states[name] = \"open\"\n            else:\n                marks[name] = marks.get(name, 0) + 1\n\n    ordered = sorted(names)\n    return {\n        \"open\": [name for name in ordered if states.get(name, \"closed\") == \"open\"],\n        \"summary\": [[name, states.get(name, \"closed\"), marks.get(name, 0)] for name in ordered],\n    }\n",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "a",
+              "open"
+            ],
+            [
+              1,
+              "a",
+              "mark"
+            ],
+            [
+              2,
+              "a",
+              "mark"
+            ],
+            [
+              2,
+              "a",
+              "close"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [],
+          "summary": [
+            [
+              "a",
+              "closed",
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "events": [
+            [
+              5,
+              "b",
+              "mark"
+            ],
+            [
+              5,
+              "a",
+              "open"
+            ],
+            [
+              5,
+              "b",
+              "open"
+            ],
+            [
+              6,
+              "a",
+              "mark"
+            ],
+            [
+              6,
+              "a",
+              "mark"
+            ],
+            [
+              6,
+              "a",
+              "close"
+            ],
+            [
+              7,
+              "c",
+              "noop"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [
+            "b"
+          ],
+          "summary": [
+            [
+              "a",
+              "closed",
+              1
+            ],
+            [
+              "b",
+              "open",
+              0
+            ],
+            [
+              "c",
+              "closed",
+              0
+            ]
+          ]
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "x",
+              "open"
+            ],
+            [
+              1,
+              "x",
+              "close"
+            ],
+            [
+              2,
+              "x",
+              "close"
+            ],
+            [
+              2,
+              "x",
+              "open"
+            ],
+            [
+              2,
+              "x",
+              "mark"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [],
+          "summary": [
+            [
+              "x",
+              "closed",
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "m",
+              "open"
+            ],
+            [
+              2,
+              "m",
+              "close"
+            ],
+            [
+              2,
+              "m",
+              "mark"
+            ],
+            [
+              2,
+              "n",
+              "open"
+            ],
+            [
+              2,
+              "n",
+              "mark"
+            ],
+            [
+              3,
+              "n",
+              "mark"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [
+            "n"
+          ],
+          "summary": [
+            [
+              "m",
+              "closed",
+              1
+            ],
+            [
+              "n",
+              "open",
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "events": [
+            [
+              3,
+              "z",
+              "close"
+            ],
+            [
+              1,
+              "z",
+              "spin"
+            ],
+            [
+              2,
+              "z",
+              "open"
+            ],
+            [
+              2,
+              "z",
+              "open"
+            ],
+            [
+              2,
+              "z",
+              "mark"
+            ],
+            [
+              4,
+              "z",
+              "mark"
+            ],
+            [
+              4,
+              "z",
+              "mark"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [
+            "z"
+          ],
+          "summary": [
+            [
+              "z",
+              "open",
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "b",
+              "open"
+            ],
+            [
+              1,
+              "a",
+              "open"
+            ],
+            [
+              2,
+              "b",
+              "mark"
+            ],
+            [
+              2,
+              "a",
+              "mark"
+            ],
+            [
+              2,
+              "b",
+              "close"
+            ],
+            [
+              2,
+              "a",
+              "close"
+            ],
+            [
+              2,
+              "a",
+              "mark"
+            ],
+            [
+              3,
+              "a",
+              "open"
+            ],
+            [
+              3,
+              "b",
+              "open"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [
+            "a",
+            "b"
+          ],
+          "summary": [
+            [
+              "a",
+              "open",
+              1
+            ],
+            [
+              "b",
+              "open",
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "events": [
+            [
+              10,
+              "u",
+              "open"
+            ],
+            [
+              10,
+              "v",
+              "bad"
+            ],
+            [
+              11,
+              "u",
+              "mark"
+            ],
+            [
+              11,
+              "u",
+              "close"
+            ],
+            [
+              11,
+              "u",
+              "open"
+            ],
+            [
+              11,
+              "v",
+              "open"
+            ],
+            [
+              11,
+              "v",
+              "close"
+            ],
+            [
+              11,
+              "v",
+              "mark"
+            ],
+            [
+              12,
+              "u",
+              "open"
+            ],
+            [
+              12,
+              "u",
+              "mark"
+            ],
+            [
+              12,
+              "v",
+              "mark"
+            ],
+            [
+              12,
+              "v",
+              "close"
+            ]
+          ]
+        },
+        "expected": {
+          "open": [
+            "u"
+          ],
+          "summary": [
+            [
+              "u",
+              "open",
+              1
+            ],
+            [
+              "v",
+              "closed",
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "batched_event_snapshot_state",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 6/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "batched_event_snapshot_state",
+      "function_name": "simulate",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "duration_sec": 1.9414
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "events": [
+              [
+                1,
+                "a",
+                "open"
+              ],
+              [
+                1,
+                "a",
+                "mark"
+              ],
+              [
+                2,
+                "a",
+                "mark"
+              ],
+              [
+                2,
+                "a",
+                "close"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [],
+            "summary": [
+              [
+                "a",
+                "closed",
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "open": [],
+            "summary": [
+              [
+                "a",
+                "closed",
+                1
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "events": [
+              [
+                5,
+                "b",
+                "mark"
+              ],
+              [
+                5,
+                "a",
+                "open"
+              ],
+              [
+                5,
+                "b",
+                "open"
+              ],
+              [
+                6,
+                "a",
+                "mark"
+              ],
+              [
+                6,
+                "a",
+                "mark"
+              ],
+              [
+                6,
+                "a",
+                "close"
+              ],
+              [
+                7,
+                "c",
+                "noop"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [
+              "b"
+            ],
+            "summary": [
+              [
+                "a",
+                "closed",
+                1
+              ],
+              [
+                "b",
+                "open",
+                0
+              ],
+              [
+                "c",
+                "closed",
+                0
+              ]
+            ]
+          },
+          "actual": {
+            "open": [
+              "b"
+            ],
+            "summary": [
+              [
+                "a",
+                "closed",
+                1
+              ],
+              [
+                "b",
+                "open",
+                0
+              ],
+              [
+                "c",
+                "closed",
+                0
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                1,
+                "x",
+                "open"
+              ],
+              [
+                1,
+                "x",
+                "close"
+              ],
+              [
+                2,
+                "x",
+                "close"
+              ],
+              [
+                2,
+                "x",
+                "open"
+              ],
+              [
+                2,
+                "x",
+                "mark"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [],
+            "summary": [
+              [
+                "x",
+                "closed",
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "open": [],
+            "summary": [
+              [
+                "x",
+                "closed",
+                1
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                1,
+                "m",
+                "open"
+              ],
+              [
+                2,
+                "m",
+                "close"
+              ],
+              [
+                2,
+                "m",
+                "mark"
+              ],
+              [
+                2,
+                "n",
+                "open"
+              ],
+              [
+                2,
+                "n",
+                "mark"
+              ],
+              [
+                3,
+                "n",
+                "mark"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [
+              "n"
+            ],
+            "summary": [
+              [
+                "m",
+                "closed",
+                1
+              ],
+              [
+                "n",
+                "open",
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "open": [
+              "n"
+            ],
+            "summary": [
+              [
+                "m",
+                "closed",
+                1
+              ],
+              [
+                "n",
+                "open",
+                1
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                3,
+                "z",
+                "close"
+              ],
+              [
+                1,
+                "z",
+                "spin"
+              ],
+              [
+                2,
+                "z",
+                "open"
+              ],
+              [
+                2,
+                "z",
+                "open"
+              ],
+              [
+                2,
+                "z",
+                "mark"
+              ],
+              [
+                4,
+                "z",
+                "mark"
+              ],
+              [
+                4,
+                "z",
+                "mark"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [
+              "z"
+            ],
+            "summary": [
+              [
+                "z",
+                "open",
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "open": [],
+            "summary": [
+              [
+                "z",
+                "closed",
+                0
+              ]
+            ]
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                1,
+                "b",
+                "open"
+              ],
+              [
+                1,
+                "a",
+                "open"
+              ],
+              [
+                2,
+                "b",
+                "mark"
+              ],
+              [
+                2,
+                "a",
+                "mark"
+              ],
+              [
+                2,
+                "b",
+                "close"
+              ],
+              [
+                2,
+                "a",
+                "close"
+              ],
+              [
+                2,
+                "a",
+                "mark"
+              ],
+              [
+                3,
+                "a",
+                "open"
+              ],
+              [
+                3,
+                "b",
+                "open"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [
+              "a",
+              "b"
+            ],
+            "summary": [
+              [
+                "a",
+                "open",
+                1
+              ],
+              [
+                "b",
+                "open",
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "open": [
+              "a",
+              "b"
+            ],
+            "summary": [
+              [
+                "a",
+                "open",
+                1
+              ],
+              [
+                "b",
+                "open",
+                1
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                10,
+                "u",
+                "open"
+              ],
+              [
+                10,
+                "v",
+                "bad"
+              ],
+              [
+                11,
+                "u",
+                "mark"
+              ],
+              [
+                11,
+                "u",
+                "close"
+              ],
+              [
+                11,
+                "u",
+                "open"
+              ],
+              [
+                11,
+                "v",
+                "open"
+              ],
+              [
+                11,
+                "v",
+                "close"
+              ],
+              [
+                11,
+                "v",
+                "mark"
+              ],
+              [
+                12,
+                "u",
+                "open"
+              ],
+              [
+                12,
+                "u",
+                "mark"
+              ],
+              [
+                12,
+                "v",
+                "mark"
+              ],
+              [
+                12,
+                "v",
+                "close"
+              ]
+            ]
+          },
+          "expected": {
+            "open": [
+              "u"
+            ],
+            "summary": [
+              [
+                "u",
+                "open",
+                1
+              ],
+              [
+                "v",
+                "closed",
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "open": [
+              "u"
+            ],
+            "summary": [
+              [
+                "u",
+                "open",
+                1
+              ],
+              [
+                "v",
+                "closed",
+                1
+              ]
+            ]
+          },
+          "result": "passed"
+        }
+      ],
+      "wall_timeout_hit": false
+    }
+  }
+}

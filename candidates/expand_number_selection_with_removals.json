@@ -1,0 +1,84 @@
+{
+  "id": "expand_number_selection_with_removals",
+  "title": "展开带删除的数字选择串",
+  "statement": "实现函数 expand_number_selection(spec)。给定一个选择串 spec，按从左到右的顺序处理用英文逗号分隔的项目，并返回最终整数列表。每个项目先去掉首尾空白；空项目直接忽略。项目可以带前缀 !，表示删除操作；! 后允许有空白，若 ! 后没有有效内容则整个输入非法。没有 ! 的项目是添加操作。项目主体有两种形式：单个整数 N，或闭区间 A..B，也可写成 A..B/S 指定步长。整数只能由可选的 + 或 - 后接一个或多个 ASCII 数字组成，符号和数字之间不允许空白；允许前导零，-0 与 0 相同。区间端点 A、B 周围以及 ..、/ 两侧允许空白。步长 S 只能是无符号 ASCII 数字且必须大于 0；单个整数后不能带 /S。区间是闭区间：若 A <= B，则从 A 开始每次加 S 直到超过 B；若 A > B，则从 A 开始每次减 S 直到小于 B；最后一个值不需要正好等于 B。省略 /S 时步长为 1。若任一区间展开出的数字个数超过 1000，则输入非法。添加操作把展开出的数字按顺序加入结果，但已经在当前结果中的数字不再重复加入；删除操作删除当前结果中所有属于展开结果的数字，并保持其余数字原有顺序。只要遇到任何非法项目，函数必须返回 None；否则返回最终列表。处理必须完全确定，不得使用随机、时间、文件、网络等外部状态。",
+  "input_desc": "spec: 待解析的字符串，包含逗号分隔的数字、区间和可选删除项。",
+  "output_desc": "若 spec 合法，返回按规则得到的整数列表；若 spec 非法，返回 None。",
+  "signature": "def expand_number_selection(spec: str) -> list[int] | None:",
+  "forbidden": [
+    "eval(",
+    "exec("
+  ],
+  "reference_solution": "def expand_number_selection(spec: str) -> list[int] | None:\n    def is_ascii_digits(t: str) -> bool:\n        return t != '' and all('0' <= ch <= '9' for ch in t)\n\n    def parse_int(t: str):\n        t = t.strip()\n        if t == '':\n            return None\n        if t[0] in '+-':\n            if len(t) == 1:\n                return None\n            digits = t[1:]\n        else:\n            digits = t\n        if not is_ascii_digits(digits):\n            return None\n        return int(t)\n\n    def parse_piece(core: str):\n        if '/' in core:\n            if core.count('/') != 1:\n                return None\n            range_part, step_part = core.split('/', 1)\n            step_part = step_part.strip()\n            if not is_ascii_digits(step_part):\n                return None\n            step = int(step_part)\n            if step <= 0:\n                return None\n        else:\n            range_part = core\n            step = None\n\n        if '..' in range_part:\n            if range_part.count('..') != 1:\n                return None\n            left, right = range_part.split('..', 1)\n            a = parse_int(left)\n            b = parse_int(right)\n            if a is None or b is None:\n                return None\n            actual_step = 1 if step is None else step\n            values = []\n            if a <= b:\n                x = a\n                while x <= b:\n                    values.append(x)\n                    if len(values) > 1000:\n                        return None\n                    x += actual_step\n            else:\n                x = a\n                while x >= b:\n                    values.append(x)\n                    if len(values) > 1000:\n                        return None\n                    x -= actual_step\n            return values\n        else:\n            if step is not None:\n                return None\n            n = parse_int(range_part)\n            if n is None:\n                return None\n            return [n]\n\n    result = []\n    present = set()\n    for raw in spec.split(','):\n        item = raw.strip()\n        if item == '':\n            continue\n        remove = False\n        if item.startswith('!'):\n            remove = True\n            item = item[1:].strip()\n            if item == '':\n                return None\n        values = parse_piece(item)\n        if values is None:\n            return None\n        if remove:\n            doomed = set(values)\n            result = [v for v in result if v not in doomed]\n            present = set(result)\n        else:\n            for v in values:\n                if v not in present:\n                    result.append(v)\n                    present.add(v)\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "spec": "1, 3..5, 4, !3, 2..-1"
+      },
+      "expected": [
+        1,
+        4,
+        5,
+        2,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "spec": "1..5/0"
+      },
+      "expected": null
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "spec": "  +2 .. -2 / 2 , ! 0 , -0, +002 "
+      },
+      "expected": [
+        2,
+        -2,
+        0
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "spec": ",,  , 7, !8, 8, !7, 7..9/2"
+      },
+      "expected": [
+        8,
+        7,
+        9
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "spec": "1, - 2"
+      },
+      "expected": null
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "spec": "1..3..5"
+      },
+      "expected": null
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "spec": "10..3/4, 6..-2/3, ! 2..10/4"
+      },
+      "expected": [
+        3,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+{
+  "raw_output": "```json\n{\n  \"id\": \"event_state_machine\",\n  \"title\": \"事件状态机\",\n  \"statement\": \"设计一个函数，处理一系列带时间戳的事件，每个事件包含对象名称和动作。同一时间戳下的事件需要先根据之前的状态判定资格，然后按优先级批量结算，不能按输入顺序逐条即时修改。返回最终状态与按对象名排序的摘要。优先级如下：'move' > 'attack' > 'heal'。\",\n  \"input_desc\": \"events (List[Dict[str, Union[int, str]]]): 一系列事件，每个事件是一个字典，包含 'timestamp', 'obj', 和 'action' 键。\",\n  \"output_desc\": \"最终状态与按对象名排序的摘要，格式为 {obj_name: final_state}。\",\n  \"signature\": \"def process_events(events: List[Dict[str, Union[int, str]]]) -> Dict[str, int]:\",\n  \"forbidden\": [],\n  \"reference_solution\": \"from collections import defaultdict\\n\\ndef process_events(events: List[Dict[str, Union[int, str]]]) -> Dict[str, int]:\\n    states = defaultdict(int)\\n    for event in sorted(events, key=lambda x: (x['timestamp'], {'move': 3, 'attack': 2, 'heal': 1}[event['action']] * -1)):\\n        if states[event['obj']] == 0 and event['action'] != 'attack':\\n            states[event['obj']] += 1\\n        elif states[event['obj']] == 1 and event['action'] == 'heal':\\n            states[event['obj']] += 1\\n    return dict(states)\",\n  \"public_tests\": [\n    {\n      \"id\": \"p-0\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"A\", \"action\": \"move\"},\n          {\"timestamp\": 1, \"obj\": \"B\", \"action\": \"attack\"},\n          {\"timestamp\": 2, \"obj\": \"A\", \"action\": \"heal\"}\n        ]\n      },\n      \"expected\": {\"A\": 2, \"B\": 1}\n    },\n    {\n      \"id\": \"p-1\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"C\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"D\", \"action\": \"move\"},\n          {\"timestamp\": 2, \"obj\": \"C\", \"action\": \"heal\"}\n        ]\n      },\n      \"expected\": {\"C\": 2, \"D\": 1}\n    }\n  ],\n  \"hidden_tests\": [\n    {\n      \"id\": \"a-0\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"E\", \"action\": \"move\"},\n          {\"timestamp\": 1, \"obj\": \"F\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"E\", \"action\": \"heal\"},\n          {\"timestamp\": 2, \"obj\": \"F\", \"action\": \"attack\"}\n        ]\n      },\n      \"expected\": {\"E\": 2, \"F\": 1}\n    },\n    {\n      \"id\": \"a-1\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"G\", \"action\": \"move\"},\n          {\"timestamp\": 1, \"obj\": \"H\", \"action\": \"move\"},\n          {\"timestamp\": 1, \"obj\": \"G\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"H\", \"action\": \"attack\"},\n          {\"timestamp\": 2, \"obj\": \"G\", \"action\": \"heal\"},\n          {\"timestamp\": 2, \"obj\": \"H\", \"action\": \"heal\"}\n        ]\n      },\n      \"expected\": {\"G\": 2, \"H\": 2}\n    },\n    {\n      \"id\": \"a-2\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"I\", \"action\": \"move\"},\n          {\"timestamp\": 1, \"obj\": \"J\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"I\", \"action\": \"move\"},\n          {\"timestamp\": 2, \"obj\": \"J\", \"action\": \"heal\"},\n          {\"timestamp\": 2, \"obj\": \"I\", \"action\": \"heal\"}\n        ]\n      },\n      \"expected\": {\"I\": 2, \"J\": 2}\n    },\n    {\n      \"id\": \"a-3\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"K\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"L\", \"action\": \"heal\"},\n          {\"timestamp\": 1, \"obj\": \"M\", \"action\": \"move\"},\n          {\"timestamp\": 2, \"obj\": \"K\", \"action\": \"heal\"},\n          {\"timestamp\": 2, \"obj\": \"L\", \"action\": \"attack\"},\n          {\"timestamp\": 2, \"obj\": \"M\", \"action\": \"attack\"}\n        ]\n      },\n      \"expected\": {\"K\": 2, \"L\": 2, \"M\": 2}\n    },\n    {\n      \"id\": \"a-4\",\n      \"kwargs\": {\n        \"events\": [\n          {\"timestamp\": 1, \"obj\": \"N\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"O\", \"action\": \"attack\"},\n          {\"timestamp\": 1, \"obj\": \"P\", \"action\": \"heal\"},\n          {\"timestamp\": 1, \"obj\": \"Q\", \"action\": \"heal\"},\n          {\"timestamp\": 2, \"obj\": \"N\", \"action\": \"heal\"},\n          {\"timestamp\": 2, \"obj\": \"O\", \"action\": \"attack\"},\n          {\"timestamp\": 2, \"obj\": \"P\", \"action\": \"attack\"},\n          {\"timestamp\": 2, \"obj\": \"Q\", \"action\": \"heal\"}\n        ]\n      },\n      \"expected\": {\"N\": 2, \"O\": 2, \"P\": 2, \"Q\": 2}\n    }\n  ]\n}\n```",
+  "problem": {
+    "id": "event_state_machine",
+    "title": "事件状态机",
+    "statement": "设计一个函数，处理一系列带时间戳的事件，每个事件包含对象名称和动作。同一时间戳下的事件需要先根据之前的状态判定资格，然后按优先级批量结算，不能按输入顺序逐条即时修改。返回最终状态与按对象名排序的摘要。优先级如下：'move' > 'attack' > 'heal'。",
+    "input_desc": "events (List[Dict[str, Union[int, str]]]): 一系列事件，每个事件是一个字典，包含 'timestamp', 'obj', 和 'action' 键。",
+    "output_desc": "最终状态与按对象名排序的摘要，格式为 {obj_name: final_state}。",
+    "signature": "def process_events(events: List[Dict[str, Union[int, str]]]) -> Dict[str, int]:",
+    "forbidden": [],
+    "reference_solution": "from collections import defaultdict\n\ndef process_events(events: List[Dict[str, Union[int, str]]]) -> Dict[str, int]:\n    states = defaultdict(int)\n    for event in sorted(events, key=lambda x: (x['timestamp'], {'move': 3, 'attack': 2, 'heal': 1}[event['action']] * -1)):\n        if states[event['obj']] == 0 and event['action'] != 'attack':\n            states[event['obj']] += 1\n        elif states[event['obj']] == 1 and event['action'] == 'heal':\n            states[event['obj']] += 1\n    return dict(states)",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "A",
+              "action": "move"
+            },
+            {
+              "timestamp": 1,
+              "obj": "B",
+              "action": "attack"
+            },
+            {
+              "timestamp": 2,
+              "obj": "A",
+              "action": "heal"
+            }
+          ]
+        },
+        "expected": {
+          "A": 2,
+          "B": 1
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "C",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "D",
+              "action": "move"
+            },
+            {
+              "timestamp": 2,
+              "obj": "C",
+              "action": "heal"
+            }
+          ]
+        },
+        "expected": {
+          "C": 2,
+          "D": 1
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "E",
+              "action": "move"
+            },
+            {
+              "timestamp": 1,
+              "obj": "F",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "E",
+              "action": "heal"
+            },
+            {
+              "timestamp": 2,
+              "obj": "F",
+              "action": "attack"
+            }
+          ]
+        },
+        "expected": {
+          "E": 2,
+          "F": 1
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "G",
+              "action": "move"
+            },
+            {
+              "timestamp": 1,
+              "obj": "H",
+              "action": "move"
+            },
+            {
+              "timestamp": 1,
+              "obj": "G",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "H",
+              "action": "attack"
+            },
+            {
+              "timestamp": 2,
+              "obj": "G",
+              "action": "heal"
+            },
+            {
+              "timestamp": 2,
+              "obj": "H",
+              "action": "heal"
+            }
+          ]
+        },
+        "expected": {
+          "G": 2,
+          "H": 2
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "I",
+              "action": "move"
+            },
+            {
+              "timestamp": 1,
+              "obj": "J",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "I",
+              "action": "move"
+            },
+            {
+              "timestamp": 2,
+              "obj": "J",
+              "action": "heal"
+            },
+            {
+              "timestamp": 2,
+              "obj": "I",
+              "action": "heal"
+            }
+          ]
+        },
+        "expected": {
+          "I": 2,
+          "J": 2
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "K",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "L",
+              "action": "heal"
+            },
+            {
+              "timestamp": 1,
+              "obj": "M",
+              "action": "move"
+            },
+            {
+              "timestamp": 2,
+              "obj": "K",
+              "action": "heal"
+            },
+            {
+              "timestamp": 2,
+              "obj": "L",
+              "action": "attack"
+            },
+            {
+              "timestamp": 2,
+              "obj": "M",
+              "action": "attack"
+            }
+          ]
+        },
+        "expected": {
+          "K": 2,
+          "L": 2,
+          "M": 2
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "events": [
+            {
+              "timestamp": 1,
+              "obj": "N",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "O",
+              "action": "attack"
+            },
+            {
+              "timestamp": 1,
+              "obj": "P",
+              "action": "heal"
+            },
+            {
+              "timestamp": 1,
+              "obj": "Q",
+              "action": "heal"
+            },
+            {
+              "timestamp": 2,
+              "obj": "N",
+              "action": "heal"
+            },
+            {
+              "timestamp": 2,
+              "obj": "O",
+              "action": "attack"
+            },
+            {
+              "timestamp": 2,
+              "obj": "P",
+              "action": "attack"
+            },
+            {
+              "timestamp": 2,
+              "obj": "Q",
+              "action": "heal"
+            }
+          ]
+        },
+        "expected": {
+          "N": 2,
+          "O": 2,
+          "P": 2,
+          "Q": 2
+        }
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "event_state_machine",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 0/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "event_state_machine",
+      "function_name": "process_events",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 0,
+        "failed": 0,
+        "errors": 7,
+        "duration_sec": 1.2444
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "A",
+                "action": "move"
+              },
+              {
+                "timestamp": 1,
+                "obj": "B",
+                "action": "attack"
+              },
+              {
+                "timestamp": 2,
+                "obj": "A",
+                "action": "heal"
+              }
+            ]
+          },
+          "expected": {
+            "A": 2,
+            "B": 1
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "C",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "D",
+                "action": "move"
+              },
+              {
+                "timestamp": 2,
+                "obj": "C",
+                "action": "heal"
+              }
+            ]
+          },
+          "expected": {
+            "C": 2,
+            "D": 1
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "E",
+                "action": "move"
+              },
+              {
+                "timestamp": 1,
+                "obj": "F",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "E",
+                "action": "heal"
+              },
+              {
+                "timestamp": 2,
+                "obj": "F",
+                "action": "attack"
+              }
+            ]
+          },
+          "expected": {
+            "E": 2,
+            "F": 1
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "G",
+                "action": "move"
+              },
+              {
+                "timestamp": 1,
+                "obj": "H",
+                "action": "move"
+              },
+              {
+                "timestamp": 1,
+                "obj": "G",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "H",
+                "action": "attack"
+              },
+              {
+                "timestamp": 2,
+                "obj": "G",
+                "action": "heal"
+              },
+              {
+                "timestamp": 2,
+                "obj": "H",
+                "action": "heal"
+              }
+            ]
+          },
+          "expected": {
+            "G": 2,
+            "H": 2
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "I",
+                "action": "move"
+              },
+              {
+                "timestamp": 1,
+                "obj": "J",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "I",
+                "action": "move"
+              },
+              {
+                "timestamp": 2,
+                "obj": "J",
+                "action": "heal"
+              },
+              {
+                "timestamp": 2,
+                "obj": "I",
+                "action": "heal"
+              }
+            ]
+          },
+          "expected": {
+            "I": 2,
+            "J": 2
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "K",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "L",
+                "action": "heal"
+              },
+              {
+                "timestamp": 1,
+                "obj": "M",
+                "action": "move"
+              },
+              {
+                "timestamp": 2,
+                "obj": "K",
+                "action": "heal"
+              },
+              {
+                "timestamp": 2,
+                "obj": "L",
+                "action": "attack"
+              },
+              {
+                "timestamp": 2,
+                "obj": "M",
+                "action": "attack"
+              }
+            ]
+          },
+          "expected": {
+            "K": 2,
+            "L": 2,
+            "M": 2
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              {
+                "timestamp": 1,
+                "obj": "N",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "O",
+                "action": "attack"
+              },
+              {
+                "timestamp": 1,
+                "obj": "P",
+                "action": "heal"
+              },
+              {
+                "timestamp": 1,
+                "obj": "Q",
+                "action": "heal"
+              },
+              {
+                "timestamp": 2,
+                "obj": "N",
+                "action": "heal"
+              },
+              {
+                "timestamp": 2,
+                "obj": "O",
+                "action": "attack"
+              },
+              {
+                "timestamp": 2,
+                "obj": "P",
+                "action": "attack"
+              },
+              {
+                "timestamp": 2,
+                "obj": "Q",
+                "action": "heal"
+              }
+            ]
+          },
+          "expected": {
+            "N": 2,
+            "O": 2,
+            "P": 2,
+            "Q": 2
+          },
+          "result": "error",
+          "error_type": "NameError",
+          "error": "NameError(\"cannot access free variable 'event' where it is not associated with a value in enclosing scope\")",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 42, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 5, in process_events\n  File \"<string>\", line 5, in <lambda>\nNameError: cannot access free variable 'event' where it is not associated with a value in enclosing scope\n"
+        }
+      ],
+      "wall_timeout_hit": false
+    }
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "raw_output": "{\n  \"id\": \"stable_sort_records\",\n  \"title\": \"多字段稳定排序（含空字段与大小写）\",\n  \"statement\": \"给定一个二维列表 records，每个元素是一个字符串列表（记录），所有记录长度相同（均为3）。请按以下规则对 records 进行排序：\\n1. 依次按第0、第1、第2个字段（0索引）升序排序。\\n2. 字段比较规则：空字符串 < 所有非空字符串；非空字符串忽略大小写比较（即 'a' == 'A'）；当忽略大小写相等时，保持输入中的原始相对顺序（稳定排序）。\\n3. 必须返回一个新的排序后的列表，不修改原列表。\",\n  \"input_desc\": \"records: list[list[str]]，每个内层列表长度为3，元素为字符串（可能为空字符串）。\",\n  \"output_desc\": \"排序后的新列表，类型为 list[list[str]]。\",\n  \"signature\": \"def sort_records(records: list[list[str]]) -> list[list[str]]:\",\n  \"forbidden\": [],\n  \"reference_solution\": \"def sort_records(records):\\n    def sort_key(record):\\n        key = []\\n        for field in record:\\n            if field == '':\\n                key.append((0, ''))\\n            else:\\n                key.append((1, field.lower()))\\n        return key\\n    return sorted(records, key=sort_key)\",\n  \"public_tests\": [\n    {\n      \"id\": \"p-0\",\n      \"kwargs\": {\"records\": [[\"b\", \"\", \"c\"], [\"\", \"B\", \"c\"], [\"a\", \"b\", \"C\"]]},\n      \"expected\": [[\"\", \"B\", \"c\"], [\"a\", \"b\", \"C\"], [\"b\", \"\", \"c\"]]\n    },\n    {\n      \"id\": \"p-1\",\n      \"kwargs\": {\"records\": [[\"apple\", \"banana\", \"cat\"], [\"Apple\", \"Banana\", \"Cat\"], [\"APPLE\", \"BANANA\", \"CAT\"]]},\n      \"expected\": [[\"apple\", \"banana\", \"cat\"], [\"Apple\", \"Banana\", \"Cat\"], [\"APPLE\", \"BANANA\", \"CAT\"]]\n    }\n  ],\n  \"hidden_tests\": [\n    {\n      \"id\": \"a-0\",\n      \"kwargs\": {\"records\": [[\"\", \"\", \"\"], [\"a\", \"b\", \"c\"], [\"\", \"a\", \"b\"]]},\n      \"expected\": [[\"\", \"\", \"\"], [\"\", \"a\", \"b\"], [\"a\", \"b\", \"c\"]]\n    },\n    {\n      \"id\": \"a-1\",\n      \"kwargs\": {\"records\": [[\"A\", \"b\", \"C\"], [\"a\", \"B\", \"c\"], [\"a\", \"b\", \"c\"]]},\n      \"expected\": [[\"A\", \"b\", \"C\"], [\"a\", \"B\", \"c\"], [\"a\", \"b\", \"c\"]]\n    },\n    {\n      \"id\": \"a-2\",\n      \"kwargs\": {\"records\": [[\"x\", \"y\", \"z\"], [\"x\", \"Y\", \"z\"], [\"x\", \"y\", \"Z\"]]},\n      \"expected\": [[\"x\", \"y\", \"z\"], [\"x\", \"Y\", \"z\"], [\"x\", \"y\", \"Z\"]]\n    },\n    {\n      \"id\": \"a-3\",\n      \"kwargs\": {\"records\": [[\"a\", \"b\", \"c\"], [\"\", \"b\", \"c\"], [\"A\", \"b\", \"c\"]]},\n      \"expected\": [[\"\", \"b\", \"c\"], [\"a\", \"b\", \"c\"], [\"A\", \"b\", \"c\"]]\n    },\n    {\n      \"id\": \"a-4\",\n      \"kwargs\": {\"records\": [[\"c\", \"b\", \"a\"], [\"c\", \"b\", \"A\"], [\"c\", \"B\", \"a\"]]},\n      \"expected\": [[\"c\", \"B\", \"a\"], [\"c\", \"b\", \"a\"], [\"c\", \"b\", \"A\"]]\n    }\n  ]\n}",
+  "problem": {
+    "id": "stable_sort_records",
+    "title": "多字段稳定排序（含空字段与大小写）",
+    "statement": "给定一个二维列表 records，每个元素是一个字符串列表（记录），所有记录长度相同（均为3）。请按以下规则对 records 进行排序：\n1. 依次按第0、第1、第2个字段（0索引）升序排序。\n2. 字段比较规则：空字符串 < 所有非空字符串；非空字符串忽略大小写比较（即 'a' == 'A'）；当忽略大小写相等时，保持输入中的原始相对顺序（稳定排序）。\n3. 必须返回一个新的排序后的列表，不修改原列表。",
+    "input_desc": "records: list[list[str]]，每个内层列表长度为3，元素为字符串（可能为空字符串）。",
+    "output_desc": "排序后的新列表，类型为 list[list[str]]。",
+    "signature": "def sort_records(records: list[list[str]]) -> list[list[str]]:",
+    "forbidden": [],
+    "reference_solution": "def sort_records(records):\n    def sort_key(record):\n        key = []\n        for field in record:\n            if field == '':\n                key.append((0, ''))\n            else:\n                key.append((1, field.lower()))\n        return key\n    return sorted(records, key=sort_key)",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "records": [
+            [
+              "b",
+              "",
+              "c"
+            ],
+            [
+              "",
+              "B",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "C"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "",
+            "B",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "C"
+          ],
+          [
+            "b",
+            "",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "records": [
+            [
+              "apple",
+              "banana",
+              "cat"
+            ],
+            [
+              "Apple",
+              "Banana",
+              "Cat"
+            ],
+            [
+              "APPLE",
+              "BANANA",
+              "CAT"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "apple",
+            "banana",
+            "cat"
+          ],
+          [
+            "Apple",
+            "Banana",
+            "Cat"
+          ],
+          [
+            "APPLE",
+            "BANANA",
+            "CAT"
+          ]
+        ]
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "records": [
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            [
+              "",
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "records": [
+            [
+              "A",
+              "b",
+              "C"
+            ],
+            [
+              "a",
+              "B",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "A",
+            "b",
+            "C"
+          ],
+          [
+            "a",
+            "B",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "records": [
+            [
+              "x",
+              "y",
+              "z"
+            ],
+            [
+              "x",
+              "Y",
+              "z"
+            ],
+            [
+              "x",
+              "y",
+              "Z"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "x",
+            "y",
+            "z"
+          ],
+          [
+            "x",
+            "Y",
+            "z"
+          ],
+          [
+            "x",
+            "y",
+            "Z"
+          ]
+        ]
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "records": [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            [
+              "",
+              "b",
+              "c"
+            ],
+            [
+              "A",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "A",
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "records": [
+            [
+              "c",
+              "b",
+              "a"
+            ],
+            [
+              "c",
+              "b",
+              "A"
+            ],
+            [
+              "c",
+              "B",
+              "a"
+            ]
+          ]
+        },
+        "expected": [
+          [
+            "c",
+            "B",
+            "a"
+          ],
+          [
+            "c",
+            "b",
+            "a"
+          ],
+          [
+            "c",
+            "b",
+            "A"
+          ]
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "stable_sort_records",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 6/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "stable_sort_records",
+      "function_name": "sort_records",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "duration_sec": 0.9795
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "records": [
+              [
+                "b",
+                "",
+                "c"
+              ],
+              [
+                "",
+                "B",
+                "c"
+              ],
+              [
+                "a",
+                "b",
+                "C"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "",
+              "B",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "C"
+            ],
+            [
+              "b",
+              "",
+              "c"
+            ]
+          ],
+          "actual": [
+            [
+              "",
+              "B",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "C"
+            ],
+            [
+              "b",
+              "",
+              "c"
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "records": [
+              [
+                "apple",
+                "banana",
+                "cat"
+              ],
+              [
+                "Apple",
+                "Banana",
+                "Cat"
+              ],
+              [
+                "APPLE",
+                "BANANA",
+                "CAT"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "apple",
+              "banana",
+              "cat"
+            ],
+            [
+              "Apple",
+              "Banana",
+              "Cat"
+            ],
+            [
+              "APPLE",
+              "BANANA",
+              "CAT"
+            ]
+          ],
+          "actual": [
+            [
+              "apple",
+              "banana",
+              "cat"
+            ],
+            [
+              "Apple",
+              "Banana",
+              "Cat"
+            ],
+            [
+              "APPLE",
+              "BANANA",
+              "CAT"
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "",
+                "",
+                ""
+              ],
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "",
+                "a",
+                "b"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "actual": [
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "A",
+                "b",
+                "C"
+              ],
+              [
+                "a",
+                "B",
+                "c"
+              ],
+              [
+                "a",
+                "b",
+                "c"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "A",
+              "b",
+              "C"
+            ],
+            [
+              "a",
+              "B",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "actual": [
+            [
+              "A",
+              "b",
+              "C"
+            ],
+            [
+              "a",
+              "B",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "x",
+                "y",
+                "z"
+              ],
+              [
+                "x",
+                "Y",
+                "z"
+              ],
+              [
+                "x",
+                "y",
+                "Z"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "x",
+              "y",
+              "z"
+            ],
+            [
+              "x",
+              "Y",
+              "z"
+            ],
+            [
+              "x",
+              "y",
+              "Z"
+            ]
+          ],
+          "actual": [
+            [
+              "x",
+              "y",
+              "z"
+            ],
+            [
+              "x",
+              "Y",
+              "z"
+            ],
+            [
+              "x",
+              "y",
+              "Z"
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "",
+                "b",
+                "c"
+              ],
+              [
+                "A",
+                "b",
+                "c"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "",
+              "b",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            [
+              "A",
+              "b",
+              "c"
+            ]
+          ],
+          "actual": [
+            [
+              "",
+              "b",
+              "c"
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            [
+              "A",
+              "b",
+              "c"
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "c",
+                "b",
+                "a"
+              ],
+              [
+                "c",
+                "b",
+                "A"
+              ],
+              [
+                "c",
+                "B",
+                "a"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "c",
+              "B",
+              "a"
+            ],
+            [
+              "c",
+              "b",
+              "a"
+            ],
+            [
+              "c",
+              "b",
+              "A"
+            ]
+          ],
+          "actual": [
+            [
+              "c",
+              "b",
+              "a"
+            ],
+            [
+              "c",
+              "b",
+              "A"
+            ],
+            [
+              "c",
+              "B",
+              "a"
+            ]
+          ],
+          "result": "failed",
+          "reason": "wrong_output"
+        }
+      ]
+    }
+  }
+}

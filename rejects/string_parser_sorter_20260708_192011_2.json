@@ -1,0 +1,203 @@
+{
+  "raw_output": "{\n  \"id\": \"string_parser_sorter\",\n  \"title\": \"字符串解析与稳定排序\",\n  \"statement\": \"给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...。需要将字符串解析成字典，并按以下规则进行排序：1. 按键的字母顺序升序排列；2. 若键相同，则按值的字母顺序升序排列；3. 若键和值都相同，则保持原顺序（稳定排序）。注意：值可能包含转义字符 \\\\n 和 \\\\t，以及特殊字符 = 和 ,。边界条件：输入字符串可能为空，或包含空字段（如 ,,,）。\",\n  \"input_desc\": \"参数是一个字符串，表示键值对集合。\",\n  \"output_desc\": \"返回一个字典，按键值对解析后按规则排序后的结果。\",\n  \"signature\": \"def parse_and_sort(s: str) -> dict:\",\n  \"forbidden\": [\"\\\\s\", \"split(\", \"re.\"],\n  \"reference_solution\": \"def parse_and_sort(s: str) -> dict:\\n    pairs = []\\n    current_key = None\\n    current_value = ''\\n    i = 0\\n    while i < len(s):\\n        if s[i] == '=' and current_key is None:\\n            current_key = ''\\n            i += 1\\n            continue\\n        if s[i] == ',' and current_key is not None:\\n            pairs.append((current_key, current_value))\\n            current_key = None\\n            current_value = ''\\n            i += 1\\n            continue\\n        if current_key is not None:\\n            if s[i] == '\\\\\\\\' and i + 1 < len(s):\\n                if s[i + 1] == 'n':\\n                    current_value += '\\\\n'\\n                    i += 2\\n                    continue\\n                elif s[i + 1] == 't':\\n                    current_value += '\\\\t'\\n                    i += 2\\n                    continue\\n            current_value += s[i]\\n        else:\\n            if s[i] == ',':\\n                i += 1\\n                continue\\n            current_key = s[i]\\n        i += 1\\n    if current_key is not None:\\n        pairs.append((current_key, current_value))\\n    \\n    # Sort by key then value, maintaining original order for ties\\n    sorted_pairs = sorted(pairs, key=lambda x: (x[0], x[1]))\\n    \\n    return dict(sorted_pairs)\",\n  \"public_tests\": [\n    {\"id\": \"p-0\", \"kwargs\": {\"s\": \"a=1,b=2,c=3\"}, \"expected\": \"{'a': '1', 'b': '2', 'c': '3'}\"},\n    {\"id\": \"p-1\", \"kwargs\": {\"s\": \"z=3,y=2,x=1\"}, \"expected\": \"{'x': '1', 'y': '2', 'z': '3'}\"}\n  ],\n  \"hidden_tests\": [\n    {\"id\": \"a-0\", \"kwargs\": {\"s\": \"key1=value1,key2=value2\"}, \"expected\": \"{'key1': 'value1', 'key2': 'value2'}\"},\n    {\"id\": \"a-1\", \"kwargs\": {\"s\": \"a=1,a=2\"}, \"expected\": \"{'a': '2'}\"},\n    {\"id\": \"a-2\", \"kwargs\": {\"s\": \"a=\\\\n,b=\\\\t\"}, \"expected\": \"{'a': '\\\\n', 'b': '\\\\t'}\"},\n    {\"id\": \"a-3\", \"kwargs\": {\"s\": \"a=1,,b=2\"}, \"expected\": \"{'a': '1', 'b': '2'}\"},\n    {\"id\": \"a-4\", \"kwargs\": {\"s\": \"b=2,a=1,b=3\"}, \"expected\": \"{'a': '1', 'b': '3'}\"}\n  ]\n}",
+  "problem": {
+    "id": "string_parser_sorter",
+    "title": "字符串解析与稳定排序",
+    "statement": "给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...。需要将字符串解析成字典，并按以下规则进行排序：1. 按键的字母顺序升序排列；2. 若键相同，则按值的字母顺序升序排列；3. 若键和值都相同，则保持原顺序（稳定排序）。注意：值可能包含转义字符 \\n 和 \\t，以及特殊字符 = 和 ,。边界条件：输入字符串可能为空，或包含空字段（如 ,,,）。",
+    "input_desc": "参数是一个字符串，表示键值对集合。",
+    "output_desc": "返回一个字典，按键值对解析后按规则排序后的结果。",
+    "signature": "def parse_and_sort(s: str) -> dict:",
+    "forbidden": [
+      "\\s",
+      "split(",
+      "re."
+    ],
+    "reference_solution": "def parse_and_sort(s: str) -> dict:\n    pairs = []\n    current_key = None\n    current_value = ''\n    i = 0\n    while i < len(s):\n        if s[i] == '=' and current_key is None:\n            current_key = ''\n            i += 1\n            continue\n        if s[i] == ',' and current_key is not None:\n            pairs.append((current_key, current_value))\n            current_key = None\n            current_value = ''\n            i += 1\n            continue\n        if current_key is not None:\n            if s[i] == '\\\\' and i + 1 < len(s):\n                if s[i + 1] == 'n':\n                    current_value += '\\n'\n                    i += 2\n                    continue\n                elif s[i + 1] == 't':\n                    current_value += '\\t'\n                    i += 2\n                    continue\n            current_value += s[i]\n        else:\n            if s[i] == ',':\n                i += 1\n                continue\n            current_key = s[i]\n        i += 1\n    if current_key is not None:\n        pairs.append((current_key, current_value))\n    \n    # Sort by key then value, maintaining original order for ties\n    sorted_pairs = sorted(pairs, key=lambda x: (x[0], x[1]))\n    \n    return dict(sorted_pairs)",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "s": "a=1,b=2,c=3"
+        },
+        "expected": "{'a': '1', 'b': '2', 'c': '3'}"
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "s": "z=3,y=2,x=1"
+        },
+        "expected": "{'x': '1', 'y': '2', 'z': '3'}"
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "s": "key1=value1,key2=value2"
+        },
+        "expected": "{'key1': 'value1', 'key2': 'value2'}"
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "s": "a=1,a=2"
+        },
+        "expected": "{'a': '2'}"
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "s": "a=\\n,b=\\t"
+        },
+        "expected": "{'a': '\\n', 'b': '\\t'}"
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "s": "a=1,,b=2"
+        },
+        "expected": "{'a': '1', 'b': '2'}"
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "s": "b=2,a=1,b=3"
+        },
+        "expected": "{'a': '1', 'b': '3'}"
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "string_parser_sorter",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 0/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "string_parser_sorter",
+      "function_name": "parse_and_sort",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 0,
+        "failed": 7,
+        "errors": 0,
+        "duration_sec": 0.8631
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "s": "a=1,b=2,c=3"
+          },
+          "expected": "{'a': '1', 'b': '2', 'c': '3'}",
+          "actual": {
+            "a": "=1",
+            "b": "=2",
+            "c": "=3"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "s": "z=3,y=2,x=1"
+          },
+          "expected": "{'x': '1', 'y': '2', 'z': '3'}",
+          "actual": {
+            "x": "=1",
+            "y": "=2",
+            "z": "=3"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "s": "key1=value1,key2=value2"
+          },
+          "expected": "{'key1': 'value1', 'key2': 'value2'}",
+          "actual": {
+            "k": "ey2=value2"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=1,a=2"
+          },
+          "expected": "{'a': '2'}",
+          "actual": {
+            "a": "=2"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=\\n,b=\\t"
+          },
+          "expected": "{'a': '\\n', 'b': '\\t'}",
+          "actual": {
+            "a": "=\n",
+            "b": "=\t"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=1,,b=2"
+          },
+          "expected": "{'a': '1', 'b': '2'}",
+          "actual": {
+            "a": "=1",
+            "b": "=2"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "s": "b=2,a=1,b=3"
+          },
+          "expected": "{'a': '1', 'b': '3'}",
+          "actual": {
+            "a": "=1",
+            "b": "=3"
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        }
+      ]
+    }
+  }
+}

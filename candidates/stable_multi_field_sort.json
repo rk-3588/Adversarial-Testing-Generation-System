@@ -1,0 +1,251 @@
+{
+  "id": "stable_multi_field_sort",
+  "title": "稳定多字段排序（忽略大小写，空字段最小）",
+  "statement": "编写函数 sort_records(records, key_index, reverse)，对记录列表进行稳定排序。records 是一个列表的列表，每个子列表表示一条记录，元素均为字符串。key_index 是排序依据的字段索引（从0开始）。reverse 为布尔值，True 表示降序，False 表示升序。排序规则：1）空字符串视为最小值；2）非空字符串忽略大小写进行比较（即不区分大小写）；3）如果排序键相同，则保持它们在原列表中的相对顺序（稳定排序）。返回排序后的新列表。",
+  "input_desc": "records: list[list[str]], 每条记录长度相同; key_index: int, 排序字段索引; reverse: bool, 是否降序",
+  "output_desc": "list[list[str]], 排序后的记录列表",
+  "signature": "def sort_records(records: list[list[str]], key_index: int, reverse: bool) -> list[list[str]]:",
+  "forbidden": [],
+  "reference_solution": "def sort_records(records, key_index, reverse):\n    def get_key(rec):\n        val = rec[key_index]\n        if val == '':\n            return (0, '')\n        else:\n            return (1, val.lower())\n    return sorted(records, key=get_key, reverse=reverse)",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "records": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "",
+            "c"
+          ],
+          [
+            "A",
+            "d"
+          ]
+        ],
+        "key_index": 0,
+        "reverse": false
+      },
+      "expected": [
+        [
+          "",
+          "c"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "A",
+          "d"
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "records": [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "a",
+            "y"
+          ],
+          [
+            "c",
+            "z"
+          ]
+        ],
+        "key_index": 0,
+        "reverse": true
+      },
+      "expected": [
+        [
+          "c",
+          "z"
+        ],
+        [
+          "b",
+          "x"
+        ],
+        [
+          "a",
+          "y"
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "records": [
+          [
+            "",
+            ""
+          ],
+          [
+            "a",
+            ""
+          ],
+          [
+            "",
+            "b"
+          ]
+        ],
+        "key_index": 0,
+        "reverse": false
+      },
+      "expected": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "b"
+        ],
+        [
+          "a",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "records": [
+          [
+            "a",
+            "1"
+          ],
+          [
+            "A",
+            "2"
+          ],
+          [
+            "b",
+            "3"
+          ]
+        ],
+        "key_index": 0,
+        "reverse": false
+      },
+      "expected": [
+        [
+          "a",
+          "1"
+        ],
+        [
+          "A",
+          "2"
+        ],
+        [
+          "b",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "records": [
+          [
+            "b",
+            "x"
+          ],
+          [
+            "",
+            "y"
+          ],
+          [
+            "a",
+            "z"
+          ]
+        ],
+        "key_index": 0,
+        "reverse": true
+      },
+      "expected": [
+        [
+          "b",
+          "x"
+        ],
+        [
+          "a",
+          "z"
+        ],
+        [
+          "",
+          "y"
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "records": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "key_index": 0,
+        "reverse": false
+      },
+      "expected": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "records": [
+          [
+            "c",
+            "1"
+          ],
+          [
+            "b",
+            "2"
+          ],
+          [
+            "a",
+            "3"
+          ]
+        ],
+        "key_index": 1,
+        "reverse": true
+      },
+      "expected": [
+        [
+          "a",
+          "3"
+        ],
+        [
+          "b",
+          "2"
+        ],
+        [
+          "c",
+          "1"
+        ]
+      ]
+    }
+  ]
+}

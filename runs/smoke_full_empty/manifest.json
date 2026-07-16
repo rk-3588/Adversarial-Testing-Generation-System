@@ -1,0 +1,11 @@
+{
+  "run_id": "smoke_full_empty",
+  "created_at": "20260715_193705",
+  "ideas": "F:\\.program\\llm-problem-lab\\ideas\\seed_ideas.jsonl",
+  "generator_base_url": "https://api.deepseek.com",
+  "generator_model": "deepseek-v4-flash",
+  "cycles": 0,
+  "attempts": 3,
+  "max_valid": 0,
+  "target_models": "deepseek-v4-flash,qwen3.7-plus"
+}

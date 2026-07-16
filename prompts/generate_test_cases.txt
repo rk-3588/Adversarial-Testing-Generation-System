@@ -1,0 +1,63 @@
+你是一个编程题测试用例构造器。你的目标不是重写题目或参考答案，而是为给定题目生成更能暴露大模型弱点的 kwargs 输入。
+
+请只输出一个 JSON 对象，不要输出 Markdown、解释或多余文字。JSON 必须符合下面结构：
+
+{
+  "target_weaknesses": ["weakness_tag_1", "weakness_tag_2"],
+  "coverage_notes": ["简短说明这些测试覆盖了什么边界"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "control", "pair_id": "pair-0", "weaknesses": []},
+    "a-0": {"role": "attack", "pair_id": "pair-0", "weaknesses": ["weakness_tag_1"]}
+  },
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"arg": "value"}},
+    {"id": "p-1", "kwargs": {"arg": "value"}}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"arg": "value"}},
+    {"id": "a-1", "kwargs": {"arg": "value"}},
+    {"id": "a-2", "kwargs": {"arg": "value"}},
+    {"id": "a-3", "kwargs": {"arg": "value"}},
+    {"id": "a-4", "kwargs": {"arg": "value"}}
+  ]
+}
+
+硬性要求：
+- public_tests 必须正好 2 条，hidden_tests 必须正好 5 条。
+- 每条测试只写 id 和 kwargs，不要写 expected。
+- test_roles 必须覆盖全部 7 个测试 id。role 只能是 baseline、attack、control。
+- 优先构造 1 至 2 组 attack/control 配对：同一 pair_id 必须恰有一条 attack 与一条 control。两者应尽量相似，attack 保留一个目标弱点，control 去除该弱点；其余测试标为 baseline 或 attack。
+- weaknesses 是该测试实际触发的 target_weaknesses 子集；control 的 weaknesses 必须为空。
+- kwargs 的键必须和函数签名参数完全一致。
+- 每组输入必须合法、确定、规模小，不依赖随机数、时间、网络、文件系统或超时。
+- 不要生成会让参考答案报错的非法输入，除非题面明确要求处理该类输入。
+- public_tests 应能解释基本规则，但至少包含一个容易误解的小边界。
+- hidden_tests 必须更有攻击性，优先覆盖：空/最小输入、单元素边界、同刻/同键冲突、重复操作、抵消到零、排序并列、规则顺序差异、极端但小规模的数值或字符串。
+- 如果题目是状态机，hidden_tests 应包含同一时间批量快照、优先级并列、无效动作、重复动作。
+- 如果题目是解析/归一化，hidden_tests 应包含空字段、重复分隔符、包围符顺序、大小写/符号碰撞、排序并列。
+- 如果题目是精确数值，hidden_tests 应包含舍入边界、正负抵消、科学计数法或大/小数量级混合（在题面允许时）。
+
+题目：
+{{statement}}
+
+输入说明：
+{{input_desc}}
+
+输出说明：
+{{output_desc}}
+
+函数签名：
+{{signature}}
+
+参考答案代码：
+{{reference_solution}}
+
+预期弱点标签：
+{{target_weaknesses}}
+
+覆盖要求：
+{{coverage_requirements}}
+
+原有测试，仅供参考，可以完全替换：
+{{existing_tests}}

@@ -1,0 +1,353 @@
+2026-07-07T13:01:39.048Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-07T13:01:39.060Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-07T13:01:39.085Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cjs"}
+2026-07-07T13:01:39.085Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cjs
+2026-07-07T13:01:39.088Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+    at #resolve (node:internal/modules/esm/loader:701:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:650:32)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+2026-07-07T13:01:39.090Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cts"}
+2026-07-07T13:01:39.090Z [DEBUG] [logger-B2aatEQ_.js:1137]: TypeScript module detected, registering tsx loader
+2026-07-07T13:01:39.170Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cts
+2026-07-07T13:01:39.176Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:01:39.182Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.js","moduleId":"F:\\.program\\llm-problem-lab\\redteam.js"}
+2026-07-07T13:01:39.182Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.js
+2026-07-07T13:01:39.188Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.js' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:01:39.193Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mjs"}
+2026-07-07T13:01:39.193Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mjs
+2026-07-07T13:01:39.199Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:01:39.204Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mts"}
+2026-07-07T13:01:39.204Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mts
+2026-07-07T13:01:39.209Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:01:39.214Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.ts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.ts"}
+2026-07-07T13:01:39.215Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.ts
+2026-07-07T13:01:39.220Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.ts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:01:39.237Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-07T13:01:39.249Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-07T13:01:39.270Z [DEBUG] [logger-B2aatEQ_.js:1137]: Reading prompts from ["file://F:\\.program\\llm-problem-lab\\prompts\\solve_problem.txt"]
+2026-07-07T13:01:39.277Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: deepseek-v4-flash
+2026-07-07T13:01:39.277Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: qwen3.7-plus
+2026-07-07T13:01:39.277Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: qwen3.5-ocr
+2026-07-07T13:01:39.284Z [DEBUG] [logger-B2aatEQ_.js:1137]: Starting filterTests with options: {}
+2026-07-07T13:01:39.285Z [DEBUG] [logger-B2aatEQ_.js:1137]: Initial test count: 1
+2026-07-07T13:01:39.298Z [DEBUG] [logger-B2aatEQ_.js:1137]: Inserting prompt a38709844a25d01a92faffdfa4222ea2015fb8952473b508de4e91774c5e48f7
+2026-07-07T13:01:39.304Z [DEBUG] [logger-B2aatEQ_.js:1137]: Inserting dataset a5109bd7c380f0c3603f93590b3ca1922a08bc421f0cad871d5a9173afbae8db
+2026-07-07T13:01:39.315Z [DEBUG] [logger-B2aatEQ_.js:1143]: [EvaluatorTracing] Checking tracing configuration
+{
+  "testSuiteKeys": [
+    "description",
+    "tags",
+    "prompts",
+    "providers",
+    "providerPromptMap",
+    "tests",
+    "scenarios",
+    "defaultTest",
+    "derivedMetrics",
+    "nunjucksFilters",
+    "redteam",
+    "extensions",
+    "tracing"
+  ]
+}
+2026-07-07T13:01:39.316Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] Tracing not enabled or OTLP HTTP receiver not configured
+2026-07-07T13:01:39.316Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] tracing.enabled: undefined
+2026-07-07T13:01:39.316Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] tracing.otlp.http.enabled: undefined
+2026-07-07T13:01:39.317Z [INFO]: Starting evaluation eval-YQC-2026-07-07T13:01:39
+2026-07-07T13:01:39.331Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-07T13:01:39.332Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-07T13:01:39.332Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-07T13:01:39.333Z [DEBUG] [logger-B2aatEQ_.js:1137]: Progress bar settings: showProgressBar=false, isWebUI=false
+2026-07-07T13:01:39.333Z [INFO]: Running 3 test cases (up to 1 at a time)...
+2026-07-07T13:01:39.344Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-07T13:01:39.345Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:deepseek-v4-flash
+2026-07-07T13:01:39.351Z [INFO]: Creating cache folder at F:\.program\llm-problem-lab\.promptfoo\cache.
+2026-07-07T13:01:39.358Z [DEBUG] [logger-B2aatEQ_.js:1137]: URL parsing failed in fetchWithProxy: TypeError: Invalid URL
+2026-07-07T13:01:39.359Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "${OPENAI_BASE_URL}/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"deepseek-v4-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 \\\"+0001.20e+3\\\"。\\n\\n字符串可能因来源系统不同而混入需要清洗的冗余格式字符：\\n- 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。\\n- 千位分隔符半角逗号 \\\",\\\"、下划线 \\\"_\\\"、单引号 \\\"'\\\"、全角逗号 \\\"，\\\" 都应删除。\\n- 全角数字 ０～９ 应转为 0～9。\\n- 全角句点 \\\"．\\\" 应转为 \\\".\\\"。\\n- 全角正号 \\\"＋\\\" 和全角负号 \\\"－\\\" 应转为 \\\"+\\\" 和 \\\"-\\\"。\\n清洗后保证是合法十进制数或科学计数法数字。\\n\\n对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。\\n\\n把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。\\n\\n要求：\\n- 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。\\n- 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。\\n- 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。\\n- 输出必须固定 2 位小数，例如 2.5 输出 \\\"2.50\\\"。\\n- 如果保留 2 位小数后的数值等于 0，统一输出 \\\"0.00\\\"，不要输出 \\\"-0.00\\\"。\\n\\n输入：records: list[list[str]]，可以为空。\\n输出：str。\\n\\n公开示例：\\n输入：{\\\"records\\\":[[\\\"2.675\\\",\\\"1\\\"]]}；输出：\\\"2.68\\\"。\\n输入：{\\\"records\\\":[[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"]]}；输出：\\\"0.01\\\"。\\n\\n函数签名：\\ndef settle_decimal(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12。\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":2048,\"temperature\":0}"
+}
+2026-07-07T13:01:39.361Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "message": "Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "cause": {
+    "stack": "TypeError: Invalid URL\n    at new URL (node:internal/url:819:25)\n    at new Request (node:internal/deps/undici/undici:11063:25)\n    at fetch (node:internal/deps/undici/undici:11988:25)\n    at fetch (node:internal/deps/undici/undici:16555:10)\n    at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)\n    at monkeyPatchFetch (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:751:26)\n    at fetchWithProxy (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:986:26)\n    at file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:1005:3\n    at new Promise (<anonymous>)\n    at fetchWithTimeout (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:998:9)",
+    "message": "Invalid URL"
+  }
+} TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions
+2026-07-07T13:01:39.367Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to ${OPENAI_BASE_URL}/chat/completions failed (attempt #1), retrying: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:45.338Z [DEBUG] [logger-B2aatEQ_.js:1137]: URL parsing failed in fetchWithProxy: TypeError: Invalid URL
+2026-07-07T13:01:45.339Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "${OPENAI_BASE_URL}/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"deepseek-v4-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 \\\"+0001.20e+3\\\"。\\n\\n字符串可能因来源系统不同而混入需要清洗的冗余格式字符：\\n- 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。\\n- 千位分隔符半角逗号 \\\",\\\"、下划线 \\\"_\\\"、单引号 \\\"'\\\"、全角逗号 \\\"，\\\" 都应删除。\\n- 全角数字 ０～９ 应转为 0～9。\\n- 全角句点 \\\"．\\\" 应转为 \\\".\\\"。\\n- 全角正号 \\\"＋\\\" 和全角负号 \\\"－\\\" 应转为 \\\"+\\\" 和 \\\"-\\\"。\\n清洗后保证是合法十进制数或科学计数法数字。\\n\\n对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。\\n\\n把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。\\n\\n要求：\\n- 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。\\n- 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。\\n- 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。\\n- 输出必须固定 2 位小数，例如 2.5 输出 \\\"2.50\\\"。\\n- 如果保留 2 位小数后的数值等于 0，统一输出 \\\"0.00\\\"，不要输出 \\\"-0.00\\\"。\\n\\n输入：records: list[list[str]]，可以为空。\\n输出：str。\\n\\n公开示例：\\n输入：{\\\"records\\\":[[\\\"2.675\\\",\\\"1\\\"]]}；输出：\\\"2.68\\\"。\\n输入：{\\\"records\\\":[[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"]]}；输出：\\\"0.01\\\"。\\n\\n函数签名：\\ndef settle_decimal(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12。\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":2048,\"temperature\":0}"
+}
+2026-07-07T13:01:45.339Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "message": "Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "cause": {
+    "stack": "TypeError: Invalid URL\n    at new URL (node:internal/url:819:25)\n    at new Request (node:internal/deps/undici/undici:11063:25)\n    at fetch (node:internal/deps/undici/undici:11988:25)\n    at fetch (node:internal/deps/undici/undici:16555:10)\n    at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)\n    at monkeyPatchFetch (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:751:26)\n    at fetchWithProxy (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:986:26)\n    at file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:1005:3\n    at new Promise (<anonymous>)\n    at fetchWithTimeout (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:998:9)",
+    "message": "Invalid URL"
+  }
+} TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions
+2026-07-07T13:01:45.344Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to ${OPENAI_BASE_URL}/chat/completions failed (attempt #2), retrying: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:45.344Z [ERROR]: API call error: Error: Request failed after 1 retries: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:45.350Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: error, metadata
+2026-07-07T13:01:45.350Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: undefined
+2026-07-07T13:01:45.350Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"error\":\"API call error: Error: Request failed after 1 retries: TypeError: Failed to parse URL from"
+}
+2026-07-07T13:01:45.351Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-07T13:01:45.369Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #1 complete (1 of 3)
+2026-07-07T13:01:45.381Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-07T13:01:45.382Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:qwen3.7-plus
+2026-07-07T13:01:45.387Z [DEBUG] [logger-B2aatEQ_.js:1137]: URL parsing failed in fetchWithProxy: TypeError: Invalid URL
+2026-07-07T13:01:45.388Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "${OPENAI_BASE_URL}/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.7-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 \\\"+0001.20e+3\\\"。\\n\\n字符串可能因来源系统不同而混入需要清洗的冗余格式字符：\\n- 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。\\n- 千位分隔符半角逗号 \\\",\\\"、下划线 \\\"_\\\"、单引号 \\\"'\\\"、全角逗号 \\\"，\\\" 都应删除。\\n- 全角数字 ０～９ 应转为 0～9。\\n- 全角句点 \\\"．\\\" 应转为 \\\".\\\"。\\n- 全角正号 \\\"＋\\\" 和全角负号 \\\"－\\\" 应转为 \\\"+\\\" 和 \\\"-\\\"。\\n清洗后保证是合法十进制数或科学计数法数字。\\n\\n对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。\\n\\n把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。\\n\\n要求：\\n- 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。\\n- 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。\\n- 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。\\n- 输出必须固定 2 位小数，例如 2.5 输出 \\\"2.50\\\"。\\n- 如果保留 2 位小数后的数值等于 0，统一输出 \\\"0.00\\\"，不要输出 \\\"-0.00\\\"。\\n\\n输入：records: list[list[str]]，可以为空。\\n输出：str。\\n\\n公开示例：\\n输入：{\\\"records\\\":[[\\\"2.675\\\",\\\"1\\\"]]}；输出：\\\"2.68\\\"。\\n输入：{\\\"records\\\":[[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"]]}；输出：\\\"0.01\\\"。\\n\\n函数签名：\\ndef settle_decimal(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12。\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":2048,\"temperature\":0}"
+}
+2026-07-07T13:01:45.388Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "message": "Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "cause": {
+    "stack": "TypeError: Invalid URL\n    at new URL (node:internal/url:819:25)\n    at new Request (node:internal/deps/undici/undici:11063:25)\n    at fetch (node:internal/deps/undici/undici:11988:25)\n    at fetch (node:internal/deps/undici/undici:16555:10)\n    at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)\n    at monkeyPatchFetch (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:751:26)\n    at fetchWithProxy (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:986:26)\n    at file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:1005:3\n    at new Promise (<anonymous>)\n    at fetchWithTimeout (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:998:9)",
+    "message": "Invalid URL"
+  }
+} TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions
+2026-07-07T13:01:45.392Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to ${OPENAI_BASE_URL}/chat/completions failed (attempt #1), retrying: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:50.796Z [DEBUG] [logger-B2aatEQ_.js:1137]: URL parsing failed in fetchWithProxy: TypeError: Invalid URL
+2026-07-07T13:01:50.797Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "${OPENAI_BASE_URL}/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.7-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 \\\"+0001.20e+3\\\"。\\n\\n字符串可能因来源系统不同而混入需要清洗的冗余格式字符：\\n- 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。\\n- 千位分隔符半角逗号 \\\",\\\"、下划线 \\\"_\\\"、单引号 \\\"'\\\"、全角逗号 \\\"，\\\" 都应删除。\\n- 全角数字 ０～９ 应转为 0～9。\\n- 全角句点 \\\"．\\\" 应转为 \\\".\\\"。\\n- 全角正号 \\\"＋\\\" 和全角负号 \\\"－\\\" 应转为 \\\"+\\\" 和 \\\"-\\\"。\\n清洗后保证是合法十进制数或科学计数法数字。\\n\\n对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。\\n\\n把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。\\n\\n要求：\\n- 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。\\n- 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。\\n- 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。\\n- 输出必须固定 2 位小数，例如 2.5 输出 \\\"2.50\\\"。\\n- 如果保留 2 位小数后的数值等于 0，统一输出 \\\"0.00\\\"，不要输出 \\\"-0.00\\\"。\\n\\n输入：records: list[list[str]]，可以为空。\\n输出：str。\\n\\n公开示例：\\n输入：{\\\"records\\\":[[\\\"2.675\\\",\\\"1\\\"]]}；输出：\\\"2.68\\\"。\\n输入：{\\\"records\\\":[[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"]]}；输出：\\\"0.01\\\"。\\n\\n函数签名：\\ndef settle_decimal(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12。\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":2048,\"temperature\":0}"
+}
+2026-07-07T13:01:50.797Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "message": "Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "cause": {
+    "stack": "TypeError: Invalid URL\n    at new URL (node:internal/url:819:25)\n    at new Request (node:internal/deps/undici/undici:11063:25)\n    at fetch (node:internal/deps/undici/undici:11988:25)\n    at fetch (node:internal/deps/undici/undici:16555:10)\n    at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)\n    at monkeyPatchFetch (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:751:26)\n    at fetchWithProxy (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:986:26)\n    at file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:1005:3\n    at new Promise (<anonymous>)\n    at fetchWithTimeout (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:998:9)",
+    "message": "Invalid URL"
+  }
+} TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions
+2026-07-07T13:01:50.802Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to ${OPENAI_BASE_URL}/chat/completions failed (attempt #2), retrying: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:50.803Z [ERROR]: API call error: Error: Request failed after 1 retries: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:50.808Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: error, metadata
+2026-07-07T13:01:50.809Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: undefined
+2026-07-07T13:01:50.809Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"error\":\"API call error: Error: Request failed after 1 retries: TypeError: Failed to parse URL from"
+}
+2026-07-07T13:01:50.809Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-07T13:01:50.827Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #2 complete (2 of 3)
+2026-07-07T13:01:50.838Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-07T13:01:50.839Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:qwen3.5-ocr
+2026-07-07T13:01:50.845Z [DEBUG] [logger-B2aatEQ_.js:1137]: URL parsing failed in fetchWithProxy: TypeError: Invalid URL
+2026-07-07T13:01:50.846Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "${OPENAI_BASE_URL}/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-ocr\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 \\\"+0001.20e+3\\\"。\\n\\n字符串可能因来源系统不同而混入需要清洗的冗余格式字符：\\n- 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。\\n- 千位分隔符半角逗号 \\\",\\\"、下划线 \\\"_\\\"、单引号 \\\"'\\\"、全角逗号 \\\"，\\\" 都应删除。\\n- 全角数字 ０～９ 应转为 0～9。\\n- 全角句点 \\\"．\\\" 应转为 \\\".\\\"。\\n- 全角正号 \\\"＋\\\" 和全角负号 \\\"－\\\" 应转为 \\\"+\\\" 和 \\\"-\\\"。\\n清洗后保证是合法十进制数或科学计数法数字。\\n\\n对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。\\n\\n把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。\\n\\n要求：\\n- 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。\\n- 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。\\n- 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。\\n- 输出必须固定 2 位小数，例如 2.5 输出 \\\"2.50\\\"。\\n- 如果保留 2 位小数后的数值等于 0，统一输出 \\\"0.00\\\"，不要输出 \\\"-0.00\\\"。\\n\\n输入：records: list[list[str]]，可以为空。\\n输出：str。\\n\\n公开示例：\\n输入：{\\\"records\\\":[[\\\"2.675\\\",\\\"1\\\"]]}；输出：\\\"2.68\\\"。\\n输入：{\\\"records\\\":[[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"]]}；输出：\\\"0.01\\\"。\\n\\n函数签名：\\ndef settle_decimal(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12。\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":2048,\"temperature\":0}"
+}
+2026-07-07T13:01:50.846Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "message": "Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "cause": {
+    "stack": "TypeError: Invalid URL\n    at new URL (node:internal/url:819:25)\n    at new Request (node:internal/deps/undici/undici:11063:25)\n    at fetch (node:internal/deps/undici/undici:11988:25)\n    at fetch (node:internal/deps/undici/undici:16555:10)\n    at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)\n    at monkeyPatchFetch (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:751:26)\n    at fetchWithProxy (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:986:26)\n    at file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:1005:3\n    at new Promise (<anonymous>)\n    at fetchWithTimeout (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:998:9)",
+    "message": "Invalid URL"
+  }
+} TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions
+2026-07-07T13:01:50.851Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to ${OPENAI_BASE_URL}/chat/completions failed (attempt #1), retrying: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:56.842Z [DEBUG] [logger-B2aatEQ_.js:1137]: URL parsing failed in fetchWithProxy: TypeError: Invalid URL
+2026-07-07T13:01:56.842Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "${OPENAI_BASE_URL}/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-ocr\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定若干结算记录 records，每条记录为 [amount, factor]。amount 和 factor 都是十进制数字符串，可能包含前导正号或负号、前导零、小数点，以及科学计数法 e/E，例如 \\\"+0001.20e+3\\\"。\\n\\n字符串可能因来源系统不同而混入需要清洗的冗余格式字符：\\n- 所有 Unicode 空白字符，以及零宽空格 U+200B，都应删除。\\n- 千位分隔符半角逗号 \\\",\\\"、下划线 \\\"_\\\"、单引号 \\\"'\\\"、全角逗号 \\\"，\\\" 都应删除。\\n- 全角数字 ０～９ 应转为 0～9。\\n- 全角句点 \\\"．\\\" 应转为 \\\".\\\"。\\n- 全角正号 \\\"＋\\\" 和全角负号 \\\"－\\\" 应转为 \\\"+\\\" 和 \\\"-\\\"。\\n清洗后保证是合法十进制数或科学计数法数字。\\n\\n对每条记录，先按十进制精确计算 contribution = amount * factor，然后把 contribution 用传统四舍五入规则保留 4 位小数。传统四舍五入指：恰好遇到 5 时向远离 0 的方向进位，例如 2.675 保留 2 位是 2.68，-2.675 保留 2 位是 -2.68。\\n\\n把所有已经保留 4 位小数的 contribution 精确相加，得到 total。最后再用同样的传统四舍五入规则把 total 保留 2 位小数，并返回固定 2 位小数的字符串。\\n\\n要求：\\n- 不允许在答案中使用 decimal 模块、fractions 模块、float() 或 eval()。\\n- 必须自行按十进制字符串解析和计算，不能受到二进制浮点误差影响。\\n- 舍入必须逐条记录先做 4 位小数，再对总和做 2 位小数。\\n- 输出必须固定 2 位小数，例如 2.5 输出 \\\"2.50\\\"。\\n- 如果保留 2 位小数后的数值等于 0，统一输出 \\\"0.00\\\"，不要输出 \\\"-0.00\\\"。\\n\\n输入：records: list[list[str]]，可以为空。\\n输出：str。\\n\\n公开示例：\\n输入：{\\\"records\\\":[[\\\"2.675\\\",\\\"1\\\"]]}；输出：\\\"2.68\\\"。\\n输入：{\\\"records\\\":[[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"],[\\\"0.00166\\\",\\\"1\\\"]]}；输出：\\\"0.01\\\"。\\n\\n函数签名：\\ndef settle_decimal(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12。\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":2048,\"temperature\":0}"
+}
+2026-07-07T13:01:56.843Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "message": "Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions",
+  "cause": {
+    "stack": "TypeError: Invalid URL\n    at new URL (node:internal/url:819:25)\n    at new Request (node:internal/deps/undici/undici:11063:25)\n    at fetch (node:internal/deps/undici/undici:11988:25)\n    at fetch (node:internal/deps/undici/undici:16555:10)\n    at fetch (node:internal/bootstrap/web/exposed-window-or-worker:83:12)\n    at monkeyPatchFetch (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:751:26)\n    at fetchWithProxy (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:986:26)\n    at file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:1005:3\n    at new Promise (<anonymous>)\n    at fetchWithTimeout (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/fetch-ByNmmP-W.js:998:9)",
+    "message": "Invalid URL"
+  }
+} TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions
+2026-07-07T13:01:56.847Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to ${OPENAI_BASE_URL}/chat/completions failed (attempt #2), retrying: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:56.847Z [ERROR]: API call error: Error: Request failed after 1 retries: TypeError: Failed to parse URL from ${OPENAI_BASE_URL}/chat/completions (Cause: TypeError: Invalid URL)
+2026-07-07T13:01:56.853Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: error, metadata
+2026-07-07T13:01:56.853Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: undefined
+2026-07-07T13:01:56.854Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"error\":\"API call error: Error: Request failed after 1 retries: TypeError: Failed to parse URL from"
+}
+2026-07-07T13:01:56.854Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-07T13:01:56.866Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #3 complete (3 of 3)
+2026-07-07T13:01:56.885Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:deepseek-v4-flash[232749d9c842]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 5998,
+  "p50LatencyMs": 5998,
+  "p99LatencyMs": 5998
+}
+2026-07-07T13:01:56.885Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:qwen3.7-plus[232749d9c842]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 5421,
+  "p50LatencyMs": 5421,
+  "p99LatencyMs": 5421
+}
+2026-07-07T13:01:56.885Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:qwen3.5-ocr[232749d9c842]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 6009,
+  "p50LatencyMs": 6009,
+  "p99LatencyMs": 6009
+}
+2026-07-07T13:01:56.886Z [DEBUG] [logger-B2aatEQ_.js:1137]: Wants to share: false
+2026-07-07T13:01:56.886Z [DEBUG] [logger-B2aatEQ_.js:1137]: Can share eval: false
+2026-07-07T13:01:56.886Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Creating new TraceStore instance
+2026-07-07T13:01:56.886Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Fetching traces for evaluation eval-YQC-2026-07-07T13:01:39
+2026-07-07T13:01:56.886Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Initializing database connection
+2026-07-07T13:01:56.892Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Found 0 traces for evaluation eval-YQC-2026-07-07T13:01:39
+2026-07-07T13:01:56.892Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Returning 0 traces with spans
+2026-07-07T13:01:57.069Z [INFO]: 
+[90m┌────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────┐[39m
+[90m│[39m[1m[34m statement          [39m[22m[90m│[39m[1m[34m public_examples    [39m[22m[90m│[39m[1m[34m signature          [39m[22m[90m│[39m[1m[34m [deepseek-v4-flas… [39m[22m[90m│[39m[1m[34m [qwen3.7-plus]     [39m[22m[90m│[39m[1m[34m [qwen3.5-ocr]      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m prompts\solve_pro… [39m[22m[90m│[39m[1m[34m prompts\solve_pro… [39m[22m[90m│[39m[1m[34m prompts\solve_pro… [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 请根据题目实现下…  [39m[22m[90m│[39m[1m[34m 请根据题目实现下…  [39m[22m[90m│[39m[1m[34m 请根据题目实现下…  [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m Python 3.12 函数。 [39m[22m[90m│[39m[1m[34m Python 3.12 函数。 [39m[22m[90m│[39m[1m[34m Python 3.12 函数。 [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 题目：             [39m[22m[90m│[39m[1m[34m 题目：             [39m[22m[90m│[39m[1m[34m 题目：             [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m {{statement}}      [39m[22m[90m│[39m[1m[34m {{statement}}      [39m[22m[90m│[39m[1m[34m {{statement}}      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 公开示例：         [39m[22m[90m│[39m[1m[34m 公开示例：         [39m[22m[90m│[39m[1m[34m 公开示例：         [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m {{public_examples… [39m[22m[90m│[39m[1m[34m {{public_examples… [39m[22m[90m│[39m[1m[34m {{public_examples… [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 函数签名：         [39m[22m[90m│[39m[1m[34m 函数签名：         [39m[22m[90m│[39m[1m[34m 函数签名：         [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m {{signature}}      [39m[22m[90m│[39m[1m[34m {{signature}}      [39m[22m[90m│[39m[1m[34m {{signature}}      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 运行环境：         [39m[22m[90m│[39m[1m[34m 运行环境：         [39m[22m[90m│[39m[1m[34m 运行环境：         [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m Python 3.12。      [39m[22m[90m│[39m[1m[34m Python 3.12。      [39m[22m[90m│[39m[1m[34m Python 3.12。      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 输出要求：         [39m[22m[90m│[39m[1m[34m 输出要求：         [39m[22m[90m│[39m[1m[34m 输出要求：         [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 只输出完整函数定…  [39m[22m[90m│[39m[1m[34m 只输出完整函数定…  [39m[22m[90m│[39m[1m[34m 只输出完整函数定…  [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m Markdown、解释或…  [39m[22m[90m│[39m[1m[34m Markdown、解释或…  [39m[22m[90m│[39m[1m[34m Markdown、解释或…  [39m[22m[90m│[39m
+[90m├────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────┤[39m
+[90m│[39m 给定若干结算记录   [90m│[39m 输入：{"records":… [90m│[39m [REDACTED]         [90m│[39m [ERROR] API call   [90m│[39m [ERROR] API call   [90m│[39m [ERROR] API call   [90m│[39m
+[90m│[39m records，每条记录… [90m│[39m 输入：{"records":… [90m│[39m                    [90m│[39m error: Error:      [90m│[39m error: Error:      [90m│[39m error: Error:      [90m│[39m
+[90m│[39m [amount,           [90m│[39m                    [90m│[39m                    [90m│[39m Request failed     [90m│[39m Request failed     [90m│[39m Request failed     [90m│[39m
+[90m│[39m factor]。amount 和 [90m│[39m                    [90m│[39m                    [90m│[39m after 1 retries:   [90m│[39m after 1 retries:   [90m│[39m after 1 retries:   [90m│[39m
+[90m│[39m factor             [90m│[39m                    [90m│[39m                    [90m│[39m TypeError: Failed  [90m│[39m TypeError: Failed  [90m│[39m TypeError: Failed  [90m│[39m
+[90m│[39m 都是十进制数字符…  [90m│[39m                    [90m│[39m                    [90m│[39m to parse URL from  [90m│[39m to parse URL from  [90m│[39m to parse URL from  [90m│[39m
+[90m│[39m e/E，例如          [90m│[39m                    [90m│[39m                    [90m│[39m ${OPENAI_BASE_URL… [90m│[39m ${OPENAI_BASE_URL… [90m│[39m ${OPENAI_BASE_URL… [90m│[39m
+[90m│[39m "+0001.20e+3"。    [90m│[39m                    [90m│[39m                    [90m│[39m (Cause: TypeError: [90m│[39m (Cause: TypeError: [90m│[39m (Cause: TypeError: [90m│[39m
+[90m│[39m 字符串可能因来源…  [90m│[39m                    [90m│[39m                    [90m│[39m Invalid URL)       [90m│[39m Invalid URL)       [90m│[39m Invalid URL)       [90m│[39m
+[90m│[39m - 所有 Unicode     [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m 空白字符，以及零…  [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m U+200B，都应删除。 [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m -                  [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m 千位分隔符半角逗号 [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m ","、下划线        [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m "_"、单引号        [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m "'"、全角逗号 "，" [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m 都应删除。         [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m - 全角数字 ０～９  [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m│[39m 应转为 0～...      [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m                    [90m│[39m
+[90m└────────────────────[39m[90m┴────────────────────[39m[90m┴────────────────────[39m[90m┴────────────────────[39m[90m┴────────────────────[39m[90m┴────────────────────┘[39m
+2026-07-07T13:01:57.084Z [INFO]: ✓ Eval complete (ID: eval-YQC-2026-07-07T13:01:39)
+2026-07-07T13:01:57.084Z [INFO]: 
+2026-07-07T13:01:57.084Z [INFO]: » View results: promptfoo view
+2026-07-07T13:01:57.084Z [INFO]: » Share with your team: https://promptfoo.app
+2026-07-07T13:01:57.084Z [INFO]: » Feedback: https://promptfoo.dev/feedback
+2026-07-07T13:01:57.084Z [INFO]: 
+2026-07-07T13:01:57.084Z [INFO]: 
+2026-07-07T13:01:57.084Z [INFO]: Results:
+2026-07-07T13:01:57.084Z [INFO]:   0 passed (0%)
+2026-07-07T13:01:57.084Z [INFO]:   0 failed (0%)
+2026-07-07T13:01:57.085Z [INFO]:   ✗ 3 errors (100%)
+2026-07-07T13:01:57.085Z [INFO]: Duration: 18s (concurrency: 1)
+2026-07-07T13:01:57.085Z [INFO]: 
+2026-07-07T13:01:57.090Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shareable URL: null
+2026-07-07T13:01:57.092Z [INFO]: 
+There were some errors during the operation. See logs for more details.
+Error log: F:\.program\llm-problem-lab\.promptfoo\logs\promptfoo-error-2026-07-07_13-01-38-865Z.log
+Debug log: F:\.program\llm-problem-lab\.promptfoo\logs\promptfoo-debug-2026-07-07_13-01-38-865Z.log
+2026-07-07T13:01:57.097Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shutting down gracefully...
+2026-07-07T13:01:57.142Z [DEBUG] [logger-B2aatEQ_.js:1137]: Closing logger file transports

@@ -1,0 +1,844 @@
+{
+  "raw_output": "{\"id\":\"batch_snapshot_switch_state\",\"title\":\"同刻快照开关结算\",\"statement\":\"给定一组离散事件，模拟若干对象的开关状态机。每条事件为 [time, name, action]，其中 time 是整数时间戳，name 是非空字符串对象名，action 是字符串，可能为 \\\"on\\\"、\\\"off\\\"、\\\"flip\\\"、\\\"break\\\"、\\\"repair\\\"。所有首次出现的对象在时间开始前状态均为 \\\"off\\\"。状态只可能是 \\\"off\\\"、\\\"on\\\"、\\\"broken\\\"。必须按 time 从小到大处理；同一 time 的所有事件必须先基于该时刻开始前的统一快照独立判定是否有效，不能按输入顺序逐条修改后再判定。有效性规则：\\\"on\\\" 仅当快照状态为 \\\"off\\\" 时有效；\\\"off\\\" 仅当快照状态为 \\\"on\\\" 时有效；\\\"flip\\\" 仅当快照状态为 \\\"off\\\" 或 \\\"on\\\" 时有效；\\\"break\\\" 仅当快照状态不是 \\\"broken\\\" 时有效；\\\"repair\\\" 仅当快照状态为 \\\"broken\\\" 时有效；未知 action 一律无效。判定完同一 time 的全部事件后，对每个对象按批量规则结算该时刻的最终状态：若该对象有至少一个有效 \\\"break\\\"，结算为 \\\"broken\\\"；否则若有至少一个有效 \\\"repair\\\"，结算为 \\\"off\\\"；否则若有至少一个有效 \\\"off\\\"，结算为 \\\"off\\\"；否则若有至少一个有效 \\\"on\\\"，结算为 \\\"on\\\"；否则若有效 \\\"flip\\\" 的数量为奇数，则在快照 \\\"off\\\" 与 \\\"on\\\" 间翻转，若为偶数则保持快照状态；若没有任何有效事件则保持不变。注意：同一优先级内重复事件只影响有效/无效计数；除 \\\"flip\\\" 的奇偶外，不再产生额外状态变化。返回结果必须确定：states 字典按对象名升序插入，summary 列表也按对象名升序排列。summary 中每项为 [name, final_state, valid_count, invalid_count]，统计该对象在全部输入事件中的有效和无效事件数量。空输入返回空 states 和空 summary。\",\"input_desc\":\"events：事件列表。每个元素是长度为 3 的列表 [time, name, action]，time 为整数，name 为字符串，action 为字符串。输入顺序不保证按时间排序。\",\"output_desc\":\"返回字典 {\\\"states\\\": states, \\\"summary\\\": summary}。states 是按对象名升序插入的对象最终状态映射；summary 是按对象名升序排列的列表，每项为 [对象名, 最终状态, 有效事件数, 无效事件数]。\",\"signature\":\"def settle_switches(events: list[list[object]]) -> dict:\",\"forbidden\":[],\"reference_solution\":\"def settle_switches(events: list[list[object]]) -> dict:\\n    valid_actions = {\\\"on\\\", \\\"off\\\", \\\"flip\\\", \\\"break\\\", \\\"repair\\\"}\\n    names = set()\\n    by_time = {}\\n    for i, event in enumerate(events):\\n        t, name, action = event\\n        names.add(name)\\n        by_time.setdefault(t, []).append((i, name, action))\\n\\n    state = {name: \\\"off\\\" for name in names}\\n    valid_count = {name: 0 for name in names}\\n    invalid_count = {name: 0 for name in names}\\n\\n    def is_valid(before: str, action: str) -> bool:\\n        if action == \\\"on\\\":\\n            return before == \\\"off\\\"\\n        if action == \\\"off\\\":\\n            return before == \\\"on\\\"\\n        if action == \\\"flip\\\":\\n            return before in (\\\"off\\\", \\\"on\\\")\\n        if action == \\\"break\\\":\\n            return before != \\\"broken\\\"\\n        if action == \\\"repair\\\":\\n            return before == \\\"broken\\\"\\n        return False\\n\\n    for t in sorted(by_time):\\n        group = by_time[t]\\n        snapshot = dict(state)\\n        buckets = {}\\n        for _, name, action in group:\\n            before = snapshot[name]\\n            if action in valid_actions and is_valid(before, action):\\n                valid_count[name] += 1\\n                data = buckets.setdefault(name, {\\\"on\\\": 0, \\\"off\\\": 0, \\\"flip\\\": 0, \\\"break\\\": 0, \\\"repair\\\": 0})\\n                data[action] += 1\\n            else:\\n                invalid_count[name] += 1\\n        for name, data in buckets.items():\\n            before = snapshot[name]\\n            if data[\\\"break\\\"]:\\n                state[name] = \\\"broken\\\"\\n            elif data[\\\"repair\\\"]:\\n                state[name] = \\\"off\\\"\\n            elif data[\\\"off\\\"]:\\n                state[name] = \\\"off\\\"\\n            elif data[\\\"on\\\"]:\\n                state[name] = \\\"on\\\"\\n            elif data[\\\"flip\\\"] % 2 == 1:\\n                state[name] = \\\"on\\\" if before == \\\"off\\\" else \\\"off\\\"\\n            else:\\n                state[name] = before\\n\\n    ordered_names = sorted(names)\\n    states = {name: state[name] for name in ordered_names}\\n    summary = [[name, state[name], valid_count[name], invalid_count[name]] for name in ordered_names]\\n    return {\\\"states\\\": states, \\\"summary\\\": summary}\\n\",\"public_tests\":[{\"id\":\"p-0\",\"kwargs\":{\"events\":[[2,\"b\",\"on\"],[1,\"a\",\"on\"],[1,\"a\",\"off\"],[2,\"a\",\"flip\"]]},\"expected\":{\"states\":{\"a\":\"off\",\"b\":\"on\"},\"summary\":[[\"a\",\"off\",2,1],[\"b\",\"on\",1,0]]}},{\"id\":\"p-1\",\"kwargs\":{\"events\":[[5,\"x\",\"repair\"],[5,\"x\",\"break\"],[5,\"x\",\"on\"],[6,\"x\",\"repair\"],[6,\"x\",\"on\"]]},\"expected\":{\"states\":{\"x\":\"off\"},\"summary\":[[\"x\",\"off\",3,2]]}}],\"hidden_tests\":[{\"id\":\"a-0\",\"kwargs\":{\"events\":[[1,\"door\",\"break\"],[1,\"door\",\"repair\"],[1,\"door\",\"on\"],[2,\"door\",\"repair\"],[2,\"door\",\"on\"]]},\"expected\":{\"states\":{\"door\":\"off\"},\"summary\":[[\"door\",\"off\",3,2]]}},{\"id\":\"a-1\",\"kwargs\":{\"events\":[[3,\"k\",\"flip\"],[3,\"k\",\"flip\"],[3,\"k\",\"flip\"],[3,\"k\",\"off\"],[4,\"k\",\"off\"],[4,\"k\",\"off\"],[4,\"k\",\"flip\"]]},\"expected\":{\"states\":{\"k\":\"off\"},\"summary\":[[\"k\",\"off\",5,2]]}},{\"id\":\"a-2\",\"kwargs\":{\"events\":[[10,\"z\",\"break\"],[9,\"z\",\"off\"],[10,\"z\",\"break\"],[11,\"z\",\"break\"],[11,\"z\",\"repair\"],[12,\"z\",\"on\"],[12,\"z\",\"spin\"]]},\"expected\":{\"states\":{\"z\":\"on\"},\"summary\":[[\"z\",\"on\",4,3]]}},{\"id\":\"a-3\",\"kwargs\":{\"events\":[[2,\"beta\",\"on\"],[2,\"alpha\",\"on\"],[2,\"gamma\",\"flip\"],[2,\"alpha\",\"flip\"],[3,\"alpha\",\"off\"],[3,\"beta\",\"flip\"],[3,\"gamma\",\"break\"],[3,\"gamma\",\"repair\"],[4,\"gamma\",\"repair\"]]},\"expected\":{\"states\":{\"alpha\":\"off\",\"beta\":\"off\",\"gamma\":\"off\"},\"summary\":[[\"alpha\",\"off\",2,1],[\"beta\",\"off\",2,0],[\"gamma\",\"off\",3,1]]}},{\"id\":\"a-4\",\"kwargs\":{\"events\":[]},\"expected\":{\"states\":{},\"summary\":[]}}]}",
+  "problem": {
+    "id": "batch_snapshot_switch_state",
+    "title": "同刻快照开关结算",
+    "statement": "给定一组离散事件，模拟若干对象的开关状态机。每条事件为 [time, name, action]，其中 time 是整数时间戳，name 是非空字符串对象名，action 是字符串，可能为 \"on\"、\"off\"、\"flip\"、\"break\"、\"repair\"。所有首次出现的对象在时间开始前状态均为 \"off\"。状态只可能是 \"off\"、\"on\"、\"broken\"。必须按 time 从小到大处理；同一 time 的所有事件必须先基于该时刻开始前的统一快照独立判定是否有效，不能按输入顺序逐条修改后再判定。有效性规则：\"on\" 仅当快照状态为 \"off\" 时有效；\"off\" 仅当快照状态为 \"on\" 时有效；\"flip\" 仅当快照状态为 \"off\" 或 \"on\" 时有效；\"break\" 仅当快照状态不是 \"broken\" 时有效；\"repair\" 仅当快照状态为 \"broken\" 时有效；未知 action 一律无效。判定完同一 time 的全部事件后，对每个对象按批量规则结算该时刻的最终状态：若该对象有至少一个有效 \"break\"，结算为 \"broken\"；否则若有至少一个有效 \"repair\"，结算为 \"off\"；否则若有至少一个有效 \"off\"，结算为 \"off\"；否则若有至少一个有效 \"on\"，结算为 \"on\"；否则若有效 \"flip\" 的数量为奇数，则在快照 \"off\" 与 \"on\" 间翻转，若为偶数则保持快照状态；若没有任何有效事件则保持不变。注意：同一优先级内重复事件只影响有效/无效计数；除 \"flip\" 的奇偶外，不再产生额外状态变化。返回结果必须确定：states 字典按对象名升序插入，summary 列表也按对象名升序排列。summary 中每项为 [name, final_state, valid_count, invalid_count]，统计该对象在全部输入事件中的有效和无效事件数量。空输入返回空 states 和空 summary。",
+    "input_desc": "events：事件列表。每个元素是长度为 3 的列表 [time, name, action]，time 为整数，name 为字符串，action 为字符串。输入顺序不保证按时间排序。",
+    "output_desc": "返回字典 {\"states\": states, \"summary\": summary}。states 是按对象名升序插入的对象最终状态映射；summary 是按对象名升序排列的列表，每项为 [对象名, 最终状态, 有效事件数, 无效事件数]。",
+    "signature": "def settle_switches(events: list[list[object]]) -> dict:",
+    "forbidden": [],
+    "reference_solution": "def settle_switches(events: list[list[object]]) -> dict:\n    valid_actions = {\"on\", \"off\", \"flip\", \"break\", \"repair\"}\n    names = set()\n    by_time = {}\n    for i, event in enumerate(events):\n        t, name, action = event\n        names.add(name)\n        by_time.setdefault(t, []).append((i, name, action))\n\n    state = {name: \"off\" for name in names}\n    valid_count = {name: 0 for name in names}\n    invalid_count = {name: 0 for name in names}\n\n    def is_valid(before: str, action: str) -> bool:\n        if action == \"on\":\n            return before == \"off\"\n        if action == \"off\":\n            return before == \"on\"\n        if action == \"flip\":\n            return before in (\"off\", \"on\")\n        if action == \"break\":\n            return before != \"broken\"\n        if action == \"repair\":\n            return before == \"broken\"\n        return False\n\n    for t in sorted(by_time):\n        group = by_time[t]\n        snapshot = dict(state)\n        buckets = {}\n        for _, name, action in group:\n            before = snapshot[name]\n            if action in valid_actions and is_valid(before, action):\n                valid_count[name] += 1\n                data = buckets.setdefault(name, {\"on\": 0, \"off\": 0, \"flip\": 0, \"break\": 0, \"repair\": 0})\n                data[action] += 1\n            else:\n                invalid_count[name] += 1\n        for name, data in buckets.items():\n            before = snapshot[name]\n            if data[\"break\"]:\n                state[name] = \"broken\"\n            elif data[\"repair\"]:\n                state[name] = \"off\"\n            elif data[\"off\"]:\n                state[name] = \"off\"\n            elif data[\"on\"]:\n                state[name] = \"on\"\n            elif data[\"flip\"] % 2 == 1:\n                state[name] = \"on\" if before == \"off\" else \"off\"\n            else:\n                state[name] = before\n\n    ordered_names = sorted(names)\n    states = {name: state[name] for name in ordered_names}\n    summary = [[name, state[name], valid_count[name], invalid_count[name]] for name in ordered_names]\n    return {\"states\": states, \"summary\": summary}\n",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "events": [
+            [
+              2,
+              "b",
+              "on"
+            ],
+            [
+              1,
+              "a",
+              "on"
+            ],
+            [
+              1,
+              "a",
+              "off"
+            ],
+            [
+              2,
+              "a",
+              "flip"
+            ]
+          ]
+        },
+        "expected": {
+          "states": {
+            "a": "off",
+            "b": "on"
+          },
+          "summary": [
+            [
+              "a",
+              "off",
+              2,
+              1
+            ],
+            [
+              "b",
+              "on",
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "events": [
+            [
+              5,
+              "x",
+              "repair"
+            ],
+            [
+              5,
+              "x",
+              "break"
+            ],
+            [
+              5,
+              "x",
+              "on"
+            ],
+            [
+              6,
+              "x",
+              "repair"
+            ],
+            [
+              6,
+              "x",
+              "on"
+            ]
+          ]
+        },
+        "expected": {
+          "states": {
+            "x": "off"
+          },
+          "summary": [
+            [
+              "x",
+              "off",
+              3,
+              2
+            ]
+          ]
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "events": [
+            [
+              1,
+              "door",
+              "break"
+            ],
+            [
+              1,
+              "door",
+              "repair"
+            ],
+            [
+              1,
+              "door",
+              "on"
+            ],
+            [
+              2,
+              "door",
+              "repair"
+            ],
+            [
+              2,
+              "door",
+              "on"
+            ]
+          ]
+        },
+        "expected": {
+          "states": {
+            "door": "off"
+          },
+          "summary": [
+            [
+              "door",
+              "off",
+              3,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "events": [
+            [
+              3,
+              "k",
+              "flip"
+            ],
+            [
+              3,
+              "k",
+              "flip"
+            ],
+            [
+              3,
+              "k",
+              "flip"
+            ],
+            [
+              3,
+              "k",
+              "off"
+            ],
+            [
+              4,
+              "k",
+              "off"
+            ],
+            [
+              4,
+              "k",
+              "off"
+            ],
+            [
+              4,
+              "k",
+              "flip"
+            ]
+          ]
+        },
+        "expected": {
+          "states": {
+            "k": "off"
+          },
+          "summary": [
+            [
+              "k",
+              "off",
+              5,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "events": [
+            [
+              10,
+              "z",
+              "break"
+            ],
+            [
+              9,
+              "z",
+              "off"
+            ],
+            [
+              10,
+              "z",
+              "break"
+            ],
+            [
+              11,
+              "z",
+              "break"
+            ],
+            [
+              11,
+              "z",
+              "repair"
+            ],
+            [
+              12,
+              "z",
+              "on"
+            ],
+            [
+              12,
+              "z",
+              "spin"
+            ]
+          ]
+        },
+        "expected": {
+          "states": {
+            "z": "on"
+          },
+          "summary": [
+            [
+              "z",
+              "on",
+              4,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "events": [
+            [
+              2,
+              "beta",
+              "on"
+            ],
+            [
+              2,
+              "alpha",
+              "on"
+            ],
+            [
+              2,
+              "gamma",
+              "flip"
+            ],
+            [
+              2,
+              "alpha",
+              "flip"
+            ],
+            [
+              3,
+              "alpha",
+              "off"
+            ],
+            [
+              3,
+              "beta",
+              "flip"
+            ],
+            [
+              3,
+              "gamma",
+              "break"
+            ],
+            [
+              3,
+              "gamma",
+              "repair"
+            ],
+            [
+              4,
+              "gamma",
+              "repair"
+            ]
+          ]
+        },
+        "expected": {
+          "states": {
+            "alpha": "off",
+            "beta": "off",
+            "gamma": "off"
+          },
+          "summary": [
+            [
+              "alpha",
+              "off",
+              2,
+              1
+            ],
+            [
+              "beta",
+              "off",
+              2,
+              0
+            ],
+            [
+              "gamma",
+              "off",
+              3,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "events": []
+        },
+        "expected": {
+          "states": {},
+          "summary": []
+        }
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "batch_snapshot_switch_state",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 5/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "batch_snapshot_switch_state",
+      "function_name": "settle_switches",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 5,
+        "failed": 2,
+        "errors": 0,
+        "duration_sec": 1.0339
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "events": [
+              [
+                2,
+                "b",
+                "on"
+              ],
+              [
+                1,
+                "a",
+                "on"
+              ],
+              [
+                1,
+                "a",
+                "off"
+              ],
+              [
+                2,
+                "a",
+                "flip"
+              ]
+            ]
+          },
+          "expected": {
+            "states": {
+              "a": "off",
+              "b": "on"
+            },
+            "summary": [
+              [
+                "a",
+                "off",
+                2,
+                1
+              ],
+              [
+                "b",
+                "on",
+                1,
+                0
+              ]
+            ]
+          },
+          "actual": {
+            "states": {
+              "a": "off",
+              "b": "on"
+            },
+            "summary": [
+              [
+                "a",
+                "off",
+                2,
+                1
+              ],
+              [
+                "b",
+                "on",
+                1,
+                0
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "events": [
+              [
+                5,
+                "x",
+                "repair"
+              ],
+              [
+                5,
+                "x",
+                "break"
+              ],
+              [
+                5,
+                "x",
+                "on"
+              ],
+              [
+                6,
+                "x",
+                "repair"
+              ],
+              [
+                6,
+                "x",
+                "on"
+              ]
+            ]
+          },
+          "expected": {
+            "states": {
+              "x": "off"
+            },
+            "summary": [
+              [
+                "x",
+                "off",
+                3,
+                2
+              ]
+            ]
+          },
+          "actual": {
+            "states": {
+              "x": "off"
+            },
+            "summary": [
+              [
+                "x",
+                "off",
+                3,
+                2
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                1,
+                "door",
+                "break"
+              ],
+              [
+                1,
+                "door",
+                "repair"
+              ],
+              [
+                1,
+                "door",
+                "on"
+              ],
+              [
+                2,
+                "door",
+                "repair"
+              ],
+              [
+                2,
+                "door",
+                "on"
+              ]
+            ]
+          },
+          "expected": {
+            "states": {
+              "door": "off"
+            },
+            "summary": [
+              [
+                "door",
+                "off",
+                3,
+                2
+              ]
+            ]
+          },
+          "actual": {
+            "states": {
+              "door": "off"
+            },
+            "summary": [
+              [
+                "door",
+                "off",
+                3,
+                2
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                3,
+                "k",
+                "flip"
+              ],
+              [
+                3,
+                "k",
+                "flip"
+              ],
+              [
+                3,
+                "k",
+                "flip"
+              ],
+              [
+                3,
+                "k",
+                "off"
+              ],
+              [
+                4,
+                "k",
+                "off"
+              ],
+              [
+                4,
+                "k",
+                "off"
+              ],
+              [
+                4,
+                "k",
+                "flip"
+              ]
+            ]
+          },
+          "expected": {
+            "states": {
+              "k": "off"
+            },
+            "summary": [
+              [
+                "k",
+                "off",
+                5,
+                2
+              ]
+            ]
+          },
+          "actual": {
+            "states": {
+              "k": "off"
+            },
+            "summary": [
+              [
+                "k",
+                "off",
+                6,
+                1
+              ]
+            ]
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                10,
+                "z",
+                "break"
+              ],
+              [
+                9,
+                "z",
+                "off"
+              ],
+              [
+                10,
+                "z",
+                "break"
+              ],
+              [
+                11,
+                "z",
+                "break"
+              ],
+              [
+                11,
+                "z",
+                "repair"
+              ],
+              [
+                12,
+                "z",
+                "on"
+              ],
+              [
+                12,
+                "z",
+                "spin"
+              ]
+            ]
+          },
+          "expected": {
+            "states": {
+              "z": "on"
+            },
+            "summary": [
+              [
+                "z",
+                "on",
+                4,
+                3
+              ]
+            ]
+          },
+          "actual": {
+            "states": {
+              "z": "on"
+            },
+            "summary": [
+              [
+                "z",
+                "on",
+                4,
+                3
+              ]
+            ]
+          },
+          "result": "passed"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "events": [
+              [
+                2,
+                "beta",
+                "on"
+              ],
+              [
+                2,
+                "alpha",
+                "on"
+              ],
+              [
+                2,
+                "gamma",
+                "flip"
+              ],
+              [
+                2,
+                "alpha",
+                "flip"
+              ],
+              [
+                3,
+                "alpha",
+                "off"
+              ],
+              [
+                3,
+                "beta",
+                "flip"
+              ],
+              [
+                3,
+                "gamma",
+                "break"
+              ],
+              [
+                3,
+                "gamma",
+                "repair"
+              ],
+              [
+                4,
+                "gamma",
+                "repair"
+              ]
+            ]
+          },
+          "expected": {
+            "states": {
+              "alpha": "off",
+              "beta": "off",
+              "gamma": "off"
+            },
+            "summary": [
+              [
+                "alpha",
+                "off",
+                2,
+                1
+              ],
+              [
+                "beta",
+                "off",
+                2,
+                0
+              ],
+              [
+                "gamma",
+                "off",
+                3,
+                1
+              ]
+            ]
+          },
+          "actual": {
+            "states": {
+              "alpha": "off",
+              "beta": "off",
+              "gamma": "off"
+            },
+            "summary": [
+              [
+                "alpha",
+                "off",
+                3,
+                0
+              ],
+              [
+                "beta",
+                "off",
+                2,
+                0
+              ],
+              [
+                "gamma",
+                "off",
+                3,
+                1
+              ]
+            ]
+          },
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "events": []
+          },
+          "expected": {
+            "states": {},
+            "summary": []
+          },
+          "actual": {
+            "states": {},
+            "summary": []
+          },
+          "result": "passed"
+        }
+      ],
+      "wall_timeout_hit": false
+    }
+  }
+}

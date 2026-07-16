@@ -1,0 +1,232 @@
+{
+  "raw_output": "{\n  \"id\": \"string_parser_sorter\",\n  \"title\": \"字符串解析与稳定排序\",\n  \"statement\": \"给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...。需要将字符串解析成字典，并按以下规则进行排序：1. 按键的字母顺序升序排列；2. 若键相同，则按值的字母顺序升序排列；3. 若键和值都相同，则保持原顺序。注意：键和值可能包含转义字符（反斜杠）和空字段。\",\n  \"input_desc\": \"参数是一个字符串，表示键值对列表。\",\n  \"output_desc\": \"返回一个字典，其中键值对按照上述规则排序后存储。\",\n  \"signature\": \"def parse_and_sort(s: str) -> dict:\",\n  \"forbidden\": [\"re\", \"eval\"],\n  \"reference_solution\": \"def parse_and_sort(s: str) -> dict:\\n    pairs = s.split(',')</s>\\n    parsed = {}\\n    for pair in pairs:\\n        if not pair:\\n            continue\\n        key, value = pair.split('=', 1)\\n        parsed[key] = value\\n    sorted_items = sorted(parsed.items(), key=lambda x: (x[0], x[1]))\\n    return dict(sorted_items)\",\n  \"public_tests\": [\n    {\"id\": \"p-0\", \"kwargs\": {\"s\": \"a=1,b=2,c=3\"}, \"expected\": {\"a\": \"1\", \"b\": \"2\", \"c\": \"3\"}},\n    {\"id\": \"p-1\", \"kwargs\": {\"s\": \"z=3,y=2,x=1\"}, \"expected\": {\"x\": \"1\", \"y\": \"2\", \"z\": \"3\"}}\n  ],\n  \"hidden_tests\": [\n    {\"id\": \"a-0\", \"kwargs\": {\"s\": \"a=1,a=2,b=1\"}, \"expected\": {\"a\": \"2\", \"b\": \"1\"}},\n    {\"id\": \"a-1\", \"kwargs\": {\"s\": \"key\\\\=value=escaped\"}, \"expected\": {\"key=value\": \"escaped\"}},\n    {\"id\": \"a-2\", \"kwargs\": {\"s\": \"a=1,b=1,a=2\"}, \"expected\": {\"a\": \"2\", \"b\": \"1\"}},\n    {\"id\": \"a-3\", \"kwargs\": {\"s\": \"b=2,a=1,a=1\"}, \"expected\": {\"a\": \"1\", \"b\": \"2\"}},\n    {\"id\": \"a-4\", \"kwargs\": {\"s\": \"a=1,,b=2\"}, \"expected\": {\"a\": \"1\", \"b\": \"2\"}}\n  ]\n}",
+  "problem": {
+    "id": "string_parser_sorter",
+    "title": "字符串解析与稳定排序",
+    "statement": "给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...。需要将字符串解析成字典，并按以下规则进行排序：1. 按键的字母顺序升序排列；2. 若键相同，则按值的字母顺序升序排列；3. 若键和值都相同，则保持原顺序。注意：键和值可能包含转义字符（反斜杠）和空字段。",
+    "input_desc": "参数是一个字符串，表示键值对列表。",
+    "output_desc": "返回一个字典，其中键值对按照上述规则排序后存储。",
+    "signature": "def parse_and_sort(s: str) -> dict:",
+    "forbidden": [
+      "re",
+      "eval"
+    ],
+    "reference_solution": "def parse_and_sort(s: str) -> dict:\n    pairs = s.split(',')</s>\n    parsed = {}\n    for pair in pairs:\n        if not pair:\n            continue\n        key, value = pair.split('=', 1)\n        parsed[key] = value\n    sorted_items = sorted(parsed.items(), key=lambda x: (x[0], x[1]))\n    return dict(sorted_items)",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "s": "a=1,b=2,c=3"
+        },
+        "expected": {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "s": "z=3,y=2,x=1"
+        },
+        "expected": {
+          "x": "1",
+          "y": "2",
+          "z": "3"
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "s": "a=1,a=2,b=1"
+        },
+        "expected": {
+          "a": "2",
+          "b": "1"
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "s": "key\\=value=escaped"
+        },
+        "expected": {
+          "key=value": "escaped"
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "s": "a=1,b=1,a=2"
+        },
+        "expected": {
+          "a": "2",
+          "b": "1"
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "s": "b=2,a=1,a=1"
+        },
+        "expected": {
+          "a": "1",
+          "b": "2"
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "s": "a=1,,b=2"
+        },
+        "expected": {
+          "a": "1",
+          "b": "2"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "string_parser_sorter",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 0/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "string_parser_sorter",
+      "function_name": "parse_and_sort",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 0,
+        "failed": 0,
+        "errors": 7,
+        "duration_sec": 0.9897
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "s": "a=1,b=2,c=3"
+          },
+          "expected": {
+            "a": "1",
+            "b": "2",
+            "c": "3"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "s": "z=3,y=2,x=1"
+          },
+          "expected": {
+            "x": "1",
+            "y": "2",
+            "z": "3"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=1,a=2,b=1"
+          },
+          "expected": {
+            "a": "2",
+            "b": "1"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "s": "key\\=value=escaped"
+          },
+          "expected": {
+            "key=value": "escaped"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=1,b=1,a=2"
+          },
+          "expected": {
+            "a": "2",
+            "b": "1"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "s": "b=2,a=1,a=1"
+          },
+          "expected": {
+            "a": "1",
+            "b": "2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=1,,b=2"
+          },
+          "expected": {
+            "a": "1",
+            "b": "2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('invalid syntax', ('<string>', 2, 26, \"    pairs = s.split(',')</s>\\n\", 2, 27))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 2\n    pairs = s.split(',')</s>\n                         ^\nSyntaxError: invalid syntax\n"
+        }
+      ]
+    }
+  }
+}

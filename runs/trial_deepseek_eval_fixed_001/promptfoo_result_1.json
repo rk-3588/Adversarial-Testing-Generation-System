@@ -1,0 +1,15 @@
+{
+  "command": [
+    "powershell",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "F:\\.program\\llm-problem-lab\\run_promptfoo.ps1",
+    "-Config",
+    "runs\\trial_deepseek_full_001\\promptfooconfig.fixed.yaml"
+  ],
+  "returncode": 0,
+  "elapsed_sec": 2.3,
+  "stdout": "",
+  "stderr": "(node:1416) ExperimentalWarning: DecompressInterceptor is experimental and subject to change\n(Use `node --trace-warnings ...` to show where the warning was created)\nnode:fs:440\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'F:\\F:\\.program\\llm-problem-lab\\prompts\\solve_problem.txt'\r\n    at Module.readFileSync (node:fs:440:20)\r\n    at processTxtFile (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/graders-CBgwKrWl.js:1347:21)\r\n    at processPrompt (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/graders-CBgwKrWl.js:1719:35)\r\n    at readPrompts (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/graders-CBgwKrWl.js:1748:29)\r\n    at resolveConfigs (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/main.js:2328:28)\r\n    at async runEvaluation (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/main.js:4263:74)\r\n    at async doEval (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/main.js:4671:9)\r\n    at async Command.<anonymous> (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/main.js:4757:3)\r\n    at async Command.parseAsync (C:\\Users\\asus\\AppData\\Roaming\\npm\\node_modules\\promptfoo\\node_modules\\commander\\lib\\command.js:1122:5)\r\n    at async main (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/dist/src/main.js:22504:2) {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'F:\\\\F:\\\\.program\\\\llm-problem-lab\\\\prompts\\\\solve_problem.txt'\r\n}\r\n\r\nNode.js v24.14.0\r\n"
+}

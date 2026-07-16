@@ -1,0 +1,112 @@
+2026-07-07T13:09:40.437Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-07T13:09:40.450Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-07T13:09:40.474Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cjs"}
+2026-07-07T13:09:40.474Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cjs
+2026-07-07T13:09:40.477Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+    at #resolve (node:internal/modules/esm/loader:701:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:650:32)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+2026-07-07T13:09:40.481Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cts"}
+2026-07-07T13:09:40.481Z [DEBUG] [logger-B2aatEQ_.js:1137]: TypeScript module detected, registering tsx loader
+2026-07-07T13:09:40.545Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cts
+2026-07-07T13:09:40.551Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:09:40.556Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.js","moduleId":"F:\\.program\\llm-problem-lab\\redteam.js"}
+2026-07-07T13:09:40.556Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.js
+2026-07-07T13:09:40.561Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.js' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:09:40.567Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mjs"}
+2026-07-07T13:09:40.567Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mjs
+2026-07-07T13:09:40.572Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:09:40.577Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mts"}
+2026-07-07T13:09:40.577Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mts
+2026-07-07T13:09:40.584Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:09:40.589Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.ts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.ts"}
+2026-07-07T13:09:40.589Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.ts
+2026-07-07T13:09:40.594Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.ts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-07T13:09:40.617Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Creating new TraceStore instance
+2026-07-07T13:09:40.617Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Fetching traces for evaluation eval-mTK-2026-07-07T13:04:40
+2026-07-07T13:09:40.617Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Initializing database connection
+2026-07-07T13:09:40.623Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Found 0 traces for evaluation eval-mTK-2026-07-07T13:04:40
+2026-07-07T13:09:40.623Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Returning 0 traces with spans
+2026-07-07T13:09:40.670Z [INFO]: [90m┌────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────[39m[90m┬────────────────────┐[39m
+[90m│[39m[1m[34m public_examples    [39m[22m[90m│[39m[1m[34m signature          [39m[22m[90m│[39m[1m[34m statement          [39m[22m[90m│[39m[1m[34m [deepseek-v4-flas… [39m[22m[90m│[39m[1m[34m [qwen3.7-plus]     [39m[22m[90m│[39m[1m[34m [qwen3.5-ocr]      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m prompts\solve_pro… [39m[22m[90m│[39m[1m[34m prompts\solve_pro… [39m[22m[90m│[39m[1m[34m prompts\solve_pro… [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 请根据题目实现下…  [39m[22m[90m│[39m[1m[34m 请根据题目实现下…  [39m[22m[90m│[39m[1m[34m 请根据题目实现下…  [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m Python 3.12 函数。 [39m[22m[90m│[39m[1m[34m Python 3.12 函数。 [39m[22m[90m│[39m[1m[34m Python 3.12 函数。 [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 题目：             [39m[22m[90m│[39m[1m[34m 题目：             [39m[22m[90m│[39m[1m[34m 题目：             [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m {{statement}}      [39m[22m[90m│[39m[1m[34m {{statement}}      [39m[22m[90m│[39m[1m[34m {{statement}}      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m 公开示...          [39m[22m[90m│[39m[1m[34m 公开示例：         [39m[22m[90m│[39m[1m[34m 公开示例：         [39m[22m[90m│[39m
+[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m                    [39m[22m[90m│[39m[1m[34m {{...              [39m[22m[90m│[39m[1m[34m {{p...             [39m[22m[90m│[39m
+[90m├────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────[39m[90m┼────────────────────┴────────────────────┤[39m
+[90m│[39m 输入：{"records":… [90m│[39m [REDACTED]         [90m│[39m 给定若干结算记录   [90m│[39m [FAIL] Thinking:   [90m│[39m                                         [90m│[39m
+[90m│[39m 输入：{"records":… [90m│[39m                    [90m│[39m records，每条记录… [90m│[39m 我们需实现一个函…  [90m│[39m                                         [90m│[39m
+[90m│[39m                    [90m│[39m                    [90m│[39m [amount,           [90m│[39m factor]字符串，需… [90m│[39m                                         [90m│[39m
+[90m│[39m                    [90m│[39m                    [90m│[39m factor]。amount 和 [90m│[39m 要求：不...        [90m│[39m                                         [90m│[39m
+[90m│[39m                    [90m│[39m                    [90m│[39m factor             [90m│[39m                    [90m│[39m                                         [90m│[39m
+[90m│[39m                    [90m│[39m                    [90m│[39m 都是十进制数字符…  [90m│[39m                    [90m│[39m                                         [90m│[39m
+[90m│[39m                    [90m│[39m                    [90m│[39m e/E...             [90m│[39m                    [90m│[39m                                         [90m│[39m
+[90m└────────────────────[39m[90m┴────────────────────[39m[90m┴────────────────────[39m[90m┴────────────────────[39m[90m┴─────────────────────────────────────────┘[39m
+2026-07-07T13:09:40.670Z [INFO]: ========================================================================================================================
+2026-07-07T13:09:40.670Z [INFO]: Eval eval-mTK-2026-07-07T13:04:40
+2026-07-07T13:09:40.670Z [INFO]: ========================================================================================================================
+2026-07-07T13:09:40.670Z [INFO]: 3 prompts
+2026-07-07T13:09:40.670Z [INFO]: Prompt IDs: a38709844a25d01a92faffdfa4222ea2015fb8952473b508de4e91774c5e48f7
+2026-07-07T13:09:40.670Z [INFO]: 3 variables: public_examples, signature, statement
+2026-07-07T13:09:40.676Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shutting down gracefully...
+2026-07-07T13:09:40.676Z [DEBUG] [logger-B2aatEQ_.js:1137]: Closing logger file transports

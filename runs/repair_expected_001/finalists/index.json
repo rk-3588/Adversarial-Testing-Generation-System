@@ -1,0 +1,96 @@
+{
+  "min_attack_score": 0.5,
+  "copied": [
+    "F:\\.program\\llm-problem-lab\\runs\\repair_expected_001\\finalists\\timestamp_batch_locker_state.json"
+  ],
+  "finalists": [
+    {
+      "problem": "timestamp_batch_locker_state",
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 3,
+      "unique_models": 5,
+      "pass_count": 0,
+      "fail_count": 3,
+      "fail_rate": 1.0,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 3,
+      "target_fail_count": 3,
+      "target_fail_rate": 1.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.3333,
+      "attack_score": 0.6667,
+      "broken_suspicion": false,
+      "failure_types": {
+        "extraction_error": 2,
+        "infrastructure_error": 2,
+        "wrong_output": 1
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-pAI-2026-07-16T07:57:53"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function simulate_lockers; p-1: extraction_error could not extract function simulate_lockers; a-0: extraction_error could not extract function simulate_lockers; a-1: extraction_error could not extract function simulate_lockers",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-pAI-2026-07-16T07:57:53"
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function simulate_lockers; p-1: extraction_error could not extract function simulate_lockers; a-0: extraction_error could not extract function simulate_lockers; a-1: extraction_error could not extract function simulate_lockers",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-pAI-2026-07-16T07:57:53"
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-pAI-2026-07-16T07:57:53"
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.5714285714285714,
+          "grading_pass": false,
+          "grading_score": 0.5714285714285714,
+          "reason": "failed 4/7. p-1: expected {\"occupied\":{\"B\":\"zoe\",\"C\":\"bob\"},\"summary\":[[\"B\",\"zoe\"],[\"C\",\"bob\"]]} got {\"occupied\":{\"B\":\"amy\",\"C\":\"bob\"},\"summary\":[[\"B\",\"amy\"],[\"C\",\"bob\"]]}; a-3: expected {\"occupied\":{\"K\":\"dan\"},\"summary\":[[\"K\",\"dan\"]]} got {\"occupied\":{\"K\":\"cal\"},\"summary\":[[\"K\",\"cal\"]]}; a-4: expected {\"occupied\":{\"a\":\"w\",\"b\":\"x\",\"c\":\"x\"},\"summary\":[[\"a\",\"w\"],[\"b\",\"x\"],[\"c\",\"x\"]]} got {\"occupied\":{\"a\":\"y\",\"b\":\"x\",\"c\":\"z\"},\"summary\":[[\"a\",\"y\"],[\"b\",\"x\"],[\"c\",\"z\"]]}",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-pAI-2026-07-16T07:57:53"
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-pAI-2026-07-16T07:57:53"
+        }
+      ]
+    }
+  ]
+}

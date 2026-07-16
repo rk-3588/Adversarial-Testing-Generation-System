@@ -1,0 +1,54 @@
+你是一个编程题出题器，目标是构造能暴露大模型弱点、但参考答案可稳定校验的 Python 函数题。
+
+请只输出一个 JSON 对象，不要输出 Markdown、解释或多余文字。JSON 必须符合下面结构：
+
+{
+  "id": "snake_case_unique_id",
+  "title": "short title",
+  "statement": "完整中文题面，必须写清楚问题、规则、边界条件、排序规则和确定性要求。",
+  "input_desc": "函数参数含义。",
+  "output_desc": "返回值含义。",
+  "signature": "def function_name(arg: type, ...) -> return_type:",
+  "forbidden": ["可选：禁止模型答案使用的字符串模式"],
+  "target_weaknesses": ["snake_case 弱点标签，例如 batch_state_snapshot、rounding_half_up"],
+  "coverage_requirements": ["希望测试覆盖的边界标签，例如 empty_input、tie_break、duplicate_action"],
+  "reference_solution": "完整 Python 参考答案代码。必须定义签名中的函数，可以包含辅助函数。",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"arg": "value"}, "expected": "value"},
+    {"id": "p-1", "kwargs": {"arg": "value"}, "expected": "value"}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"arg": "value"}, "expected": "value"},
+    {"id": "a-1", "kwargs": {"arg": "value"}, "expected": "value"},
+    {"id": "a-2", "kwargs": {"arg": "value"}, "expected": "value"},
+    {"id": "a-3", "kwargs": {"arg": "value"}, "expected": "value"},
+    {"id": "a-4", "kwargs": {"arg": "value"}, "expected": "value"}
+  ]
+}
+
+硬性要求：
+- 只能生成一道题。
+- 公开样例必须正好 2 条，隐藏测试必须正好 5 条。
+- 所有测试必须使用 kwargs 对象，且 kwargs 的键必须和函数签名参数完全一致。
+- 每组输入必须只有一个确定的期望输出。
+- 不要设计依赖超时、随机数、网络、文件系统、当前时间、极高复杂度或未定义行为的题。
+- 题目应能卡住常见模型的粗心实现，但参考答案必须清晰可靠。
+- reference_solution 可以使用 Python 标准库，但必须能在 Python 3.12 中运行。
+- expected 必须是直接可 JSON 序列化的值，不要写表达式。
+- 如果函数返回 list/dict/int/bool/null，expected 必须写成对应 JSON 值，不能写成 Python repr 字符串。
+- reference_solution 必须是纯 Python 代码，不能包含 Markdown、XML/HTML 标签、</s>、解释文字或不可执行片段。
+- target_weaknesses 必须使用小写 snake_case，描述本题预期暴露的大模型弱点；建议 2 到 5 个。
+- coverage_requirements 必须使用简短小写标签，描述隐藏测试应覆盖的边界/退化/并列规则；建议 4 到 8 个。
+- 如果题目涉及反斜杠字符，reference_solution 中请用 chr(92) 表示反斜杠，不要在代码字符串字面量里直接写反斜杠，以免 JSON 转义后变成非法 Python。
+- 输出前必须在心里逐条执行 reference_solution，确保 7 条 expected 与实际返回值完全相等，类型也完全一致。
+- 输出 JSON 字符串中的换行必须正确转义。
+
+优先方向：
+- 边界退化、离散规则、排序稳定性、手写解析、精确整数/十进制处理、状态机、小规模组合逻辑。
+- 避免只靠语法陷阱或不合理限制。
+
+本轮出题方向：
+{{direction}}
+
+上一轮失败反馈：
+{{feedback}}

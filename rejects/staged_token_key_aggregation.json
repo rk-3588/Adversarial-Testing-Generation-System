@@ -1,0 +1,704 @@
+{
+  "raw_output": "{\"id\":\"staged_token_key_aggregation\",\"title\":\"分阶段令牌键聚合\",\"statement\":\"实现函数 normalize_and_sum(records)。records 中每条记录是一个二元列表 [text, weight]，text 是由竖线字符 | 连接的字段串，weight 是整数。需要把每条记录归一化为一个键并对权重做带符号累加，最后输出未抵消为 0 的结果。\\n\\n对每条记录的 text 必须严格按以下阶段处理，阶段顺序不可交换：\\n1. 先对整个 text 删除首尾的普通空格字符。\\n2. 如果当前整个字符串被一对匹配的包围符完整包住，则删除最外层这一对包围符，最多只删除一次。匹配包围符只有 ()、[]、{}、<> 四种。所谓完整包住是指首字符和末字符构成匹配对；不需要检查内部是否还有不配对字符。删除后再次删除首尾普通空格字符。\\n3. 将字符串中每一段连续的竖线字符 | 折叠成单个 |。\\n4. 按 | 分割字段。对每个字段删除首尾普通空格字符；若字段为空字符串，则忽略该字段。\\n5. 对剩余字段做字段归一化：先转为小写；再删除字段中所有连字符 - 和下划线 _；如果字段只由十进制数字组成，则删除前导 0，若全为 0 则归一化为 \\\"0\\\"。非纯数字字段不做前导零处理。\\n6. 一条记录的规范键是归一化字段按原顺序组成的列表。若没有剩余字段，则规范键是空列表。\\n\\n对所有记录，把相同规范键的 weight 相加。累加结果为 0 的键必须删除。返回一个列表，每个元素为 [key, total]，其中 key 是规范键列表，total 是累加后的整数。\\n\\n排序规则必须确定：先按 key 的长度升序；长度相同按 key 的字典序升序比较；key 也相同的情况不会在输出中重复。字典序使用 Python 列表中字符串的默认比较规则。输入规模很小，records 长度不超过 50，text 长度不超过 200，weight 范围为 -1000 到 1000。\",\"input_desc\":\"records：列表，每个元素为 [text, weight]。text 是字符串，weight 是整数。\",\"output_desc\":\"返回按规则排序后的列表，每个元素为 [key, total]，key 为归一化字段列表，total 为该键的权重和。\",\"signature\":\"def normalize_and_sum(records: list[list]) -> list[list]:\",\"forbidden\":[],\"reference_solution\":\"def normalize_and_sum(records: list[list]) -> list[list]:\\n    pairs = {'(': ')', '[': ']', '{': '}', '<': '>'}\\n    totals = {}\\n\\n    for text, weight in records:\\n        s = text.strip(' ')\\n        if len(s) >= 2 and s[0] in pairs and pairs[s[0]] == s[-1]:\\n            s = s[1:-1].strip(' ')\\n\\n        collapsed_chars = []\\n        prev_bar = False\\n        for ch in s:\\n            if ch == '|':\\n                if not prev_bar:\\n                    collapsed_chars.append(ch)\\n                prev_bar = True\\n            else:\\n                collapsed_chars.append(ch)\\n                prev_bar = False\\n        s = ''.join(collapsed_chars)\\n\\n        key = []\\n        for part in s.split('|'):\\n            token = part.strip(' ')\\n            if token == '':\\n                continue\\n            token = token.lower().replace('-', '').replace('_', '')\\n            if token.isdecimal():\\n                token = token.lstrip('0') or '0'\\n            key.append(token)\\n\\n        tkey = tuple(key)\\n        totals[tkey] = totals.get(tkey, 0) + weight\\n\\n    items = []\\n    for key, total in totals.items():\\n        if total != 0:\\n            items.append([list(key), total])\\n    items.sort(key=lambda item: (len(item[0]), item[0]))\\n    return items\\n\",\"public_tests\":[{\"id\":\"p-0\",\"kwargs\":{\"records\":[[\" ( A-1 || b_2 | 0007 ) \",5],[\"a1|B2|7\",-2],[\"x||\",3]]},\"expected\":[[[\"x\"],3],[[\"a1\",\"b2\",\"7\"],3]]},{\"id\":\"p-1\",\"kwargs\":{\"records\":[[\"[]\",4],[\" || \",6],[\"[  Foo__Bar || 000 || baz- ]\",-1],[\"fooBar|0|BAZ\",1]]},\"expected\":[[[],10]]}],\"hidden_tests\":[{\"id\":\"a-0\",\"kwargs\":{\"records\":[[\"(a||b)\",10],[\"a|b\",-3],[\"(a)|b\",5],[\"a||b\",-7]]},\"expected\":[[[\"a)\",\"b\"],5]]},{\"id\":\"a-1\",\"kwargs\":{\"records\":[[\"<  000 | A_B | C-D  >\",8],[\"000|ab|cd\",-8],[\"<000>|ab|cd\",2],[\"0|a-b|c_d\",3]]},\"expected\":[[[\"0>\",\"ab\",\"cd\"],2],[[\"0\",\"ab\",\"cd\"],3]]},{\"id\":\"a-2\",\"kwargs\":{\"records\":[[\" { || } \",4],[\"\",5],[\"   \",-2],[\"| |\",-7],[\"<>\",1]]},\"expected\":[[[],1]]},{\"id\":\"a-3\",\"kwargs\":{\"records\":[[\"beta|02\",1],[\"alpha|10\",1],[\"alpha|2\",1],[\"a\",9],[\"B\",-1],[\"b\",3],[\"A\",-4]]},\"expected\":[[[\"a\"],5],[[\"b\"],2],[[\"alpha\",\"10\"],1],[[\"alpha\",\"2\"],1],[[\"beta\",\"2\"],1]]},{\"id\":\"a-4\",\"kwargs\":{\"records\":[[\"[ A--B | 001 ]\",4],[\"ab|1\",6],[\"a_b|0001\",-5],[\"{ a-b || 1 }\",-5],[\"{a-b||01}\",5],[\"{a-b||001}\",-5]]},\"expected\":[]}]}",
+  "problem": {
+    "id": "staged_token_key_aggregation",
+    "title": "分阶段令牌键聚合",
+    "statement": "实现函数 normalize_and_sum(records)。records 中每条记录是一个二元列表 [text, weight]，text 是由竖线字符 | 连接的字段串，weight 是整数。需要把每条记录归一化为一个键并对权重做带符号累加，最后输出未抵消为 0 的结果。\n\n对每条记录的 text 必须严格按以下阶段处理，阶段顺序不可交换：\n1. 先对整个 text 删除首尾的普通空格字符。\n2. 如果当前整个字符串被一对匹配的包围符完整包住，则删除最外层这一对包围符，最多只删除一次。匹配包围符只有 ()、[]、{}、<> 四种。所谓完整包住是指首字符和末字符构成匹配对；不需要检查内部是否还有不配对字符。删除后再次删除首尾普通空格字符。\n3. 将字符串中每一段连续的竖线字符 | 折叠成单个 |。\n4. 按 | 分割字段。对每个字段删除首尾普通空格字符；若字段为空字符串，则忽略该字段。\n5. 对剩余字段做字段归一化：先转为小写；再删除字段中所有连字符 - 和下划线 _；如果字段只由十进制数字组成，则删除前导 0，若全为 0 则归一化为 \"0\"。非纯数字字段不做前导零处理。\n6. 一条记录的规范键是归一化字段按原顺序组成的列表。若没有剩余字段，则规范键是空列表。\n\n对所有记录，把相同规范键的 weight 相加。累加结果为 0 的键必须删除。返回一个列表，每个元素为 [key, total]，其中 key 是规范键列表，total 是累加后的整数。\n\n排序规则必须确定：先按 key 的长度升序；长度相同按 key 的字典序升序比较；key 也相同的情况不会在输出中重复。字典序使用 Python 列表中字符串的默认比较规则。输入规模很小，records 长度不超过 50，text 长度不超过 200，weight 范围为 -1000 到 1000。",
+    "input_desc": "records：列表，每个元素为 [text, weight]。text 是字符串，weight 是整数。",
+    "output_desc": "返回按规则排序后的列表，每个元素为 [key, total]，key 为归一化字段列表，total 为该键的权重和。",
+    "signature": "def normalize_and_sum(records: list[list]) -> list[list]:",
+    "forbidden": [],
+    "reference_solution": "def normalize_and_sum(records: list[list]) -> list[list]:\n    pairs = {'(': ')', '[': ']', '{': '}', '<': '>'}\n    totals = {}\n\n    for text, weight in records:\n        s = text.strip(' ')\n        if len(s) >= 2 and s[0] in pairs and pairs[s[0]] == s[-1]:\n            s = s[1:-1].strip(' ')\n\n        collapsed_chars = []\n        prev_bar = False\n        for ch in s:\n            if ch == '|':\n                if not prev_bar:\n                    collapsed_chars.append(ch)\n                prev_bar = True\n            else:\n                collapsed_chars.append(ch)\n                prev_bar = False\n        s = ''.join(collapsed_chars)\n\n        key = []\n        for part in s.split('|'):\n            token = part.strip(' ')\n            if token == '':\n                continue\n            token = token.lower().replace('-', '').replace('_', '')\n            if token.isdecimal():\n                token = token.lstrip('0') or '0'\n            key.append(token)\n\n        tkey = tuple(key)\n        totals[tkey] = totals.get(tkey, 0) + weight\n\n    items = []\n    for key, total in totals.items():\n        if total != 0:\n            items.append([list(key), total])\n    items.sort(key=lambda item: (len(item[0]), item[0]))\n    return items\n",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "records": [
+            [
+              " ( A-1 || b_2 | 0007 ) ",
+              5
+            ],
+            [
+              "a1|B2|7",
+              -2
+            ],
+            [
+              "x||",
+              3
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "x"
+            ],
+            3
+          ],
+          [
+            [
+              "a1",
+              "b2",
+              "7"
+            ],
+            3
+          ]
+        ]
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "records": [
+            [
+              "[]",
+              4
+            ],
+            [
+              " || ",
+              6
+            ],
+            [
+              "[  Foo__Bar || 000 || baz- ]",
+              -1
+            ],
+            [
+              "fooBar|0|BAZ",
+              1
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [],
+            10
+          ]
+        ]
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "records": [
+            [
+              "(a||b)",
+              10
+            ],
+            [
+              "a|b",
+              -3
+            ],
+            [
+              "(a)|b",
+              5
+            ],
+            [
+              "a||b",
+              -7
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "a)",
+              "b"
+            ],
+            5
+          ]
+        ]
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "records": [
+            [
+              "<  000 | A_B | C-D  >",
+              8
+            ],
+            [
+              "000|ab|cd",
+              -8
+            ],
+            [
+              "<000>|ab|cd",
+              2
+            ],
+            [
+              "0|a-b|c_d",
+              3
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "0>",
+              "ab",
+              "cd"
+            ],
+            2
+          ],
+          [
+            [
+              "0",
+              "ab",
+              "cd"
+            ],
+            3
+          ]
+        ]
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "records": [
+            [
+              " { || } ",
+              4
+            ],
+            [
+              "",
+              5
+            ],
+            [
+              "   ",
+              -2
+            ],
+            [
+              "| |",
+              -7
+            ],
+            [
+              "<>",
+              1
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [],
+            1
+          ]
+        ]
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "records": [
+            [
+              "beta|02",
+              1
+            ],
+            [
+              "alpha|10",
+              1
+            ],
+            [
+              "alpha|2",
+              1
+            ],
+            [
+              "a",
+              9
+            ],
+            [
+              "B",
+              -1
+            ],
+            [
+              "b",
+              3
+            ],
+            [
+              "A",
+              -4
+            ]
+          ]
+        },
+        "expected": [
+          [
+            [
+              "a"
+            ],
+            5
+          ],
+          [
+            [
+              "b"
+            ],
+            2
+          ],
+          [
+            [
+              "alpha",
+              "10"
+            ],
+            1
+          ],
+          [
+            [
+              "alpha",
+              "2"
+            ],
+            1
+          ],
+          [
+            [
+              "beta",
+              "2"
+            ],
+            1
+          ]
+        ]
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "records": [
+            [
+              "[ A--B | 001 ]",
+              4
+            ],
+            [
+              "ab|1",
+              6
+            ],
+            [
+              "a_b|0001",
+              -5
+            ],
+            [
+              "{ a-b || 1 }",
+              -5
+            ],
+            [
+              "{a-b||01}",
+              5
+            ],
+            [
+              "{a-b||001}",
+              -5
+            ]
+          ]
+        },
+        "expected": []
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "staged_token_key_aggregation",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 5/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "staged_token_key_aggregation",
+      "function_name": "normalize_and_sum",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 5,
+        "failed": 2,
+        "errors": 0,
+        "duration_sec": 1.8291
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "records": [
+              [
+                " ( A-1 || b_2 | 0007 ) ",
+                5
+              ],
+              [
+                "a1|B2|7",
+                -2
+              ],
+              [
+                "x||",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "x"
+              ],
+              3
+            ],
+            [
+              [
+                "a1",
+                "b2",
+                "7"
+              ],
+              3
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "x"
+              ],
+              3
+            ],
+            [
+              [
+                "a1",
+                "b2",
+                "7"
+              ],
+              3
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "records": [
+              [
+                "[]",
+                4
+              ],
+              [
+                " || ",
+                6
+              ],
+              [
+                "[  Foo__Bar || 000 || baz- ]",
+                -1
+              ],
+              [
+                "fooBar|0|BAZ",
+                1
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [],
+              10
+            ]
+          ],
+          "actual": [
+            [
+              [],
+              10
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "(a||b)",
+                10
+              ],
+              [
+                "a|b",
+                -3
+              ],
+              [
+                "(a)|b",
+                5
+              ],
+              [
+                "a||b",
+                -7
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "a)",
+                "b"
+              ],
+              5
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "(a)",
+                "b"
+              ],
+              5
+            ]
+          ],
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "<  000 | A_B | C-D  >",
+                8
+              ],
+              [
+                "000|ab|cd",
+                -8
+              ],
+              [
+                "<000>|ab|cd",
+                2
+              ],
+              [
+                "0|a-b|c_d",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "0>",
+                "ab",
+                "cd"
+              ],
+              2
+            ],
+            [
+              [
+                "0",
+                "ab",
+                "cd"
+              ],
+              3
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "0",
+                "ab",
+                "cd"
+              ],
+              3
+            ],
+            [
+              [
+                "<000>",
+                "ab",
+                "cd"
+              ],
+              2
+            ]
+          ],
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                " { || } ",
+                4
+              ],
+              [
+                "",
+                5
+              ],
+              [
+                "   ",
+                -2
+              ],
+              [
+                "| |",
+                -7
+              ],
+              [
+                "<>",
+                1
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [],
+              1
+            ]
+          ],
+          "actual": [
+            [
+              [],
+              1
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "beta|02",
+                1
+              ],
+              [
+                "alpha|10",
+                1
+              ],
+              [
+                "alpha|2",
+                1
+              ],
+              [
+                "a",
+                9
+              ],
+              [
+                "B",
+                -1
+              ],
+              [
+                "b",
+                3
+              ],
+              [
+                "A",
+                -4
+              ]
+            ]
+          },
+          "expected": [
+            [
+              [
+                "a"
+              ],
+              5
+            ],
+            [
+              [
+                "b"
+              ],
+              2
+            ],
+            [
+              [
+                "alpha",
+                "10"
+              ],
+              1
+            ],
+            [
+              [
+                "alpha",
+                "2"
+              ],
+              1
+            ],
+            [
+              [
+                "beta",
+                "2"
+              ],
+              1
+            ]
+          ],
+          "actual": [
+            [
+              [
+                "a"
+              ],
+              5
+            ],
+            [
+              [
+                "b"
+              ],
+              2
+            ],
+            [
+              [
+                "alpha",
+                "10"
+              ],
+              1
+            ],
+            [
+              [
+                "alpha",
+                "2"
+              ],
+              1
+            ],
+            [
+              [
+                "beta",
+                "2"
+              ],
+              1
+            ]
+          ],
+          "result": "passed"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "records": [
+              [
+                "[ A--B | 001 ]",
+                4
+              ],
+              [
+                "ab|1",
+                6
+              ],
+              [
+                "a_b|0001",
+                -5
+              ],
+              [
+                "{ a-b || 1 }",
+                -5
+              ],
+              [
+                "{a-b||01}",
+                5
+              ],
+              [
+                "{a-b||001}",
+                -5
+              ]
+            ]
+          },
+          "expected": [],
+          "actual": [],
+          "result": "passed"
+        }
+      ],
+      "wall_timeout_hit": false
+    }
+  }
+}

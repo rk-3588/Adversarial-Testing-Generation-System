@@ -1,0 +1,287 @@
+{
+  "raw_output": "{\"id\":\"normalize_signed_chunks_sum\",\"title\":\"规范化带符号分块并求和\",\"statement\":\"给定一个字符串列表 parts，请把其中每个元素视为一个“带可选符号的十进制整数片段”并解析，然后返回所有成功解析的整数之和。解析规则必须严格如下：\\n1. 每个片段只允许由前后空白、一个可选的单个符号位（'+' 或 '-'）、以及至少一位十进制数字组成。\\n2. 允许存在前后空白字符，空白的判定使用 Python 的 str.isspace() 语义；解析前需要先去掉片段两端空白。\\n3. 去掉两端空白后，若字符串为空，则该片段无效，忽略。\\n4. 去掉两端空白后，若首字符是 '+' 或 '-'，它只能出现一次且只能出现在最前面；符号后面必须至少有一位数字。\\n5. 除首字符可能是符号外，其余所有字符都必须是十进制数字 0-9。出现任何其他字符（包括内部空白、小数点、字母、第二个符号等）都视为整个片段无效，忽略。\\n6. 合法片段按十进制整数解析，允许前导零，且“+0”“-0”“000”都按数值 0 处理。\\n7. 最终返回所有合法片段对应整数的总和；无合法片段时返回 0。\\n\\n要求：\\n- 必须严格按上述规则逐片段独立判断，不能从片段中截取前缀数字，也不能使用会默认接受其他格式的解析行为。\\n- 结果必须是确定的整数。\",\"input_desc\":\"parts: 字符串列表。列表中的每个字符串都需要按题面规则独立解析。\",\"output_desc\":\"返回一个整数，表示所有合法片段解析后的和。\",\"signature\":\"def normalize_signed_chunks_sum(parts: list[str]) -> int:\",\"forbidden\":[\"eval\",\"literal_eval\",\"re.\",\"int(\",\"float(\"],\"reference_solution\":\"def normalize_signed_chunks_sum(parts: list[str]) -> int:\\n    total = 0\\n    for s in parts:\\n        t = s.strip()\\n        if t == '':\\n            continue\\n        sign = 1\\n        start = 0\\n        if t[0] == '+':\\n            sign = 1\\n            start = 1\\n        elif t[0] == '-':\\n            sign = -1\\n            start = 1\\n        if start == len(t):\\n            continue\\n        ok = True\\n        value = 0\\n        for i in range(start, len(t)):\\n            ch = t[i]\\n            if ch < '0' or ch > '9':\\n                ok = False\\n                break\\n            value = value * 10 + (ord(ch) - ord('0'))\\n        if ok:\\n            total += sign * value\\n    return total\\n\",\"public_tests\":[{\"id\":\"p-0\",\"kwargs\":{\"parts\":[\"  +12\",\"-003\",\"7 \",\" +0 \",\"\",\"  -0  \",\"12x\"]},\"expected\":16},{\"id\":\"p-1\",\"kwargs\":{\"parts\":[\"1\",\" 2 \",\"+03\",\"-4\",\"--5\",\"6 7\",\" +0010 \"]},\"expected\":12}],\"hidden_tests\":[{\"id\":\"a-0\",\"kwargs\":{\"parts\":[\" \",\"+\",\"-\",\"000\",\"-000\",\" +42\",\"42 \",\"  0042  \"]},\"expected\":84},{\"id\":\"a-1\",\"kwargs\":{\"parts\":[\"1e3\",\"3.14\",\"+-2\",\"-+2\",\"++2\",\"--2\",\"02\"]},\"expected\":2},{\"id\":\"a-2\",\"kwargs\":{\"parts\":[\"\\t-5\\n\",\"\\n+6\\t\",\" 7\\t8 \",\"9\\n \",\"  -10  \",\"\\u000b11\"]},\"expected\":11},{\"id\":\"a-3\",\"kwargs\":{\"parts\":[\"999999999999999999999999\",\"-1\",\" +000000000000000000000001 \",\"-000000000000000000000002\"]},\"expected\":999999999999999999999997},{\"id\":\"a-4\",\"kwargs\":{\"parts\":[\"0\",\"-0\",\"+0\",\"  +000  \",\"  -000  \",\"abc\",\" 12-\",\" 007\"]},\"expected\":7}]}",
+  "problem": {
+    "id": "normalize_signed_chunks_sum",
+    "title": "规范化带符号分块并求和",
+    "statement": "给定一个字符串列表 parts，请把其中每个元素视为一个“带可选符号的十进制整数片段”并解析，然后返回所有成功解析的整数之和。解析规则必须严格如下：\n1. 每个片段只允许由前后空白、一个可选的单个符号位（'+' 或 '-'）、以及至少一位十进制数字组成。\n2. 允许存在前后空白字符，空白的判定使用 Python 的 str.isspace() 语义；解析前需要先去掉片段两端空白。\n3. 去掉两端空白后，若字符串为空，则该片段无效，忽略。\n4. 去掉两端空白后，若首字符是 '+' 或 '-'，它只能出现一次且只能出现在最前面；符号后面必须至少有一位数字。\n5. 除首字符可能是符号外，其余所有字符都必须是十进制数字 0-9。出现任何其他字符（包括内部空白、小数点、字母、第二个符号等）都视为整个片段无效，忽略。\n6. 合法片段按十进制整数解析，允许前导零，且“+0”“-0”“000”都按数值 0 处理。\n7. 最终返回所有合法片段对应整数的总和；无合法片段时返回 0。\n\n要求：\n- 必须严格按上述规则逐片段独立判断，不能从片段中截取前缀数字，也不能使用会默认接受其他格式的解析行为。\n- 结果必须是确定的整数。",
+    "input_desc": "parts: 字符串列表。列表中的每个字符串都需要按题面规则独立解析。",
+    "output_desc": "返回一个整数，表示所有合法片段解析后的和。",
+    "signature": "def normalize_signed_chunks_sum(parts: list[str]) -> int:",
+    "forbidden": [
+      "eval",
+      "literal_eval",
+      "re.",
+      "int(",
+      "float("
+    ],
+    "reference_solution": "def normalize_signed_chunks_sum(parts: list[str]) -> int:\n    total = 0\n    for s in parts:\n        t = s.strip()\n        if t == '':\n            continue\n        sign = 1\n        start = 0\n        if t[0] == '+':\n            sign = 1\n            start = 1\n        elif t[0] == '-':\n            sign = -1\n            start = 1\n        if start == len(t):\n            continue\n        ok = True\n        value = 0\n        for i in range(start, len(t)):\n            ch = t[i]\n            if ch < '0' or ch > '9':\n                ok = False\n                break\n            value = value * 10 + (ord(ch) - ord('0'))\n        if ok:\n            total += sign * value\n    return total\n",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "parts": [
+            "  +12",
+            "-003",
+            "7 ",
+            " +0 ",
+            "",
+            "  -0  ",
+            "12x"
+          ]
+        },
+        "expected": 16
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "parts": [
+            "1",
+            " 2 ",
+            "+03",
+            "-4",
+            "--5",
+            "6 7",
+            " +0010 "
+          ]
+        },
+        "expected": 12
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "parts": [
+            " ",
+            "+",
+            "-",
+            "000",
+            "-000",
+            " +42",
+            "42 ",
+            "  0042  "
+          ]
+        },
+        "expected": 84
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "parts": [
+            "1e3",
+            "3.14",
+            "+-2",
+            "-+2",
+            "++2",
+            "--2",
+            "02"
+          ]
+        },
+        "expected": 2
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "parts": [
+            "\t-5\n",
+            "\n+6\t",
+            " 7\t8 ",
+            "9\n ",
+            "  -10  ",
+            "\u000b11"
+          ]
+        },
+        "expected": 11
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "parts": [
+            "999999999999999999999999",
+            "-1",
+            " +000000000000000000000001 ",
+            "-000000000000000000000002"
+          ]
+        },
+        "expected": 999999999999999999999997
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "parts": [
+            "0",
+            "-0",
+            "+0",
+            "  +000  ",
+            "  -000  ",
+            "abc",
+            " 12-",
+            " 007"
+          ]
+        },
+        "expected": 7
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "normalize_signed_chunks_sum",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 6/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "normalize_signed_chunks_sum",
+      "function_name": "normalize_signed_chunks_sum",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "duration_sec": 1.111
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "parts": [
+              "  +12",
+              "-003",
+              "7 ",
+              " +0 ",
+              "",
+              "  -0  ",
+              "12x"
+            ]
+          },
+          "expected": 16,
+          "actual": 16,
+          "result": "passed"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "parts": [
+              "1",
+              " 2 ",
+              "+03",
+              "-4",
+              "--5",
+              "6 7",
+              " +0010 "
+            ]
+          },
+          "expected": 12,
+          "actual": 12,
+          "result": "passed"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "parts": [
+              " ",
+              "+",
+              "-",
+              "000",
+              "-000",
+              " +42",
+              "42 ",
+              "  0042  "
+            ]
+          },
+          "expected": 84,
+          "actual": 126,
+          "result": "failed",
+          "reason": "wrong_output"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "parts": [
+              "1e3",
+              "3.14",
+              "+-2",
+              "-+2",
+              "++2",
+              "--2",
+              "02"
+            ]
+          },
+          "expected": 2,
+          "actual": 2,
+          "result": "passed"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "parts": [
+              "\t-5\n",
+              "\n+6\t",
+              " 7\t8 ",
+              "9\n ",
+              "  -10  ",
+              "\u000b11"
+            ]
+          },
+          "expected": 11,
+          "actual": 11,
+          "result": "passed"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "parts": [
+              "999999999999999999999999",
+              "-1",
+              " +000000000000000000000001 ",
+              "-000000000000000000000002"
+            ]
+          },
+          "expected": 999999999999999999999997,
+          "actual": 999999999999999999999997,
+          "result": "passed"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "parts": [
+              "0",
+              "-0",
+              "+0",
+              "  +000  ",
+              "  -000  ",
+              "abc",
+              " 12-",
+              " 007"
+            ]
+          },
+          "expected": 7,
+          "actual": 7,
+          "result": "passed"
+        }
+      ],
+      "wall_timeout_hit": false
+    }
+  }
+}

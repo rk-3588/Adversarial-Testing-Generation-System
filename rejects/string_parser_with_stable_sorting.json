@@ -1,0 +1,223 @@
+{
+  "raw_output": "{\n  \"id\": \"string_parser_with_stable_sorting\",\n  \"title\": \"字符串解析与稳定排序\",\n  \"statement\": \"给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...，其中每个键和值可能包含转义字符 \\\\。要求将字符串解析成字典，并按照以下规则进行排序：1. 键按字母顺序升序排列；2. 若键相同，则按值的字典序升序排列；3. 排序必须是稳定的。注意：空字段和重复键需要特殊处理。\",\n  \"input_desc\": \"参数是字符串 s，表示待解析的键值对序列。\",\n  \"output_desc\": \"返回一个字典，其键值对已按上述规则排序。\",\n  \"signature\": \"def parse_and_sort(s: str) -> dict:\",\n  \"forbidden\": [\"r'\\\\\\\\\\\\'\"],\n  \"reference_solution\": \"def parse_and_sort(s: str) -> dict:\\n    pairs = s.split(',')</s>\\n    result = {}\\n    for pair in pairs:\\n        if not pair:\\n            continue\\n        key, value = pair.split('=', 1)\\n        if '\\\\' in value:\\n            value = value.replace('\\\\\\\\', '\\\\')\\n        result[key] = value\\n    return dict(sorted(result.items(), key=lambda item: (item[0], item[1])))\",\n  \"public_tests\": [\n    {\"id\": \"p-0\", \"kwargs\": {\"s\": \"a=1,b=2\"}, \"expected\": {\"a\": \"1\", \"b\": \"2\"}},\n    {\"id\": \"p-1\", \"kwargs\": {\"s\": \"z=3,y=2,x=1\"}, \"expected\": {\"x\": \"1\", \"y\": \"2\", \"z\": \"3\"}}\n  ],\n  \"hidden_tests\": [\n    {\"id\": \"a-0\", \"kwargs\": {\"s\": \"a=\\\\\\\"value\\\\\\\",b=2\"}, \"expected\": {\"a\": \"\\\"value\\\"\", \"b\": \"2\"}},\n    {\"id\": \"a-1\", \"kwargs\": {\"s\": \"key1=abc,key2=def,key1=ghi\"}, \"expected\": {\"key1\": \"ghi\", \"key2\": \"def\"}},\n    {\"id\": \"a-2\", \"kwargs\": {\"s\": \"name=John\\\\'s,age=30\"}, \"expected\": {\"name\": \"John's\", \"age\": \"30\"}},\n    {\"id\": \"a-3\", \"kwargs\": {\"s\": \"a=1,a=2\"}, \"expected\": {\"a\": \"2\"}},\n    {\"id\": \"a-4\", \"kwargs\": {\"s\": \"\"}, \"expected\": {}}\n  ]\n}",
+  "problem": {
+    "id": "string_parser_with_stable_sorting",
+    "title": "字符串解析与稳定排序",
+    "statement": "给定一个由键值对组成的字符串，格式为 key1=value1,key2=value2,...，其中每个键和值可能包含转义字符 \\。要求将字符串解析成字典，并按照以下规则进行排序：1. 键按字母顺序升序排列；2. 若键相同，则按值的字典序升序排列；3. 排序必须是稳定的。注意：空字段和重复键需要特殊处理。",
+    "input_desc": "参数是字符串 s，表示待解析的键值对序列。",
+    "output_desc": "返回一个字典，其键值对已按上述规则排序。",
+    "signature": "def parse_and_sort(s: str) -> dict:",
+    "forbidden": [
+      "r'\\\\\\'"
+    ],
+    "reference_solution": "def parse_and_sort(s: str) -> dict:\n    pairs = s.split(',')</s>\n    result = {}\n    for pair in pairs:\n        if not pair:\n            continue\n        key, value = pair.split('=', 1)\n        if '\\' in value:\n            value = value.replace('\\\\', '\\')\n        result[key] = value\n    return dict(sorted(result.items(), key=lambda item: (item[0], item[1])))",
+    "public_tests": [
+      {
+        "id": "p-0",
+        "kwargs": {
+          "s": "a=1,b=2"
+        },
+        "expected": {
+          "a": "1",
+          "b": "2"
+        }
+      },
+      {
+        "id": "p-1",
+        "kwargs": {
+          "s": "z=3,y=2,x=1"
+        },
+        "expected": {
+          "x": "1",
+          "y": "2",
+          "z": "3"
+        }
+      }
+    ],
+    "hidden_tests": [
+      {
+        "id": "a-0",
+        "kwargs": {
+          "s": "a=\\\"value\\\",b=2"
+        },
+        "expected": {
+          "a": "\"value\"",
+          "b": "2"
+        }
+      },
+      {
+        "id": "a-1",
+        "kwargs": {
+          "s": "key1=abc,key2=def,key1=ghi"
+        },
+        "expected": {
+          "key1": "ghi",
+          "key2": "def"
+        }
+      },
+      {
+        "id": "a-2",
+        "kwargs": {
+          "s": "name=John\\'s,age=30"
+        },
+        "expected": {
+          "name": "John's",
+          "age": "30"
+        }
+      },
+      {
+        "id": "a-3",
+        "kwargs": {
+          "s": "a=1,a=2"
+        },
+        "expected": {
+          "a": "2"
+        }
+      },
+      {
+        "id": "a-4",
+        "kwargs": {
+          "s": ""
+        },
+        "expected": {}
+      }
+    ]
+  },
+  "validation": {
+    "problem_id": "string_parser_with_stable_sorting",
+    "valid": false,
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "public_tests": 2,
+      "hidden_tests": 5,
+      "reference_passed": false
+    },
+    "issues": [
+      {
+        "level": "error",
+        "code": "reference_failed",
+        "message": "reference solution failed 0/7 cases"
+      }
+    ],
+    "reference_report": {
+      "problem_id": "string_parser_with_stable_sorting",
+      "function_name": "parse_and_sort",
+      "valid_extraction": true,
+      "extraction_error": null,
+      "uses_forbidden": [],
+      "passed": false,
+      "summary": {
+        "total": 7,
+        "passed": 0,
+        "failed": 0,
+        "errors": 7,
+        "duration_sec": 0.9498
+      },
+      "cases": [
+        {
+          "id": "p-0",
+          "group": "public",
+          "kwargs": {
+            "s": "a=1,b=2"
+          },
+          "expected": {
+            "a": "1",
+            "b": "2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        },
+        {
+          "id": "p-1",
+          "group": "public",
+          "kwargs": {
+            "s": "z=3,y=2,x=1"
+          },
+          "expected": {
+            "x": "1",
+            "y": "2",
+            "z": "3"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        },
+        {
+          "id": "a-0",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=\\\"value\\\",b=2"
+          },
+          "expected": {
+            "a": "\"value\"",
+            "b": "2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        },
+        {
+          "id": "a-1",
+          "group": "hidden",
+          "kwargs": {
+            "s": "key1=abc,key2=def,key1=ghi"
+          },
+          "expected": {
+            "key1": "ghi",
+            "key2": "def"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        },
+        {
+          "id": "a-2",
+          "group": "hidden",
+          "kwargs": {
+            "s": "name=John\\'s,age=30"
+          },
+          "expected": {
+            "name": "John's",
+            "age": "30"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        },
+        {
+          "id": "a-3",
+          "group": "hidden",
+          "kwargs": {
+            "s": "a=1,a=2"
+          },
+          "expected": {
+            "a": "2"
+          },
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        },
+        {
+          "id": "a-4",
+          "group": "hidden",
+          "kwargs": {
+            "s": ""
+          },
+          "expected": {},
+          "result": "error",
+          "error_type": "SyntaxError",
+          "error": "SyntaxError('unterminated string literal (detected at line 8); perhaps you escaped the end quote?', ('<string>', 8, 12, \"        if '\\\\' in value:\", 8, 12))",
+          "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 37, in _worker\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 8\n    if '\\' in value:\n       ^\nSyntaxError: unterminated string literal (detected at line 8); perhaps you escaped the end quote?\n"
+        }
+      ]
+    }
+  }
+}

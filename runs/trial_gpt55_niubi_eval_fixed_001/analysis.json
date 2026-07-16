@@ -1,0 +1,78 @@
+{
+  "eval_ids": [
+    "eval-bbM-2026-07-15T13:06:53"
+  ],
+  "total_problems": 1,
+  "submission_ready_count": 0,
+  "total_provider_labels": 3,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus"
+  ],
+  "problems": [
+    {
+      "problem": "stable_badge_sort_case_empty",
+      "num_evals": 1,
+      "num_providers": 3,
+      "effective_provider_count": 3,
+      "unique_models": 3,
+      "pass_count": 1,
+      "fail_count": 2,
+      "fail_rate": 0.6667,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus"
+      ],
+      "target_provider_count": 2,
+      "target_fail_count": 1,
+      "target_fail_rate": 0.5,
+      "weak_provider_count": 1,
+      "weak_fail_count": 1,
+      "weak_fail_rate": 1.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.25,
+      "broken_suspicion": false,
+      "failure_types": {
+        "extraction_error": 2,
+        "passed": 1
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-bbM-2026-07-15T13:06:53"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function stable_badge_sort; p-1: extraction_error could not extract function stable_badge_sort; a-0: extraction_error could not extract function stable_badge_sort; a-1: extraction_error could not extract function stable_badge_sort",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-bbM-2026-07-15T13:06:53"
+        },
+        {
+          "label": "qwen3.5-ocr",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function stable_badge_sort; p-1: extraction_error could not extract function stable_badge_sort; a-0: extraction_error could not extract function stable_badge_sort; a-1: extraction_error could not extract function stable_badge_sort",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-bbM-2026-07-15T13:06:53"
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-bbM-2026-07-15T13:06:53"
+        }
+      ]
+    }
+  ]
+}

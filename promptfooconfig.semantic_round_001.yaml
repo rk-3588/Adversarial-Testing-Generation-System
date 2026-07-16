@@ -1,0 +1,75 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen-coder-turbo
+  label: qwen-coder-turbo
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+tests:
+- description: phased_field_aggregation
+  vars:
+    statement: |
+      实现函数 aggregate_fields。输入是一组记录，每条记录由字段串和整数权重组成。字段串使用竖线字符 | 作为分隔符。对每条记录必须按以下顺序归一化得到键：第一步，先删除整个字段串首尾的 ASCII 空格；然后如果整个字符串被一对完整包围符包住，就去掉这一层并再次删除首尾空格，直到不能再去掉。完整包围符只包括 ()、[]、{}，并且要求首字符对应的右包围符只在最后一个字符处把该层闭合；例如 [a|b] 可以整体去壳，[a]|[b] 不可以整体去壳。第二步，将连续两个或更多的 | 折叠成单个 |。第三步按 | 分割字段。第四步，对每个字段删除首尾 ASCII 空格，再用同样的完整包围符规则反复去壳并删除首尾 ASCII 空格；此时为空字符串的字段丢弃，非空字段转为小写。剩余字段按原顺序用 | 连接成规范化键；若没有剩余字段，规范化键为空字符串。对相同规范化键的权重做带符号整数累加，累加结果为 0 的键不输出。返回结果按以下规则排序：先按累加值绝对值降序，再按字段数量升序，最后按规范化键的字典序升序。空字符串键的字段数量为 0。输入规模很小，records 长度不超过 50，字段串长度不超过 200，权重为整数；所有输入字符均为可打印 ASCII 字符。实现必须是确定性的。
+    input_desc: records：记录列表。每条记录是长度为 2 的列表或元组，第一项为字段串 str，第二项为整数权重 int。
+    output_desc: 返回一个列表，每个元素为 [规范化键, 累加权重]，其中规范化键为 str，累加权重为 int，并按题面规则排序。
+    public_examples: |
+      输入：{"records":[[" A || [b] |  ",3],["a|b",-1],["(C)",2],["",5],["|||",-5]]}
+      输出：[["c",2],["a|b",2]]
+
+      输入：{"records":[["[X|Y]",4],["[x]|[y]",1],["x||y",-2],["{Z}",-3],["z",3]]}
+      输出：[["x|y",3]]
+    signature: 'def aggregate_fields(records: list[list[object]]) -> list[list[object]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/semantic_round_001/candidates/phased_field_aggregation.json
+      timeout: 2
+      wallTimeout: 60

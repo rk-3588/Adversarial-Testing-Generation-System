@@ -1,0 +1,105 @@
+{
+  "eval_ids": [
+    "eval-uXI-2026-07-16T04:31:42"
+  ],
+  "total_problems": 1,
+  "submission_ready_count": 0,
+  "total_provider_labels": 5,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "qwen-coder-turbo",
+    "glm-5.2",
+    "kimi-k2.7-code"
+  ],
+  "problems": [
+    {
+      "problem": "phased_field_aggregation",
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 5,
+      "unique_models": 5,
+      "pass_count": 3,
+      "fail_count": 2,
+      "fail_rate": 0.4,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 5,
+      "target_fail_count": 2,
+      "target_fail_rate": 0.4,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.5,
+      "attack_score": 0.3,
+      "broken_suspicion": false,
+      "failure_types": {
+        "passed": 3,
+        "extraction_error": 1,
+        "wrong_output": 1
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-uXI-2026-07-16T04:31:42"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-uXI-2026-07-16T04:31:42"
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function aggregate_fields; p-1: extraction_error could not extract function aggregate_fields; a-0: extraction_error could not extract function aggregate_fields; a-1: extraction_error could not extract function aggregate_fields",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-uXI-2026-07-16T04:31:42"
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-uXI-2026-07-16T04:31:42"
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: IndexError IndexError('string index out of range'); p-1: IndexError IndexError('string index out of range'); a-0: IndexError IndexError('string index out of range'); a-1: expected [[\"b\",2],[\"d\",-2],[\"a|b\",2],[\"a|c\",-2]] got [[\"ab\",2],[\"ac\",-2],[\"b\",2],[\"d\",-2]]",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-uXI-2026-07-16T04:31:42"
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-uXI-2026-07-16T04:31:42"
+        }
+      ]
+    }
+  ]
+}

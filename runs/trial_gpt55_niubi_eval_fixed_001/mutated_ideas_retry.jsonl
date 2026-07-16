@@ -1,0 +1,1 @@
+{"id":"multi_field_custom_sort","tags":["字符串清洗","函数签名精确","边界退化","稳定排序","mutated"],"direction":"实现 multi_field_custom_sort，对二维列表按多字段稳定排序，需精确匹配函数名；字段缺失或空字符串视为比任何值小；若字段可转为数值则按数值排序，否则按字典序；需处理空列表和行长度不一致的边界情况。","notes":"基于 deepseek-v4-flash 和 qwen3.5-ocr 因函数名不匹配和格式错误失败，增加数值转换和缺失字段处理复杂度。 | mutated from multi_field_stable_sort at 20260715_210919"}
