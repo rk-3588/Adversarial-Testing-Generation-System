@@ -1,0 +1,103 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen-coder-turbo
+  label: qwen-coder-turbo
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+tests:
+- description: decimal_settlement_stage_rounding
+  vars:
+    statement: |
+      实现函数 settle_records(records)，对一组小规模结算记录计算最终金额字符串。records 是列表，每条记录是字典，且只包含 amount 与 factor 两个键，值都是十进制数字字符串。每个数字字符串在解析前按以下确定规则清洗：删除所有 ASCII 空格 U+0020；把全角数字 ０１２３４５６７８９ 转为 0-9；把全角正负号 ＋－ 转为 +-；把全角小数点 ． 转为 .；把全角逗号 ， 转为 ,；把全角科学计数法字母 Ｅｅ 转为 Ee；然后删除所有 ASCII 逗号 ,，逗号仅作为千位分隔符外观字符，不校验分组位置。清洗后的字符串保证是 Decimal 可解析的有限十进制数，可含可选正负号、小数部分和科学计数法。不得使用二进制浮点数参与解析或计算。对每条记录，先用精确十进制计算 raw = amount * factor，然后将该条 contribution 按 half-away-from-zero 规则保留 4 位小数；所有已保留 4 位的 contribution 再精确累加；最后把总和按同样 half-away-from-zero 规则保留 2 位小数。half-away-from-zero 指绝对值恰好在 5 的半点时向远离 0 的方向进位，例如 1.23445 保留 4 位为 1.2345，-1.23445 保留 4 位为 -1.2345。返回值必须是固定两位小数的字符串；如果最终数值等于 0，返回 "0.00"，不要返回 "-0.00"。输入规模为 0 <= len(records) <= 50；每个清洗后的数最多 30 个有效数字，指数绝对值不超过 20。测试中包含两组 attack/control：第一组只把一个非临界乘积改为第 5 位小数半点，用来区分逐项保留 4 位后求和与先求和后保留；第二组只把两条原本可抵消的负数/正数项改为逐项保留 4 位后不抵消，用来区分 half-away-from-zero 与错误的负数半点方向。排序不参与本题，records 的输入顺序只影响逐条处理但不改变数学结果；实现必须对同一输入完全确定。
+    input_desc: 'records：结算记录列表。每条记录为 {"amount": str, "factor": str}，amount 与 factor 按题面规则清洗并作为精确 Decimal 数参与计算。'
+    output_desc: 返回最终结算金额，类型为 str，固定包含两位小数；最终数值为 0 时返回 "0.00"。
+    public_examples: |
+      输入：{"records":[{"amount":"1,234.50","factor":"2"},{"amount":"-10.00","factor":"0.5"},{"amount":"1.2e3","factor":"0.01"}]}
+      输出："2476.00"
+
+      输入：{"records":[]}
+      输出："0.00"
+    signature: 'def settle_records(records: list[dict[str, str]]) -> str:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/control_round_002/candidates/decimal_settlement_stage_rounding.json
+      timeout: 2
+      wallTimeout: 60
+- description: half_open_winner_segments
+  vars:
+    statement: |
+      给定若干小规模带权半开区间，每个区间表示为 [start, end, label, weight]，其中 start 和 end 是整数且 start < end，label 是字符串，weight 是整数。区间在整数时间段 [start, end) 上生效，即覆盖所有满足 start <= t < end 的整数单位段 [t, t+1)。
+
+      请返回所有有至少一个活跃区间覆盖的压缩区段赢家摘要。每个输出项为 [seg_start, seg_end, winner_label, winner_weight, total_weight, active_count]，表示在整个半开区段 [seg_start, seg_end) 内：赢家标签、赢家权重、活跃区间总权重、活跃区间数量都保持不变。相邻输出项如果这四个摘要字段完全相同，必须合并成一个更长区段；如果中间存在没有任何活跃区间的空档，则不能跨空档合并。
+
+      赢家确定规则：在当前活跃区间中，优先选择 weight 最大者；若 weight 相同，选择 label 按 Python 字符串字典序最小者；若 weight 和 label 都相同，选择原输入中下标最小的区间。注意同一坐标处必须先移除 end 等于该坐标的区间，再加入 start 等于该坐标的区间，然后得到从该坐标开始的状态。由于区间是半开的，两个区间一个在 x 结束、另一个在 x 开始时，它们在 x 处不重叠。
+
+      输入规模不追求大：0 <= len(intervals) <= 30，坐标范围在 [-100, 100]，weight 范围在 [-1000, 1000]。若没有任何区间，返回空列表。函数必须是确定性的，不得依赖随机数、当前时间、文件系统或网络。
+
+      测试中包含两组 control/attack 对照：endpoint_control 只有相邻区间不重叠，endpoint_attack 仅把端点改成相同覆盖坐标以触发半开端点处理；tie_control 的赢家由更大权重决定，tie_attack 仅把权重改成并列以触发 label 和原输入序的最终排序规则。
+    input_desc: 'intervals: 区间列表。每个元素是长度为 4 的列表 [start, end, label, weight]，start/end 为整数，label 为字符串，weight 为整数。'
+    output_desc: 返回压缩后的赢家摘要列表。每个元素为 [seg_start, seg_end, winner_label, winner_weight, total_weight, active_count]。
+    public_examples: |
+      输入：{"intervals":[]}
+      输出：[]
+
+      输入：{"intervals":[[0,2,"alpha",3],[1,3,"beta",5],[3,4,"gamma",1]]}
+      输出：[[0,1,"alpha",3,3,1],[1,2,"beta",5,8,2],[2,3,"beta",5,5,1],[3,4,"gamma",1,1,1]]
+    signature: 'def winning_segments(intervals: list[list]) -> list[list]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/control_round_002/candidates/half_open_winner_segments.json
+      timeout: 2
+      wallTimeout: 60

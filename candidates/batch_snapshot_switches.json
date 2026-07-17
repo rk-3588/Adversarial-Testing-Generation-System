@@ -1,0 +1,331 @@
+{
+  "id": "batch_snapshot_switches",
+  "title": "批量快照开关机",
+  "statement": "给定一组离散事件，模拟若干对象的开关状态和计数器。每个对象初始状态都是关闭，计数器为 0。每条操作为长度为 3 的列表 [time, name, action]，其中 time 是非负整数，name 是非空字符串，action 是字符串。有效动作只有 start、stop、tick，其他动作一律无效且忽略。事件不保证按时间排序。\n\n必须按时间戳从小到大处理。对同一 time 的所有事件，必须先在该时刻开始前的统一快照上判定资格，不能按输入顺序逐条即时修改状态。资格规则如下：start 仅当该对象在快照中为关闭时有效；stop 仅当该对象在快照中为开启时有效；tick 仅当该对象在快照中为开启时有效。不存在于快照中的对象视为关闭且计数器为 0。\n\n同一 time 内所有合格事件再批量结算，结算优先级为 stop 先于 start，start 先于 tick。同一优先级完全并列时，按它们在原始 events 输入中的先后顺序结算。重复动作不去重：只要每条都根据快照合格，就分别生效。结算效果为：start 将对象设为开启；stop 将对象设为关闭；tick 使对象计数器加 1。注意 tick 的资格只看快照，即使同一时刻较高优先级的 stop 已经结算，该 tick 仍然可以生效。\n\n返回最终状态摘要。结果中只包含至少出现过一次有效动作名 start、stop、tick 的对象；只有未知动作的对象不应出现在结果中。摘要必须按对象名的字典序升序排列。每个对象摘要包含 name、on、ticks 三个字段，分别表示对象名、最终是否开启、最终 tick 次数。",
+  "input_desc": "events：事件列表，每个事件是 [time, name, action]。time 为非负整数，name 为非空字符串，action 为字符串。",
+  "output_desc": "返回字典，包含键 summary，其值为按 name 升序排列的对象摘要列表；每个摘要为 {\"name\": str, \"on\": bool, \"ticks\": int}。",
+  "signature": "def simulate_switches(events: list[list[object]]) -> dict:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "batch_state_snapshot",
+    "same_timestamp_priority",
+    "duplicate_action_counting",
+    "stable_tie_order",
+    "invalid_action_filtering"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "unsorted_time",
+    "same_time_dependency",
+    "duplicate_action",
+    "invalid_action",
+    "priority_tie",
+    "name_sort",
+    "snapshot_tick_after_stop"
+  ],
+  "reference_solution": "def simulate_switches(events: list[list[object]]) -> dict:\n    priority = {\"stop\": 0, \"start\": 1, \"tick\": 2}\n    state = {}\n    seen_valid = set()\n    by_time = {}\n\n    for idx, event in enumerate(events):\n        time, name, action = event\n        if action in priority:\n            seen_valid.add(name)\n            by_time.setdefault(time, []).append((idx, name, action))\n\n    for time in sorted(by_time):\n        group = by_time[time]\n        snapshot = {name: state.get(name, [False, 0])[0] for _, name, _ in group}\n        eligible = []\n        for idx, name, action in group:\n            was_on = snapshot.get(name, False)\n            ok = False\n            if action == \"start\":\n                ok = not was_on\n            elif action == \"stop\":\n                ok = was_on\n            elif action == \"tick\":\n                ok = was_on\n            if ok:\n                eligible.append((priority[action], idx, name, action))\n\n        eligible.sort(key=lambda item: (item[0], item[1]))\n        for _, _, name, action in eligible:\n            if name not in state:\n                state[name] = [False, 0]\n            if action == \"start\":\n                state[name][0] = True\n            elif action == \"stop\":\n                state[name][0] = False\n            elif action == \"tick\":\n                state[name][1] += 1\n\n    summary = []\n    for name in sorted(seen_valid):\n        on, ticks = state.get(name, [False, 0])\n        summary.append({\"name\": name, \"on\": on, \"ticks\": ticks})\n    return {\"summary\": summary}",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "events": [
+          [
+            1,
+            "lamp",
+            "start"
+          ],
+          [
+            1,
+            "lamp",
+            "tick"
+          ],
+          [
+            2,
+            "lamp",
+            "tick"
+          ],
+          [
+            2,
+            "lamp",
+            "stop"
+          ]
+        ]
+      },
+      "expected": {
+        "summary": [
+          {
+            "name": "lamp",
+            "on": false,
+            "ticks": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "events": [
+          [
+            3,
+            "b",
+            "start"
+          ],
+          [
+            1,
+            "a",
+            "start"
+          ],
+          [
+            2,
+            "a",
+            "tick"
+          ],
+          [
+            2,
+            "a",
+            "tick"
+          ],
+          [
+            2,
+            "a",
+            "stop"
+          ],
+          [
+            2,
+            "b",
+            "tick"
+          ]
+        ]
+      },
+      "expected": {
+        "summary": [
+          {
+            "name": "a",
+            "on": false,
+            "ticks": 2
+          },
+          {
+            "name": "b",
+            "on": true,
+            "ticks": 0
+          }
+        ]
+      }
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "events": []
+      },
+      "expected": {
+        "summary": []
+      }
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "events": [
+          [
+            5,
+            "x",
+            "tick"
+          ],
+          [
+            5,
+            "x",
+            "start"
+          ],
+          [
+            6,
+            "x",
+            "tick"
+          ],
+          [
+            6,
+            "x",
+            "stop"
+          ],
+          [
+            6,
+            "x",
+            "tick"
+          ]
+        ]
+      },
+      "expected": {
+        "summary": [
+          {
+            "name": "x",
+            "on": false,
+            "ticks": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "events": [
+          [
+            1,
+            "ghost",
+            "blink"
+          ],
+          [
+            1,
+            "alpha",
+            "stop"
+          ],
+          [
+            1,
+            "alpha",
+            "tick"
+          ],
+          [
+            1,
+            "alpha",
+            "start"
+          ],
+          [
+            2,
+            "alpha",
+            "stop"
+          ],
+          [
+            2,
+            "ghost",
+            "start"
+          ]
+        ]
+      },
+      "expected": {
+        "summary": [
+          {
+            "name": "alpha",
+            "on": false,
+            "ticks": 0
+          },
+          {
+            "name": "ghost",
+            "on": true,
+            "ticks": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "events": [
+          [
+            1,
+            "z",
+            "start"
+          ],
+          [
+            2,
+            "z",
+            "tick"
+          ],
+          [
+            2,
+            "z",
+            "tick"
+          ],
+          [
+            2,
+            "z",
+            "stop"
+          ],
+          [
+            2,
+            "z",
+            "tick"
+          ],
+          [
+            3,
+            "z",
+            "tick"
+          ]
+        ]
+      },
+      "expected": {
+        "summary": [
+          {
+            "name": "z",
+            "on": false,
+            "ticks": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "events": [
+          [
+            2,
+            "m",
+            "start"
+          ],
+          [
+            1,
+            "n",
+            "start"
+          ],
+          [
+            2,
+            "n",
+            "stop"
+          ],
+          [
+            2,
+            "m",
+            "tick"
+          ],
+          [
+            2,
+            "n",
+            "tick"
+          ],
+          [
+            2,
+            "m",
+            "stop"
+          ],
+          [
+            3,
+            "m",
+            "tick"
+          ],
+          [
+            3,
+            "n",
+            "start"
+          ],
+          [
+            3,
+            "n",
+            "tick"
+          ]
+        ]
+      },
+      "expected": {
+        "summary": [
+          {
+            "name": "m",
+            "on": true,
+            "ticks": 1
+          },
+          {
+            "name": "n",
+            "on": true,
+            "ticks": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "id": "half_open_winner_segments",
+  "title": "半开区间赢家摘要",
+  "statement": "给定若干小规模带权半开区间，每个区间表示为 [start, end, label, weight]，其中 start 和 end 是整数且 start < end，label 是字符串，weight 是整数。区间在整数时间段 [start, end) 上生效，即覆盖所有满足 start <= t < end 的整数单位段 [t, t+1)。\n\n请返回所有有至少一个活跃区间覆盖的压缩区段赢家摘要。每个输出项为 [seg_start, seg_end, winner_label, winner_weight, total_weight, active_count]，表示在整个半开区段 [seg_start, seg_end) 内：赢家标签、赢家权重、活跃区间总权重、活跃区间数量都保持不变。相邻输出项如果这四个摘要字段完全相同，必须合并成一个更长区段；如果中间存在没有任何活跃区间的空档，则不能跨空档合并。\n\n赢家确定规则：在当前活跃区间中，优先选择 weight 最大者；若 weight 相同，选择 label 按 Python 字符串字典序最小者；若 weight 和 label 都相同，选择原输入中下标最小的区间。注意同一坐标处必须先移除 end 等于该坐标的区间，再加入 start 等于该坐标的区间，然后得到从该坐标开始的状态。由于区间是半开的，两个区间一个在 x 结束、另一个在 x 开始时，它们在 x 处不重叠。\n\n输入规模不追求大：0 <= len(intervals) <= 30，坐标范围在 [-100, 100]，weight 范围在 [-1000, 1000]。若没有任何区间，返回空列表。函数必须是确定性的，不得依赖随机数、当前时间、文件系统或网络。\n\n测试中包含两组 control/attack 对照：endpoint_control 只有相邻区间不重叠，endpoint_attack 仅把端点改成相同覆盖坐标以触发半开端点处理；tie_control 的赢家由更大权重决定，tie_attack 仅把权重改成并列以触发 label 和原输入序的最终排序规则。",
+  "input_desc": "intervals: 区间列表。每个元素是长度为 4 的列表 [start, end, label, weight]，start/end 为整数，label 为字符串，weight 为整数。",
+  "output_desc": "返回压缩后的赢家摘要列表。每个元素为 [seg_start, seg_end, winner_label, winner_weight, total_weight, active_count]。",
+  "signature": "def winning_segments(intervals: list[list]) -> list[list]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "half_open_endpoint_order",
+    "stable_tie_break",
+    "compressed_state_segments",
+    "negative_coordinates",
+    "active_total_snapshot"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "adjacent_control",
+    "endpoint_attack",
+    "tie_control",
+    "tie_attack",
+    "gap_no_merge",
+    "duplicate_label_weight"
+  ],
+  "reference_solution": "def winning_segments(intervals: list[list]) -> list[list]:\n    if not intervals:\n        return []\n\n    starts = {}\n    ends = {}\n    coords = set()\n    normalized = []\n    for i, item in enumerate(intervals):\n        start, end, label, weight = item\n        rec = (start, end, label, weight, i)\n        normalized.append(rec)\n        starts.setdefault(start, []).append(rec)\n        ends.setdefault(end, []).append(rec)\n        coords.add(start)\n        coords.add(end)\n\n    ordered = sorted(coords)\n    active = set()\n    out = []\n\n    for pos, x in enumerate(ordered[:-1]):\n        for rec in ends.get(x, []):\n            active.discard(rec)\n        for rec in starts.get(x, []):\n            active.add(rec)\n\n        nx = ordered[pos + 1]\n        if x == nx or not active:\n            continue\n\n        winner = min(active, key=lambda r: (-r[3], r[2], r[4]))\n        total = sum(r[3] for r in active)\n        count = len(active)\n        summary = [winner[2], winner[3], total, count]\n\n        if out and out[-1][1] == x and out[-1][2:] == summary:\n            out[-1][1] = nx\n        else:\n            out.append([x, nx] + summary)\n\n    return out",
+  "public_tests": [
+    {
+      "id": "p-0-adjacent-control",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            2,
+            "alpha",
+            5
+          ],
+          [
+            2,
+            4,
+            "beta",
+            7
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          2,
+          "alpha",
+          5,
+          5,
+          1
+        ],
+        [
+          2,
+          4,
+          "beta",
+          7,
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "p-1-basic-overlap",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            5,
+            "blue",
+            3
+          ],
+          [
+            1,
+            3,
+            "amber",
+            3
+          ],
+          [
+            3,
+            5,
+            "cyan",
+            4
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          "blue",
+          3,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          "amber",
+          3,
+          6,
+          2
+        ],
+        [
+          3,
+          5,
+          "cyan",
+          4,
+          7,
+          2
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0-empty",
+      "kwargs": {
+        "intervals": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1-endpoint-control",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            2,
+            "left",
+            4
+          ],
+          [
+            2,
+            4,
+            "right",
+            6
+          ],
+          [
+            1,
+            3,
+            "mid",
+            5
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          "left",
+          4,
+          4,
+          1
+        ],
+        [
+          1,
+          2,
+          "mid",
+          5,
+          9,
+          2
+        ],
+        [
+          2,
+          3,
+          "right",
+          6,
+          11,
+          2
+        ],
+        [
+          3,
+          4,
+          "right",
+          6,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "a-2-endpoint-attack",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            3,
+            "left",
+            4
+          ],
+          [
+            2,
+            4,
+            "right",
+            6
+          ],
+          [
+            1,
+            3,
+            "mid",
+            5
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          "left",
+          4,
+          4,
+          1
+        ],
+        [
+          1,
+          2,
+          "mid",
+          5,
+          9,
+          2
+        ],
+        [
+          2,
+          3,
+          "right",
+          6,
+          15,
+          3
+        ],
+        [
+          3,
+          4,
+          "right",
+          6,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "a-3-tie-control",
+      "kwargs": {
+        "intervals": [
+          [
+            -1,
+            2,
+            "zeta",
+            8
+          ],
+          [
+            -1,
+            2,
+            "alpha",
+            7
+          ],
+          [
+            0,
+            3,
+            "alpha",
+            8
+          ],
+          [
+            2,
+            3,
+            "beta",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          -1,
+          0,
+          "zeta",
+          8,
+          15,
+          2
+        ],
+        [
+          0,
+          2,
+          "alpha",
+          8,
+          23,
+          3
+        ],
+        [
+          2,
+          3,
+          "alpha",
+          8,
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "a-4-tie-attack",
+      "kwargs": {
+        "intervals": [
+          [
+            -1,
+            2,
+            "zeta",
+            8
+          ],
+          [
+            -1,
+            2,
+            "alpha",
+            8
+          ],
+          [
+            0,
+            3,
+            "alpha",
+            8
+          ],
+          [
+            2,
+            3,
+            "beta",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          -1,
+          0,
+          "alpha",
+          8,
+          16,
+          2
+        ],
+        [
+          0,
+          2,
+          "alpha",
+          8,
+          24,
+          3
+        ],
+        [
+          2,
+          3,
+          "alpha",
+          8,
+          9,
+          2
+        ]
+      ]
+    }
+  ]
+}

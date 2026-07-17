@@ -1,0 +1,29 @@
+description: Test control experiment functionality
+
+prompts:
+  - file://prompts/solve_problem.txt
+
+providers:
+  - id: python:reference
+    label: reference_solution
+
+tests:
+  - description: test_stable_sort_with_roles
+    vars:
+      statement: |
+        给定列表 items，每个元素是 [key, value]。按 key 升序排序，key 相同时保持原顺序（稳定排序）。key 和 value 都是整数。
+      input_desc: "items: list[list[int]]"
+      output_desc: "排序后的 list[list[int]]"
+      public_examples: |
+        输入：{"items":[[3,1],[1,2],[2,3]]}
+        输出：[[1,2],[2,3],[3,1]]
+
+        输入：{"items":[[5,10],[3,20]]}
+        输出：[[3,20],[5,10]]
+      signature: "def stable_sort_test(items: list[list[int]]) -> list[list[int]]:"
+    assert:
+      - type: javascript
+        value: file://assertions/judge_code.js
+        config:
+          problemPath: candidates/test_stable_sort_with_roles.json
+          timeout: 2

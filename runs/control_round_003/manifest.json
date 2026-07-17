@@ -1,0 +1,16 @@
+{
+  "run_id": "control_round_003",
+  "created_at": "20260717_142030",
+  "ideas": ".\\ideas\\control_round_003.jsonl",
+  "generator_base_url": "https://www.niubiapi.com/v1",
+  "generator_model": "gpt-5.5",
+  "test_model": "gpt-5.5",
+  "generator_env_file": "F:\\.program\\llm-problem-lab\\.env.generator",
+  "solver_env_file": "F:\\.program\\llm-problem-lab\\.env.solvers",
+  "cycles": 1,
+  "attempts": 2,
+  "max_valid": 1,
+  "target_models": "deepseek-v4-flash,qwen3.7-plus,qwen-coder-turbo,glm-5.2,kimi-k2.7-code",
+  "strong_models": "deepseek-v4-flash,qwen3.7-plus,kimi-k2.7-code",
+  "eval_repeats": 1
+}

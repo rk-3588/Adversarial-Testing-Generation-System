@@ -1,0 +1,10 @@
+{
+  "completed_valid_ideas": [
+    "stable_sort_edges",
+    "multi_stage_config_parse"
+  ],
+  "attempted": {
+    "stable_sort_edges": 1,
+    "multi_stage_config_parse": 1
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "id": "phased_token_weight_rollup",
+  "title": "分阶段令牌归一聚合",
+  "statement": "实现函数 normalize_rollup(records)，对若干条记录做字符串令牌归一化和带符号权重聚合。每条记录是长度为 2 的列表 [text, weight]，其中 text 是字符串，weight 是整数。分隔符固定为竖线字符 |。对每条记录的 text 必须严格按以下阶段处理：1. 先删除整个 text 首尾的 ASCII 空格字符。2. 若当前字符串长度至少为 2，且首尾字符正好是一对包围符：()、[]、{}、<> 中的一种，则只删除这一层首尾包围符；不检查内部是否平衡，也不继续递归删除第二层。注意这一步必须发生在折叠分隔符之前。3. 将当前字符串中每一段连续的一个或多个 | 折叠成单个 |。4. 用 | 分割字段。5. 对每个字段删除首尾 ASCII 空格，并把英文字母转为小写。删除后为空字符串的字段视为空字段并丢弃。6. 若剩余字段数量为 0，则该记录的规范键为单个字符串 #empty；否则按剩余字段的当前顺序用 / 连接，得到规范键。不同记录可能归一化到同一个规范键。对相同规范键的 weight 做整数累加；累加结果为 0 的规范键不输出。返回所有未抵消项的列表，每项为 [key, total]。排序规则必须确定：先按 total 的绝对值降序，再按 total 升序，再按 key 的字典序升序。输入 records 的顺序不得作为额外排序依据。records 规模很小，长度不超过 50；text 只包含可见 ASCII 字符和空格，weight 的绝对值不超过 1000。",
+  "input_desc": "records：记录列表。每条记录为 [text, weight]，text 是待归一化字段串，weight 是参与累加的整数。",
+  "output_desc": "返回列表，每个元素为 [规范键, 累加权重]，不包含累加为 0 的键，并按题面给出的多级规则排序。",
+  "signature": "def normalize_rollup(records: list[list[object]]) -> list[list[object]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "phase_order_normalization",
+    "delimiter_collapse_before_empty_detection",
+    "normalization_collision",
+    "signed_zero_cancellation",
+    "multi_key_sorting"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "wrapper_before_collapse",
+    "single_layer_wrapper",
+    "empty_fields",
+    "case_and_space_collision",
+    "zero_cancellation",
+    "sort_tie_break"
+  ],
+  "reference_solution": "def normalize_rollup(records: list[list[object]]) -> list[list[object]]:\n    pairs = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\", \"<\": \">\"}\n    totals = {}\n\n    for text, weight in records:\n        s = str(text).strip(\" \")\n        if len(s) >= 2 and s[0] in pairs and pairs[s[0]] == s[-1]:\n            s = s[1:-1]\n\n        folded_chars = []\n        prev_sep = False\n        for ch in s:\n            if ch == \"|\":\n                if not prev_sep:\n                    folded_chars.append(ch)\n                prev_sep = True\n            else:\n                folded_chars.append(ch)\n                prev_sep = False\n        folded = \"\".join(folded_chars)\n\n        fields = []\n        for part in folded.split(\"|\"):\n            token = part.strip(\" \").lower()\n            if token != \"\":\n                fields.append(token)\n        key = \"/\".join(fields) if fields else \"#empty\"\n        totals[key] = totals.get(key, 0) + int(weight)\n\n    items = [[key, total] for key, total in totals.items() if total != 0]\n    items.sort(key=lambda item: (-abs(item[1]), item[1], item[0]))\n    return items",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "records": [
+          [
+            " A || b ",
+            3
+          ],
+          [
+            "(a|B)",
+            4
+          ],
+          [
+            " | | ",
+            2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a/b",
+          7
+        ],
+        [
+          "#empty",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "records": [
+          [
+            "[X||Y]",
+            5
+          ],
+          [
+            "x| y",
+            -2
+          ],
+          [
+            "<Z>",
+            -3
+          ],
+          [
+            " z ",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "x/y",
+          3
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "records": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "records": [
+          [
+            " (A||B) ",
+            2
+          ],
+          [
+            "(a|b)",
+            -2
+          ],
+          [
+            "((A|B))",
+            5
+          ],
+          [
+            " (a|b) ",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "(a/b)",
+          5
+        ],
+        [
+          "a/b",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "records": [
+          [
+            "|||",
+            4
+          ],
+          [
+            " [] ",
+            3
+          ],
+          [
+            "[  |  ]",
+            -2
+          ],
+          [
+            "< | A || >",
+            6
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          6
+        ],
+        [
+          "#empty",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "records": [
+          [
+            " A | b ",
+            10
+          ],
+          [
+            "a||B",
+            -4
+          ],
+          [
+            "{a|b}",
+            -6
+          ],
+          [
+            "[c]",
+            2
+          ],
+          [
+            " c ",
+            -2
+          ]
+        ]
+      },
+      "expected": []
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "records": [
+          [
+            "d",
+            5
+          ],
+          [
+            "b",
+            5
+          ],
+          [
+            "c",
+            -5
+          ],
+          [
+            "a",
+            -5
+          ],
+          [
+            "x|y",
+            3
+          ],
+          [
+            "x|z",
+            -3
+          ],
+          [
+            "m",
+            2
+          ],
+          [
+            "n",
+            -2
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          -5
+        ],
+        [
+          "c",
+          -5
+        ],
+        [
+          "b",
+          5
+        ],
+        [
+          "d",
+          5
+        ],
+        [
+          "x/z",
+          -3
+        ],
+        [
+          "x/y",
+          3
+        ],
+        [
+          "n",
+          -2
+        ],
+        [
+          "m",
+          2
+        ]
+      ]
+    }
+  ]
+}

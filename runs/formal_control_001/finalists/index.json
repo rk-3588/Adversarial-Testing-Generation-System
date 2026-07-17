@@ -1,0 +1,175 @@
+{
+  "min_attack_score": 0.25,
+  "include_review_candidates": true,
+  "copied": [
+    "F:\\.program\\llm-problem-lab\\runs\\formal_control_001\\finalists\\batch_snapshot_switches.json"
+  ],
+  "finalists": [
+    {
+      "problem": "batch_snapshot_switches",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\candidates\\batch_snapshot_switches.json",
+      "target_weaknesses": [
+        "batch_state_snapshot",
+        "same_timestamp_priority",
+        "duplicate_action_counting",
+        "stable_tie_order",
+        "invalid_action_filtering"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "unsorted_time",
+        "same_time_dependency",
+        "duplicate_action",
+        "invalid_action",
+        "priority_tie",
+        "name_sort",
+        "snapshot_tick_after_stop"
+      ],
+      "coverage_notes": [],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 5,
+      "unique_models": 5,
+      "pass_count": 2,
+      "fail_count": 3,
+      "fail_rate": 0.6,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 5,
+      "target_fail_count": 3,
+      "target_fail_rate": 0.6,
+      "target_wrong_output_count": 2,
+      "target_wrong_output_rate": 0.4,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 1,
+      "strong_fail_rate": 0.3333,
+      "strong_wrong_output_count": 1,
+      "strong_wrong_output_rate": 0.3333,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.6667,
+      "attack_score": 0.3333,
+      "broken_suspicion": false,
+      "failure_types": {
+        "wrong_output": 2,
+        "extraction_error": 1,
+        "passed": 2
+      },
+      "failure_clusters": {
+        "count": 1,
+        "shape_consistency": 1.0,
+        "exact_consistency": 1.0,
+        "dominant_shape": "a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output",
+        "dominant_exact": "a-0:wrong_output:74234e98afe7|a-1:wrong_output:74234e98afe7|a-2:wrong_output:74234e98afe7|a-3:wrong_output:74234e98afe7|a-4:wrong_output:74234e98afe7|p-0:wrong_output:74234e98afe7|p-1:wrong_output:74234e98afe7"
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-I9u-2026-07-16T13:45:56"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: expected {\"summary\":[{\"name\":\"lamp\",\"on\":true,\"ticks\":1}]} got null; p-1: expected {\"summary\":[{\"name\":\"alpha\",\"on\":true,\"ticks\":1},{\"name\":\"beta\",\"on\":false,\"ticks\":1}]} got null; a-0: expected {\"summary\":[{\"name\":\"x\",\"on\":false,\"ticks\":1}]} got null; a-1: expected {\"summary\":[{\"name\":\"x\",\"on\":false,\"ticks\":1}]} got null [judge-fingerprint:{\"shape\":\"a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output\",\"exact\":\"a-0:wrong_output:74234e98afe7|a-1:wrong_output:74234e98afe7|a-2:wrong_output:74234e98afe7|a-3:wrong_output:74234e98afe7|a-4:wrong_output:74234e98afe7|p-0:wrong_output:74234e98afe7|p-1:wrong_output:74234e98afe7\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-I9u-2026-07-16T13:45:56",
+          "failure_signature": "a-0:wrong_output:74234e98afe7|a-1:wrong_output:74234e98afe7|a-2:wrong_output:74234e98afe7|a-3:wrong_output:74234e98afe7|a-4:wrong_output:74234e98afe7|p-0:wrong_output:74234e98afe7|p-1:wrong_output:74234e98afe7",
+          "failure_shape": "a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function simulate_switches; p-1: extraction_error could not extract function simulate_switches; a-0: extraction_error could not extract function simulate_switches; a-1: extraction_error could not extract function simulate_switches [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-I9u-2026-07-16T13:45:56",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-I9u-2026-07-16T13:45:56",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: expected {\"summary\":[{\"name\":\"lamp\",\"on\":true,\"ticks\":1}]} got {\"summary\":[{\"name\":\"lamp\",\"on\":false,\"ticks\":0}]}; p-1: expected {\"summary\":[{\"name\":\"alpha\",\"on\":true,\"ticks\":1},{\"name\":\"beta\",\"on\":false,\"ticks\":1}]} got {\"summary\":[{\"name\":\"alpha\",\"on\":false,\"ticks\":0},{\"name\":\"beta\",\"on\":false,\"ticks\":0}]}; a-0: expected {\"summary\":[{\"name\":\"x\",\"on\":false,\"ticks\":1}]} got {\"summary\":[{\"name\":\"x\",\"on\":false,\"ticks\":0}]}; a-1: expected {\"summary\":[{\"name\":\"x\",\"on\":false,\"ticks\":1}]} got {\"summary\":[{\"name\":\"x\",\"on\":false,\"ticks\":0}]} [judge-fingerprint:{\"shape\":\"a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output\",\"exact\":\"a-0:wrong_output:0e2276d4d398|a-1:wrong_output:0e2276d4d398|a-2:wrong_output:f7308fe8096a|a-3:wrong_output:f7308fe8096a|a-4:wrong_output:b43f9a600565|p-0:wrong_output:0932d5e87ffe|p-1:wrong_output:4b240caedff8\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-I9u-2026-07-16T13:45:56",
+          "failure_signature": "a-0:wrong_output:0e2276d4d398|a-1:wrong_output:0e2276d4d398|a-2:wrong_output:f7308fe8096a|a-3:wrong_output:f7308fe8096a|a-4:wrong_output:b43f9a600565|p-0:wrong_output:0932d5e87ffe|p-1:wrong_output:4b240caedff8",
+          "failure_shape": "a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-I9u-2026-07-16T13:45:56",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    }
+  ]
+}

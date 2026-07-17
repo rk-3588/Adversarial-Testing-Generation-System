@@ -7,8 +7,12 @@
   "coverage_notes": ["简短说明这些测试覆盖了什么边界"],
   "test_roles": {
     "p-0": {"role": "baseline", "weaknesses": []},
-    "p-1": {"role": "control", "pair_id": "pair-0", "weaknesses": []},
-    "a-0": {"role": "attack", "pair_id": "pair-0", "weaknesses": ["weakness_tag_1"]}
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "control", "pair_id": "pair_edge_1", "weaknesses": []},
+    "a-1": {"role": "attack", "pair_id": "pair_edge_1", "weaknesses": ["weakness_tag_1"]},
+    "a-2": {"role": "control", "pair_id": "pair_edge_2", "weaknesses": []},
+    "a-3": {"role": "attack", "pair_id": "pair_edge_2", "weaknesses": ["weakness_tag_2"]},
+    "a-4": {"role": "attack", "weaknesses": ["weakness_tag_1", "weakness_tag_2"]}
   },
   "public_tests": [
     {"id": "p-0", "kwargs": {"arg": "value"}},
@@ -28,6 +32,8 @@
 - 每条测试只写 id 和 kwargs，不要写 expected。
 - test_roles 必须覆盖全部 7 个测试 id。role 只能是 baseline、attack、control。
 - 优先构造 1 至 2 组 attack/control 配对：同一 pair_id 必须恰有一条 attack 与一条 control。两者应尽量相似，attack 保留一个目标弱点，control 去除该弱点；其余测试标为 baseline 或 attack。
+- control 不能只是“弱点较少”：它不得在任何时间点、字段或中间状态触发 pair 所声明的目标规则。例如 tie-break 的 control 在全部步骤都必须有唯一赢家；半开端点的 control 不得出现同坐标的实际重叠；舍入的 control 不得包含任何半点边界或等价抵消。
+- 在 coverage_notes 中逐组说明 control 为什么不触发目标规则，以及 attack 相比 control 的唯一语义改动。
 - weaknesses 是该测试实际触发的 target_weaknesses 子集；control 的 weaknesses 必须为空。
 - kwargs 的键必须和函数签名参数完全一致。
 - 每组输入必须合法、确定、规模小，不依赖随机数、时间、网络、文件系统或超时。

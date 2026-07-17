@@ -1,0 +1,299 @@
+{
+  "id": "stable_case_insensitive_row_sort",
+  "title": "稳定忽略大小写排序",
+  "statement": "给定一个二维字符串列表 `rows`。每个子列表是一行，行内字段数可以不同，字段可以为空字符串 `\"\"`。请返回一个新的列表，将所有行按以下规则升序排序：\n1. 从第 1 列开始，依次比较到最后一列。\n2. 比较时忽略大小写，即参与比较的字段先执行 `lower()`。\n3. 若某行没有对应列，缺失字段视为 `\"\"`。\n4. `\"\"` 比任何非空字符串都小。\n5. 若两行在所有列上比较结果完全相同，必须保持它们在输入中的相对顺序不变。\n\n不得修改原始 `rows` 的内容或内部子列表的顺序，只返回排序结果。排序结果必须确定且与运行环境无关。",
+  "input_desc": "`rows`：二维字符串列表。每个子列表表示一行，字段数允许不同，字段内容为字符串。",
+  "output_desc": "返回一个新的二维字符串列表，表示按规则排序后的结果。",
+  "signature": "def stable_case_insensitive_row_sort(rows: list[list[str]]) -> list[list[str]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "stable_sort_tie_break",
+    "case_insensitive_compare",
+    "ragged_row_padding",
+    "empty_string_order"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "empty_row",
+    "duplicate_key",
+    "case_variant",
+    "ragged_length",
+    "deep_lexicographic_tie"
+  ],
+  "reference_solution": "def stable_case_insensitive_row_sort(rows: list[list[str]]) -> list[list[str]]:\n    max_len = 0\n    for row in rows:\n        if len(row) > max_len:\n            max_len = len(row)\n\n    decorated = []\n    for idx, row in enumerate(rows):\n        key = tuple((row[i] if i < len(row) else \"\").lower() for i in range(max_len))\n        decorated.append((key, idx, row))\n\n    decorated.sort()\n    return [row[:] for _, _, row in decorated]\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "rows": [
+          [
+            "Banana",
+            ""
+          ],
+          [
+            "apple",
+            "Z"
+          ],
+          [
+            "Apple",
+            "a"
+          ],
+          [
+            "apple",
+            "a"
+          ],
+          [
+            "",
+            "x"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "",
+          "x"
+        ],
+        [
+          "Apple",
+          "a"
+        ],
+        [
+          "apple",
+          "a"
+        ],
+        [
+          "apple",
+          "Z"
+        ],
+        [
+          "Banana",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "rows": [
+          [
+            "Beta"
+          ],
+          [
+            "beta",
+            ""
+          ],
+          [
+            "Beta",
+            "a"
+          ],
+          [
+            "alpha",
+            "A"
+          ],
+          [
+            "alpha"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "alpha"
+        ],
+        [
+          "alpha",
+          "A"
+        ],
+        [
+          "Beta"
+        ],
+        [
+          "beta",
+          ""
+        ],
+        [
+          "Beta",
+          "a"
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "rows": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "rows": [
+          [],
+          [
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "A"
+          ],
+          [
+            "a",
+            ""
+          ]
+        ]
+      },
+      "expected": [
+        [],
+        [
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "A"
+        ],
+        [
+          "a",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "rows": [
+          [
+            "c",
+            "B",
+            ""
+          ],
+          [
+            "C",
+            "a",
+            "z"
+          ],
+          [
+            "c",
+            "a"
+          ],
+          [
+            "C",
+            "A",
+            "y"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "c",
+          "a"
+        ],
+        [
+          "C",
+          "A",
+          "y"
+        ],
+        [
+          "C",
+          "a",
+          "z"
+        ],
+        [
+          "c",
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "rows": [
+          [
+            "x",
+            ""
+          ],
+          [
+            "X"
+          ],
+          [
+            "x"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "x",
+          ""
+        ],
+        [
+          "X"
+        ],
+        [
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "rows": [
+          [
+            "b",
+            "",
+            "c"
+          ],
+          [
+            "B",
+            "",
+            "C"
+          ],
+          [
+            "b",
+            "",
+            ""
+          ],
+          [
+            "a",
+            "z"
+          ],
+          [
+            "A",
+            "y"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "A",
+          "y"
+        ],
+        [
+          "a",
+          "z"
+        ],
+        [
+          "b",
+          "",
+          ""
+        ],
+        [
+          "b",
+          "",
+          "c"
+        ],
+        [
+          "B",
+          "",
+          "C"
+        ]
+      ]
+    }
+  ]
+}

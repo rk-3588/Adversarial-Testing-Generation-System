@@ -1,0 +1,191 @@
+{
+  "id": "decimal_settlement_stage_rounding",
+  "title": "小规模十进制结算",
+  "statement": "实现函数 settle_records(records)，对一组小规模结算记录计算最终金额字符串。records 是列表，每条记录是字典，且只包含 amount 与 factor 两个键，值都是十进制数字字符串。每个数字字符串在解析前按以下确定规则清洗：删除所有 ASCII 空格 U+0020；把全角数字 ０１２３４５６７８９ 转为 0-9；把全角正负号 ＋－ 转为 +-；把全角小数点 ． 转为 .；把全角逗号 ， 转为 ,；把全角科学计数法字母 Ｅｅ 转为 Ee；然后删除所有 ASCII 逗号 ,，逗号仅作为千位分隔符外观字符，不校验分组位置。清洗后的字符串保证是 Decimal 可解析的有限十进制数，可含可选正负号、小数部分和科学计数法。不得使用二进制浮点数参与解析或计算。对每条记录，先用精确十进制计算 raw = amount * factor，然后将该条 contribution 按 half-away-from-zero 规则保留 4 位小数；所有已保留 4 位的 contribution 再精确累加；最后把总和按同样 half-away-from-zero 规则保留 2 位小数。half-away-from-zero 指绝对值恰好在 5 的半点时向远离 0 的方向进位，例如 1.23445 保留 4 位为 1.2345，-1.23445 保留 4 位为 -1.2345。返回值必须是固定两位小数的字符串；如果最终数值等于 0，返回 \"0.00\"，不要返回 \"-0.00\"。输入规模为 0 <= len(records) <= 50；每个清洗后的数最多 30 个有效数字，指数绝对值不超过 20。测试中包含两组 attack/control：第一组只把一个非临界乘积改为第 5 位小数半点，用来区分逐项保留 4 位后求和与先求和后保留；第二组只把两条原本可抵消的负数/正数项改为逐项保留 4 位后不抵消，用来区分 half-away-from-zero 与错误的负数半点方向。排序不参与本题，records 的输入顺序只影响逐条处理但不改变数学结果；实现必须对同一输入完全确定。",
+  "input_desc": "records：结算记录列表。每条记录为 {\"amount\": str, \"factor\": str}，amount 与 factor 按题面规则清洗并作为精确 Decimal 数参与计算。",
+  "output_desc": "返回最终结算金额，类型为 str，固定包含两位小数；最终数值为 0 时返回 \"0.00\"。",
+  "signature": "def settle_records(records: list[dict[str, str]]) -> str:",
+  "forbidden": [
+    "float(",
+    "float"
+  ],
+  "target_weaknesses": [
+    "rounding_stage_order",
+    "negative_half_away_from_zero",
+    "unicode_decimal_cleaning",
+    "decimal_not_float"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "basic_format",
+    "scientific_notation",
+    "stage_round_attack",
+    "stage_round_control",
+    "negative_half_attack",
+    "negative_half_control",
+    "zero_normalization"
+  ],
+  "reference_solution": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef settle_records(records: list[dict[str, str]]) -> str:\n    q4 = Decimal('0.0001')\n    q2 = Decimal('0.01')\n\n    def parse_decimal_text(text: str) -> Decimal:\n        mapped = []\n        for ch in text:\n            code = ord(ch)\n            if ch == ' ':\n                continue\n            if 0xFF10 <= code <= 0xFF19:\n                mapped.append(chr(ord('0') + code - 0xFF10))\n            elif ch == '＋':\n                mapped.append('+')\n            elif ch == '－':\n                mapped.append('-')\n            elif ch == '．':\n                mapped.append('.')\n            elif ch == '，':\n                mapped.append(',')\n            elif ch == 'Ｅ':\n                mapped.append('E')\n            elif ch == 'ｅ':\n                mapped.append('e')\n            else:\n                mapped.append(ch)\n        cleaned = ''.join(mapped).replace(',', '')\n        return Decimal(cleaned)\n\n    total = Decimal('0')\n    for rec in records:\n        amount = parse_decimal_text(rec['amount'])\n        factor = parse_decimal_text(rec['factor'])\n        contribution = (amount * factor).quantize(q4, rounding=ROUND_HALF_UP)\n        total += contribution\n    result = total.quantize(q2, rounding=ROUND_HALF_UP)\n    if result == 0:\n        result = Decimal('0.00')\n    return format(result, '.2f')\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "records": [
+          {
+            "amount": "1,234.50",
+            "factor": "2"
+          },
+          {
+            "amount": "-10.00",
+            "factor": "0.5"
+          },
+          {
+            "amount": "1.2e3",
+            "factor": "0.01"
+          }
+        ]
+      },
+      "expected": "2476.00"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "records": []
+      },
+      "expected": "0.00"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "records": [
+          {
+            "amount": "1",
+            "factor": "1.23494"
+          },
+          {
+            "amount": "1",
+            "factor": "0.00004"
+          }
+        ]
+      },
+      "expected": "1.23"
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "records": [
+          {
+            "amount": "1",
+            "factor": "1.23495"
+          },
+          {
+            "amount": "1",
+            "factor": "0.00004"
+          }
+        ]
+      },
+      "expected": "1.24"
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "records": [
+          {
+            "amount": "-1",
+            "factor": "1.23444"
+          },
+          {
+            "amount": "1",
+            "factor": "1.23444"
+          },
+          {
+            "amount": "0.0050",
+            "factor": "1"
+          }
+        ]
+      },
+      "expected": "0.01"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "records": [
+          {
+            "amount": "-1",
+            "factor": "1.23445"
+          },
+          {
+            "amount": "1",
+            "factor": "1.23444"
+          },
+          {
+            "amount": "0.0050",
+            "factor": "1"
+          }
+        ]
+      },
+      "expected": "0.00"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "records": [
+          {
+            "amount": " ２．６７５ ",
+            "factor": "1Ｅ0"
+          }
+        ]
+      },
+      "expected": "2.68"
+    }
+  ],
+  "coverage_notes": [
+    "public 覆盖逗号清洗、科学计数法、固定两位格式与空输入归零",
+    "第一组 hidden 只把 1.23494 改为 1.23495，触发逐项保留 4 位与先求和后保留的差异",
+    "第二组 hidden 只把可抵消负项改到负数第 5 位半点，触发 half-away-from-zero 的负数方向错误",
+    "额外 hidden 使用全角数字/小数点/科学计数法与 2.675，攻击 Unicode 清洗和二进制浮点舍入"
+  ],
+  "test_roles": {
+    "p-0": {
+      "role": "baseline",
+      "weaknesses": []
+    },
+    "p-1": {
+      "role": "baseline",
+      "weaknesses": []
+    },
+    "a-0": {
+      "role": "control",
+      "pair_id": "pair_stage_round",
+      "weaknesses": []
+    },
+    "a-1": {
+      "role": "attack",
+      "pair_id": "pair_stage_round",
+      "weaknesses": [
+        "rounding_stage_order"
+      ]
+    },
+    "a-2": {
+      "role": "control",
+      "pair_id": "pair_negative_half",
+      "weaknesses": []
+    },
+    "a-3": {
+      "role": "attack",
+      "pair_id": "pair_negative_half",
+      "weaknesses": [
+        "negative_half_away_from_zero"
+      ]
+    },
+    "a-4": {
+      "role": "attack",
+      "weaknesses": [
+        "unicode_decimal_cleaning",
+        "decimal_not_float"
+      ]
+    }
+  }
+}

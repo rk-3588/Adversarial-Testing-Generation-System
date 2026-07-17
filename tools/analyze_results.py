@@ -29,13 +29,13 @@ DEFAULT_STRONG_MODELS = [
 
 def _candidate_metadata_paths() -> list[Path]:
     paths: list[Path] = []
-    for folder in [ROOT / "candidates", ROOT / "problems"]:
-        if folder.exists():
-            paths.extend(sorted(folder.glob("*.json")))
     runs_dir = ROOT / "runs"
     if runs_dir.exists():
         paths.extend(sorted(runs_dir.glob("*/candidates/*.json")))
         paths.extend(sorted(runs_dir.glob("*/finalists/*.json")))
+    for folder in [ROOT / "candidates", ROOT / "problems"]:
+        if folder.exists():
+            paths.extend(sorted(folder.glob("*.json")))
     return paths
 
 
@@ -49,15 +49,29 @@ def load_problem_metadata() -> dict[str, dict[str, Any]]:
         if not isinstance(data, dict):
             continue
         problem_id = str(data.get("id") or path.stem)
-        if problem_id in metadata:
-            continue
-        metadata[problem_id] = {
+        candidate = {
             "path": str(path),
             "target_weaknesses": data.get("target_weaknesses", []),
             "coverage_requirements": data.get("coverage_requirements", []),
             "coverage_notes": data.get("coverage_notes", []),
             "test_roles": data.get("test_roles", {}),
         }
+        existing = metadata.get(problem_id)
+        # Enriched candidates carry experiment roles. Prefer them over an
+        # un-enriched root copy with the same id, then prefer the newest file.
+        if existing is None:
+            metadata[problem_id] = candidate
+            continue
+        existing_has_roles = isinstance(existing.get("test_roles"), dict) and bool(existing["test_roles"])
+        candidate_has_roles = isinstance(candidate.get("test_roles"), dict) and bool(candidate["test_roles"])
+        if candidate_has_roles and not existing_has_roles:
+            metadata[problem_id] = candidate
+        elif candidate_has_roles == existing_has_roles:
+            try:
+                if path.stat().st_mtime >= Path(existing["path"]).stat().st_mtime:
+                    metadata[problem_id] = candidate
+            except OSError:
+                metadata[problem_id] = candidate
     return metadata
 
 
@@ -178,7 +192,9 @@ def control_experiment(providers: list[dict[str, Any]], test_roles: Any) -> dict
         return None
     attack_trials = control_trials = attack_failures = control_failures = 0
     for provider in providers:
-        if provider.get("failure_type") == "infrastructure_error":
+        # A formatting/execution failure says nothing about the claimed
+        # semantic weakness, so exclude that model from the paired trial.
+        if provider.get("failure_type") not in {"passed", "wrong_output"}:
             continue
         failed_ids = set(provider.get("failed_case_ids") or [])
         attack_trials += len(attack_ids)
@@ -218,11 +234,25 @@ def classify_failure(reason: str | None, success: bool) -> str:
         return "wall_timeout"
     if "timeout" in text:
         return "case_timeout"
+    runtime_markers = (
+        "traceback",
+        "exception",
+        "nameerror",
+        "keyerror",
+        "typeerror",
+        "valueerror",
+        "attributeerror",
+        "indexerror",
+        "syntaxerror",
+        "runtimeerror",
+    )
+    if any(marker in text for marker in runtime_markers):
+        return "runtime_error"
     if "expected" in text and ("got" in text or "actual" in text):
         return "wrong_output"
     if "failed " in text and "/" in text:
         return "wrong_output"
-    if "error" in text or "exception" in text or "traceback" in text:
+    if "error" in text:
         return "runtime_error"
     return "unknown"
 
@@ -421,8 +451,12 @@ def analyze(
         semantic_weight = semantic_failure_weight(effective_providers)
         strong_semantic_weight = semantic_failure_weight(strong_providers)
         attack_score = round(strong_wrong_output_rate * strong_stability * (0.5 + 0.5 * strong_semantic_weight), 4)
-        experiment = control_experiment(effective_providers, metadata_by_problem.get(name, {}).get("test_roles"))
+        experiment = control_experiment(strong_providers, metadata_by_problem.get(name, {}).get("test_roles"))
         clusters = failure_consistency(strong_providers)
+        if experiment is not None and not experiment["hypothesis_supported"]:
+            # A declared attack/control pair that does not separate the two
+            # conditions is evidence against the claimed weakness, not a win.
+            attack_score = 0.0
         broken_suspicion = (
             fail_rate == 1.0
             and failure_types.get("wrong_output", 0) == 0
@@ -437,6 +471,7 @@ def analyze(
             and strong_wrong_output_count >= min(2, len(strong_providers))
             and strong_stability >= 0.95
             and strong_semantic_weight >= 0.5
+            and (experiment is None or experiment["hypothesis_supported"])
             and not broken_suspicion
         )
 

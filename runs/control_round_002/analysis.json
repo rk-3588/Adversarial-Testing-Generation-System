@@ -1,0 +1,444 @@
+{
+  "eval_ids": [
+    "eval-mmj-2026-07-17T04:10:48"
+  ],
+  "total_problems": 2,
+  "submission_ready_count": 0,
+  "total_provider_labels": 5,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "qwen-coder-turbo",
+    "glm-5.2",
+    "kimi-k2.7-code"
+  ],
+  "strong_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "kimi-k2.7-code"
+  ],
+  "weakness_summary": [
+    {
+      "tag": "active_total_snapshot",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "half_open_winner_segments"
+      ]
+    },
+    {
+      "tag": "compressed_state_segments",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "half_open_winner_segments"
+      ]
+    },
+    {
+      "tag": "decimal_not_float",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "decimal_settlement_stage_rounding"
+      ]
+    },
+    {
+      "tag": "half_open_endpoint_order",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "half_open_winner_segments"
+      ]
+    },
+    {
+      "tag": "negative_half_away_from_zero",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "decimal_settlement_stage_rounding"
+      ]
+    },
+    {
+      "tag": "rounding_stage_order",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "decimal_settlement_stage_rounding"
+      ]
+    },
+    {
+      "tag": "stable_tie_break",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "half_open_winner_segments"
+      ]
+    },
+    {
+      "tag": "unicode_decimal_cleaning",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "decimal_settlement_stage_rounding"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem": "decimal_settlement_stage_rounding",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\runs\\control_round_002\\candidates\\decimal_settlement_stage_rounding.json",
+      "target_weaknesses": [
+        "rounding_stage_order",
+        "negative_half_away_from_zero",
+        "unicode_decimal_cleaning",
+        "decimal_not_float"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "basic_format",
+        "scientific_notation",
+        "stage_round_attack",
+        "stage_round_control",
+        "negative_half_attack",
+        "negative_half_control",
+        "zero_normalization"
+      ],
+      "coverage_notes": [
+        "public 覆盖逗号清洗、科学计数法、固定两位格式与空输入归零",
+        "第一组 hidden 只把 1.23494 改为 1.23495，触发逐项保留 4 位与先求和后保留的差异",
+        "第二组 hidden 只把可抵消负项改到负数第 5 位半点，触发 half-away-from-zero 的负数方向错误",
+        "额外 hidden 使用全角数字/小数点/科学计数法与 2.675，攻击 Unicode 清洗和二进制浮点舍入"
+      ],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 5,
+      "unique_models": 5,
+      "pass_count": 2,
+      "fail_count": 3,
+      "fail_rate": 0.6,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 5,
+      "target_fail_count": 3,
+      "target_fail_rate": 0.6,
+      "target_wrong_output_count": 1,
+      "target_wrong_output_rate": 0.2,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 1,
+      "strong_fail_rate": 0.3333,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.3333,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "extraction_error": 1,
+        "forbidden": 1,
+        "passed": 2,
+        "wrong_output": 1
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": {
+        "attack_case_count": 3,
+        "control_case_count": 2,
+        "attack_failure_rate": 0.0,
+        "control_failure_rate": 0.0,
+        "delta": 0.0,
+        "hypothesis_supported": false
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-mmj-2026-07-17T04:10:48"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function settle_records; p-1: extraction_error could not extract function settle_records; a-0: extraction_error could not extract function settle_records; a-1: extraction_error could not extract function settle_records [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. forbidden: float. p-0: extraction_error could not extract function settle_records; p-1: extraction_error could not extract function settle_records; a-0: extraction_error could not extract function settle_records; a-1: extraction_error could not extract function settle_records [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "forbidden",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.8571428571428571,
+          "grading_pass": false,
+          "grading_score": 0.8571428571428571,
+          "reason": "failed 6/7. p-0: InvalidOperation InvalidOperation([<class 'decimal.ConversionSyntax'>]) [judge-fingerprint:{\"shape\":\"p-0:InvalidOperation\",\"exact\":\"p-0:InvalidOperation\",\"failed\":[\"p-0\"]}]",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": "p-0:InvalidOperation",
+          "failure_shape": "p-0:InvalidOperation",
+          "failed_case_ids": [
+            "p-0"
+          ]
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    },
+    {
+      "problem": "half_open_winner_segments",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\runs\\control_round_002\\candidates\\half_open_winner_segments.json",
+      "target_weaknesses": [
+        "half_open_endpoint_order",
+        "stable_tie_break",
+        "compressed_state_segments",
+        "active_total_snapshot"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "adjacent_control",
+        "endpoint_attack",
+        "tie_control",
+        "tie_attack",
+        "gap_no_merge",
+        "duplicate_label_weight"
+      ],
+      "coverage_notes": [
+        "覆盖空输入、相邻半开区间不重叠、端点改动导致真实重叠、跨空档不可合并、负坐标、总权重/活跃数量快照变化、重复 label+weight 的原输入序决胜。"
+      ],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 5,
+      "unique_models": 5,
+      "pass_count": 2,
+      "fail_count": 3,
+      "fail_rate": 0.6,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 5,
+      "target_fail_count": 3,
+      "target_fail_rate": 0.6,
+      "target_wrong_output_count": 1,
+      "target_wrong_output_rate": 0.2,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 2,
+      "strong_fail_rate": 0.6667,
+      "strong_wrong_output_count": 1,
+      "strong_wrong_output_rate": 0.3333,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.3333,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "extraction_error": 1,
+        "passed": 2,
+        "wrong_output": 1,
+        "runtime_error": 1
+      },
+      "failure_clusters": {
+        "count": 1,
+        "shape_consistency": 1.0,
+        "exact_consistency": 1.0,
+        "dominant_shape": "a-2:wrong_output|a-3:wrong_output",
+        "dominant_exact": "a-2:wrong_output:308d078827e5|a-3:wrong_output:4c99cc36e6b5"
+      },
+      "control_experiment": {
+        "attack_case_count": 3,
+        "control_case_count": 2,
+        "attack_failure_rate": 0.1667,
+        "control_failure_rate": 0.25,
+        "delta": -0.0833,
+        "hypothesis_supported": false
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-mmj-2026-07-17T04:10:48"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function winning_segments; p-1: extraction_error could not extract function winning_segments; a-0: extraction_error could not extract function winning_segments; a-1: extraction_error could not extract function winning_segments [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "glm-5.2",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": false,
+          "score": 0.7142857142857143,
+          "grading_pass": false,
+          "grading_score": 0.7142857142857143,
+          "reason": "failed 5/7. a-2: expected [[-1,0,\"zeta\",8,15,2],[0,2,\"alpha\",8,23,3],[2,3,\"alpha\",8,9,2]] got [[-1,0,\"zeta\",8,15,2],[0,2,\"zeta\",8,23,3],[2,3,\"alpha\",8,9,2]]; a-3: expected [[-1,0,\"alpha\",8,16,2],[0,2,\"alpha\",8,24,3],[2,3,\"alpha\",8,9,2]] got [[-1,0,\"zeta\",8,16,2],[0,2,\"zeta\",8,24,3],[2,3,\"alpha\",8,9,2]] [judge-fingerprint:{\"shape\":\"a-2:wrong_output|a-3:wrong_output\",\"exact\":\"a-2:wrong_output:308d078827e5|a-3:wrong_output:4c99cc36e6b5\",\"failed\":[\"a-2\",\"a-3\"]}]",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": "a-2:wrong_output:308d078827e5|a-3:wrong_output:4c99cc36e6b5",
+          "failure_shape": "a-2:wrong_output|a-3:wrong_output",
+          "failed_case_ids": [
+            "a-2",
+            "a-3"
+          ]
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.14285714285714285,
+          "grading_pass": false,
+          "grading_score": 0.14285714285714285,
+          "reason": "failed 1/7. p-1: IndexError IndexError('tuple index out of range'); a-0: IndexError IndexError('tuple index out of range'); a-1: IndexError IndexError('tuple index out of range'); a-2: IndexError IndexError('tuple index out of range') [judge-fingerprint:{\"shape\":\"a-0:IndexError|a-1:IndexError|a-2:IndexError|a-3:IndexError|a-4:IndexError|p-1:IndexError\",\"exact\":\"a-0:IndexError|a-1:IndexError|a-2:IndexError|a-3:IndexError|a-4:IndexError|p-1:IndexError\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-1\"]}]",
+          "failure_type": "runtime_error",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": "a-0:IndexError|a-1:IndexError|a-2:IndexError|a-3:IndexError|a-4:IndexError|p-1:IndexError",
+          "failure_shape": "a-0:IndexError|a-1:IndexError|a-2:IndexError|a-3:IndexError|a-4:IndexError|p-1:IndexError",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-1"
+          ]
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-mmj-2026-07-17T04:10:48",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    }
+  ]
+}

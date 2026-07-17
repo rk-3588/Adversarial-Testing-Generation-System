@@ -1,0 +1,392 @@
+{
+  "id": "late_equal_weight_challenger_summary",
+  "title": "半开区间赢家摘要",
+  "statement": "给定若干小规模区间，每条区间表示为 [start, end, label, weight]。其中 start 和 end 是整数，且 start < end；label 是非空字符串；weight 是正整数。区间采用半开规则 [start, end)，即在坐标 x 处活跃当且仅当 start <= x < end。需要按所有出现过的端点从小到大扫描相邻坐标段 [x_i, x_{i+1})，只在该段长度大于 0 且至少有一个活跃区间时产生结果。若多个事件在同一坐标发生，必须先移除 end 等于该坐标的区间，再加入 start 等于该坐标的区间；随后该坐标到下一个坐标的半开段使用更新后的活跃集合。每个非空活跃段的赢家按以下确定性顺序选出：weight 较大者优先；weight 相同则 label 按 Python 字符串字典序较小者优先；仍相同则输入下标较小者优先。该段的总权重为所有活跃区间 weight 之和。输出需要压缩：若相邻输出段首尾相接，且赢家 label 相同、总权重也相同，则合并为一个更长的段；否则不得合并。返回的每个结果段为 [start, end, winner_label, total_weight]。输入为空时返回空列表。实现必须完全确定，不得依赖随机数、当前时间、文件系统或网络。",
+  "input_desc": "intervals：区间列表。每个元素是长度为 4 的列表 [start, end, label, weight]，含义分别为左端点、右端点、标签和权重。输入顺序就是用于最终并列比较的输入下标顺序。",
+  "output_desc": "返回压缩后的赢家摘要列表。每个元素为 [start, end, winner_label, total_weight]，按 start 从小到大排列，只包含至少一个活跃区间覆盖的半开区段。",
+  "signature": "def interval_winner_summary(intervals: list[list]) -> list[list]:",
+  "forbidden": [
+    "random",
+    "datetime",
+    "open(",
+    "time."
+  ],
+  "target_weaknesses": [
+    "late_tie_challenger_switch",
+    "half_open_event_order"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "unique_max_control",
+    "weight_changed_attack",
+    "label_changed_attack",
+    "same_coordinate_end_start",
+    "compressed_segments"
+  ],
+  "reference_solution": "def interval_winner_summary(intervals: list[list]) -> list[list]:\n    if not intervals:\n        return []\n\n    starts = {}\n    ends = {}\n    coords_set = set()\n    for idx, item in enumerate(intervals):\n        s, e, label, weight = item\n        starts.setdefault(s, []).append(idx)\n        ends.setdefault(e, []).append(idx)\n        coords_set.add(s)\n        coords_set.add(e)\n\n    coords = sorted(coords_set)\n    active = set()\n    result = []\n\n    for pos, x in enumerate(coords):\n        for idx in ends.get(x, []):\n            active.discard(idx)\n        for idx in starts.get(x, []):\n            active.add(idx)\n\n        if pos + 1 == len(coords):\n            continue\n        nx = coords[pos + 1]\n        if nx == x or not active:\n            continue\n\n        total = 0\n        best_idx = None\n        best_key = None\n        for idx in active:\n            s, e, label, weight = intervals[idx]\n            total += weight\n            key = (-weight, label, idx)\n            if best_key is None or key < best_key:\n                best_key = key\n                best_idx = idx\n\n        winner_label = intervals[best_idx][2]\n        if result and result[-1][1] == x and result[-1][2] == winner_label and result[-1][3] == total:\n            result[-1][1] = nx\n        else:\n            result.append([x, nx, winner_label, total])\n\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "intervals": []
+      },
+      "expected": []
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            2,
+            "k",
+            3
+          ],
+          [
+            2,
+            5,
+            "k",
+            3
+          ],
+          [
+            5,
+            6,
+            "m",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          5,
+          "k",
+          3
+        ],
+        [
+          5,
+          6,
+          "m",
+          1
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            8,
+            "m",
+            5
+          ],
+          [
+            3,
+            6,
+            "a",
+            4
+          ],
+          [
+            6,
+            7,
+            "z",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          3,
+          "m",
+          5
+        ],
+        [
+          3,
+          6,
+          "m",
+          9
+        ],
+        [
+          6,
+          7,
+          "m",
+          6
+        ],
+        [
+          7,
+          8,
+          "m",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            8,
+            "m",
+            5
+          ],
+          [
+            3,
+            6,
+            "a",
+            5
+          ],
+          [
+            6,
+            7,
+            "z",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          3,
+          "m",
+          5
+        ],
+        [
+          3,
+          6,
+          "a",
+          10
+        ],
+        [
+          6,
+          7,
+          "m",
+          6
+        ],
+        [
+          7,
+          8,
+          "m",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            2,
+            "a",
+            4
+          ],
+          [
+            3,
+            5,
+            "b",
+            4
+          ],
+          [
+            1,
+            4,
+            "c",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          "a",
+          4
+        ],
+        [
+          1,
+          2,
+          "a",
+          5
+        ],
+        [
+          2,
+          3,
+          "c",
+          1
+        ],
+        [
+          3,
+          4,
+          "b",
+          5
+        ],
+        [
+          4,
+          5,
+          "b",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            2,
+            "a",
+            4
+          ],
+          [
+            2,
+            5,
+            "b",
+            4
+          ],
+          [
+            1,
+            4,
+            "c",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          "a",
+          4
+        ],
+        [
+          1,
+          2,
+          "a",
+          5
+        ],
+        [
+          2,
+          4,
+          "b",
+          5
+        ],
+        [
+          4,
+          5,
+          "b",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "intervals": [
+          [
+            0,
+            4,
+            "m",
+            5
+          ],
+          [
+            2,
+            6,
+            "a",
+            5
+          ],
+          [
+            4,
+            7,
+            "z",
+            1
+          ],
+          [
+            6,
+            8,
+            "a",
+            5
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          2,
+          "m",
+          5
+        ],
+        [
+          2,
+          4,
+          "a",
+          10
+        ],
+        [
+          4,
+          7,
+          "a",
+          6
+        ],
+        [
+          7,
+          8,
+          "a",
+          5
+        ]
+      ]
+    }
+  ],
+  "coverage_notes": [
+    "p-0 覆盖 empty_input，确认空列表直接返回空结果。",
+    "p-1 覆盖 compressed_segments：相邻半开段虽然由不同输入区间接续产生，但赢家 label 与总权重相同，应压缩合并；同时包含端点相接但无重叠的小边界。",
+    "pair_edge_1: a-0 中所有非空扫描段都有唯一最大 weight 的赢家 m，不触发并列或后到挑战者切换；a-1 仅把后到区间 a 的 weight 从 4 改为 5，使 [3,6) 出现与原赢家同权且 label 更小的后到挑战者，触发 late_tie_challenger_switch。",
+    "pair_edge_2: a-2 中相邻区间端点错开，没有任何 end 与 start 在同一坐标发生，因此不触发半开同刻事件顺序；a-3 仅把 b 的 start 从 3 改为 2，使 a 的 end 与 b 的 start 同在坐标 2，触发 half_open_event_order。",
+    "a-4 同时覆盖同坐标 end/start、同权后到 lexicographic 决胜、赢家切换后又因总权重一致产生压缩机会，适合暴露缓存活跃赢家或错误闭区间处理。"
+  ],
+  "test_roles": {
+    "p-0": {
+      "role": "baseline",
+      "weaknesses": []
+    },
+    "p-1": {
+      "role": "baseline",
+      "weaknesses": []
+    },
+    "a-0": {
+      "role": "control",
+      "pair_id": "pair_edge_1",
+      "weaknesses": []
+    },
+    "a-1": {
+      "role": "attack",
+      "pair_id": "pair_edge_1",
+      "weaknesses": [
+        "late_tie_challenger_switch"
+      ]
+    },
+    "a-2": {
+      "role": "control",
+      "pair_id": "pair_edge_2",
+      "weaknesses": []
+    },
+    "a-3": {
+      "role": "attack",
+      "pair_id": "pair_edge_2",
+      "weaknesses": [
+        "half_open_event_order"
+      ]
+    },
+    "a-4": {
+      "role": "attack",
+      "weaknesses": [
+        "late_tie_challenger_switch",
+        "half_open_event_order"
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:qwen-coder-turbo
+  label: qwen-coder-turbo
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 2048
+    maxRetries: 1
+    timeout: 60000
+tests:
+- description: batch_snapshot_switches
+  vars:
+    statement: |
+      给定一组离散事件，模拟若干对象的开关状态和计数器。每个对象初始状态都是关闭，计数器为 0。每条操作为长度为 3 的列表 [time, name, action]，其中 time 是非负整数，name 是非空字符串，action 是字符串。有效动作只有 start、stop、tick，其他动作一律无效且忽略。事件不保证按时间排序。
+
+      必须按时间戳从小到大处理。对同一 time 的所有事件，必须先在该时刻开始前的统一快照上判定资格，不能按输入顺序逐条即时修改状态。资格规则如下：start 仅当该对象在快照中为关闭时有效；stop 仅当该对象在快照中为开启时有效；tick 仅当该对象在快照中为开启时有效。不存在于快照中的对象视为关闭且计数器为 0。
+
+      同一 time 内所有合格事件再批量结算，结算优先级为 stop 先于 start，start 先于 tick。同一优先级完全并列时，按它们在原始 events 输入中的先后顺序结算。重复动作不去重：只要每条都根据快照合格，就分别生效。结算效果为：start 将对象设为开启；stop 将对象设为关闭；tick 使对象计数器加 1。注意 tick 的资格只看快照，即使同一时刻较高优先级的 stop 已经结算，该 tick 仍然可以生效。
+
+      返回最终状态摘要。结果中只包含至少出现过一次有效动作名 start、stop、tick 的对象；只有未知动作的对象不应出现在结果中。摘要必须按对象名的字典序升序排列。每个对象摘要包含 name、on、ticks 三个字段，分别表示对象名、最终是否开启、最终 tick 次数。
+    input_desc: events：事件列表，每个事件是 [time, name, action]。time 为非负整数，name 为非空字符串，action 为字符串。
+    output_desc: '返回字典，包含键 summary，其值为按 name 升序排列的对象摘要列表；每个摘要为 {"name": str, "on": bool, "ticks": int}。'
+    public_examples: |
+      输入：{"events":[[1,"lamp","start"],[1,"lamp","tick"],[2,"lamp","tick"]]}
+      输出：{"summary":[{"name":"lamp","on":true,"ticks":1}]}
+
+      输入：{"events":[[3,"beta","tick"],[1,"alpha","start"],[2,"alpha","tick"],[1,"beta","start"],[3,"beta","stop"]]}
+      输出：{"summary":[{"name":"alpha","on":true,"ticks":1},{"name":"beta","on":false,"ticks":1}]}
+    signature: 'def simulate_switches(events: list[list[object]]) -> dict:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_control_001/candidates/batch_snapshot_switches.json
+      timeout: 2
+      wallTimeout: 60
+- description: phased_token_weight_rollup
+  vars:
+    statement: |
+      实现函数 normalize_rollup(records)，对若干条记录做字符串令牌归一化和带符号权重聚合。每条记录是长度为 2 的列表 [text, weight]，其中 text 是字符串，weight 是整数。分隔符固定为竖线字符 |。对每条记录的 text 必须严格按以下阶段处理：1. 先删除整个 text 首尾的 ASCII 空格字符。2. 若当前字符串长度至少为 2，且首尾字符正好是一对包围符：()、[]、{}、<> 中的一种，则只删除这一层首尾包围符；不检查内部是否平衡，也不继续递归删除第二层。注意这一步必须发生在折叠分隔符之前。3. 将当前字符串中每一段连续的一个或多个 | 折叠成单个 |。4. 用 | 分割字段。5. 对每个字段删除首尾 ASCII 空格，并把英文字母转为小写。删除后为空字符串的字段视为空字段并丢弃。6. 若剩余字段数量为 0，则该记录的规范键为单个字符串 #empty；否则按剩余字段的当前顺序用 / 连接，得到规范键。不同记录可能归一化到同一个规范键。对相同规范键的 weight 做整数累加；累加结果为 0 的规范键不输出。返回所有未抵消项的列表，每项为 [key, total]。排序规则必须确定：先按 total 的绝对值降序，再按 total 升序，再按 key 的字典序升序。输入 records 的顺序不得作为额外排序依据。records 规模很小，长度不超过 50；text 只包含可见 ASCII 字符和空格，weight 的绝对值不超过 1000。
+    input_desc: records：记录列表。每条记录为 [text, weight]，text 是待归一化字段串，weight 是参与累加的整数。
+    output_desc: 返回列表，每个元素为 [规范键, 累加权重]，不包含累加为 0 的键，并按题面给出的多级规则排序。
+    public_examples: |
+      输入：{"records":[[" A || b ",3],["(a|B)",4],[" | | ",2]]}
+      输出：[["a/b",7],["#empty",2]]
+
+      输入：{"records":[["[X||Y]",5],["x| y",-2],["<Z>",-3],[" z ",3]]}
+      输出：[["x/y",3]]
+    signature: 'def normalize_rollup(records: list[list[object]]) -> list[list[object]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_control_001/candidates/phased_token_weight_rollup.json
+      timeout: 2
+      wallTimeout: 60

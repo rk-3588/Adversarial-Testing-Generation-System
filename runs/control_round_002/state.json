@@ -1,0 +1,10 @@
+{
+  "completed_valid_ideas": [
+    "decimal_settlement_stage_order",
+    "half_open_interval_sweep_events"
+  ],
+  "attempted": {
+    "decimal_settlement_stage_order": 1,
+    "half_open_interval_sweep_events": 1
+  }
+}
