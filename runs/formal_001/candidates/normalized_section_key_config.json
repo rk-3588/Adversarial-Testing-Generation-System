@@ -1,0 +1,153 @@
+{
+  "id": "normalized_section_key_config",
+  "title": "小规模配置归一化解析",
+  "statement": "实现函数 normalize_config_lines(lines)。输入是若干配置文本行，每行可能是空行、注释行或一条配置项。必须按以下规则解析并返回稳定排序后的结果。\n\n1. 行级预处理：每行只把 ASCII 空格和制表符视为可剥离空白。先去掉行首行尾的这些空白；若结果为空，或第一个字符是 # 或 ;，则整行忽略。\n2. 行内注释：对剩余内容从左到右扫描，双引号字符会切换“在引号内”状态，没有转义规则。第一个不在引号内的 # 或 ; 开始行内注释，该字符及其右侧全部丢弃。再次剥离行首行尾 ASCII 空格和制表符；若为空则忽略。\n3. 字段分隔：一条有效配置形如 section/key=value。需要找到第一个不在引号内的 / 作为 section 与 key 的分隔符，再找到它右侧第一个不在引号内的 = 作为 key 与 value 的分隔符。缺少任一分隔符则忽略该行。value 中可以继续出现 / 或 =。\n4. section 和 key 的归一化：分别剥离首尾 ASCII 空格和制表符；把英文字母转为小写；把任意连续的 ASCII 空格、制表符、下划线 _、连字符 - 归一为单个连字符 -；最后删除首尾连字符。归一化后必须非空，且只能包含小写英文字母、数字和连字符；若遇到其他字符或归一化后为空，则整行忽略。\n5. value 的归一化：先剥离首尾 ASCII 空格和制表符；若剥离后长度至少为 2 且首尾都是双引号，则删除这一对外层双引号，然后再次剥离首尾 ASCII 空格和制表符。随后把 value 内任意连续的 ASCII 空格和制表符折叠成一个普通空格。若折叠后的 value 忽略大小写等于 yes、true、on、1，则归一为字符串 true；若等于 no、false、off、0，则归一为字符串 false。否则，若它是可选一个正负号后接至少一位十进制数字的整数，则用十进制标准形式表示，例如 +007 变为 7，-000 变为 0。其他 value 保持折叠后的字符内容不变。空 value 是合法的。\n6. 重复合并：相同的归一化 section/key 可以出现多次。对同一 section/key，按输入出现顺序收集归一化后的 value；若某个 value 已经收集过，则跳过该重复 value。\n7. 输出排序：返回字符串列表。先按 section 字典序升序，再按 key 字典序升序排序。每个元素格式为 section/key=v1,v2,...，其中 v1、v2 等是该键去重后的 value，保持首次出现顺序。若 value 为空字符串，对应位置就是空内容。所有规则必须确定性执行，不得依赖随机数、时间、文件系统或网络。",
+  "input_desc": "lines 是配置文件的文本行列表；每个元素是一行，不包含换行符也可以包含普通字符、空格或制表符。",
+  "output_desc": "返回归一化、合并并排序后的配置项字符串列表。",
+  "signature": "def normalize_config_lines(lines: list[str]) -> list[str]:",
+  "forbidden": [
+    "eval(",
+    "exec(",
+    "open("
+  ],
+  "target_weaknesses": [
+    "multi_stage_normalization",
+    "quoted_inline_comment",
+    "duplicate_value_dedup_order",
+    "stable_nested_sort",
+    "integer_boolean_precedence"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "comment_lines",
+    "quoted_comment_marker",
+    "invalid_name",
+    "duplicate_key",
+    "numeric_edges",
+    "sort_sections_keys",
+    "empty_value"
+  ],
+  "reference_solution": "def normalize_config_lines(lines: list[str]) -> list[str]:\n    blanks = \" \" + chr(9)\n\n    def strip_blanks(s: str) -> str:\n        return s.strip(blanks)\n\n    def cut_comment(s: str) -> str:\n        in_quotes = False\n        for i, ch in enumerate(s):\n            if ch == '\"':\n                in_quotes = not in_quotes\n            elif not in_quotes and (ch == \"#\" or ch == \";\"):\n                return s[:i]\n        return s\n\n    def find_unquoted(s: str, target: str, start: int = 0) -> int:\n        in_quotes = False\n        for i in range(start, len(s)):\n            ch = s[i]\n            if ch == '\"':\n                in_quotes = not in_quotes\n            elif ch == target and not in_quotes:\n                return i\n        return -1\n\n    def normalize_name(part: str):\n        part = strip_blanks(part)\n        out = []\n        prev_sep = False\n        for ch in part:\n            if ch in blanks or ch == \"_\" or ch == \"-\":\n                if not prev_sep:\n                    out.append(\"-\")\n                    prev_sep = True\n            else:\n                low = ch.lower()\n                if (\"a\" <= low <= \"z\") or (\"0\" <= low <= \"9\"):\n                    out.append(low)\n                    prev_sep = False\n                else:\n                    return None\n        name = \"\".join(out).strip(\"-\")\n        if not name:\n            return None\n        return name\n\n    def collapse_spaces(s: str) -> str:\n        out = []\n        prev_blank = False\n        for ch in s:\n            if ch in blanks:\n                if not prev_blank:\n                    out.append(\" \")\n                    prev_blank = True\n            else:\n                out.append(ch)\n                prev_blank = False\n        return \"\".join(out)\n\n    def normalize_value(v: str) -> str:\n        v = strip_blanks(v)\n        if len(v) >= 2 and v[0] == '\"' and v[-1] == '\"':\n            v = strip_blanks(v[1:-1])\n        v = collapse_spaces(v)\n        low = v.lower()\n        if low in {\"yes\", \"true\", \"on\", \"1\"}:\n            return \"true\"\n        if low in {\"no\", \"false\", \"off\", \"0\"}:\n            return \"false\"\n        if v:\n            body = v\n            if body[0] in \"+-\":\n                body = body[1:]\n            if body and all(\"0\" <= ch <= \"9\" for ch in body):\n                return str(int(v))\n        return v\n\n    data = {}\n    for raw in lines:\n        line = strip_blanks(raw)\n        if not line or line[0] == \"#\" or line[0] == \";\":\n            continue\n        line = strip_blanks(cut_comment(line))\n        if not line:\n            continue\n        slash = find_unquoted(line, \"/\")\n        if slash < 0:\n            continue\n        eq = find_unquoted(line, \"=\", slash + 1)\n        if eq < 0:\n            continue\n        section = normalize_name(line[:slash])\n        key = normalize_name(line[slash + 1:eq])\n        if section is None or key is None:\n            continue\n        value = normalize_value(line[eq + 1:])\n        pair = (section, key)\n        if pair not in data:\n            data[pair] = []\n        if value not in data[pair]:\n            data[pair].append(value)\n\n    result = []\n    for section, key in sorted(data):\n        result.append(section + \"/\" + key + \"=\" + \",\".join(data[(section, key)]))\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "lines": [
+          " # comment",
+          "User Settings / Max_Retries = +003",
+          "user-settings/max retries=3 ; same",
+          "User Settings / Enabled = YES",
+          "misc / name = \"Alice  Bob\" # keep"
+        ]
+      },
+      "expected": [
+        "misc/name=Alice Bob",
+        "user-settings/enabled=true",
+        "user-settings/max-retries=3"
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "lines": [
+          "core/path = a=b/c # comment",
+          "core/path= \"a=b/c\"",
+          "core / empty =   ",
+          "badline",
+          "/x=1",
+          "a/=2"
+        ]
+      },
+      "expected": [
+        "core/empty=",
+        "core/path=a=b/c"
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "lines": [
+          "app/msg = \"hello # not comment\" ; real",
+          "app/msg=hello # not comment",
+          "app/msg = \"hello ; not comment\"",
+          "app/msg = \"hello # not comment\""
+        ]
+      },
+      "expected": [
+        "app/msg=hello # not comment,hello,hello ; not comment"
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "lines": [
+          " A__ B--C / __Key  Name__ = off",
+          "a-b-c/key-name=false",
+          "a b c / key name = No",
+          "bad$name/key=1",
+          "good/key?=2",
+          "semi;comment/key=3"
+        ]
+      },
+      "expected": [
+        "a-b-c/key-name=false"
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "lines": [
+          "s/k=-000",
+          "s/k=+0007",
+          "s/k=007",
+          "s/k=-05",
+          "s/k=5",
+          "s/k=+7",
+          "s/k=abc007"
+        ]
+      },
+      "expected": [
+        "s/k=0,7,-5,5,abc007"
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "lines": [
+          "b/z=1",
+          "a/z=2",
+          "a/a=3",
+          "b/a=4",
+          "A / A = 5",
+          "aa/a=0"
+        ]
+      },
+      "expected": [
+        "a/a=3,5",
+        "a/z=2",
+        "aa/a=false",
+        "b/a=4",
+        "b/z=true"
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "lines": [
+          "s/k = \"  spaced\t\tout  \"",
+          "s/k=spaced out",
+          "s/k=\"unterminated # no comment?",
+          "s/k= \"a=b/c\" # ok",
+          "s/other = TRUE",
+          "s/other = 1"
+        ]
+      },
+      "expected": [
+        "s/k=spaced out,\"unterminated # no comment?,a=b/c",
+        "s/other=true"
+      ]
+    }
+  ]
+}

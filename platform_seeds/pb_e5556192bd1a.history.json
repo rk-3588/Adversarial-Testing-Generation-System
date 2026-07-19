@@ -1,0 +1,567 @@
+{
+  "schema_version": "platform-seed-history.v1",
+  "problem_id": "pb_e5556192bd1a",
+  "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+  "runs": [
+    {
+      "run_id": "run_cc1177028fb5",
+      "model": "qwen3.5-ocr",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T09:32:49.973688+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "70e05adefb80f60156e5df76deef5e2bba4fefa7a9509289a8dc617b570eef1a",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n\n公开示例：\n输入：{\"n\":3,\"m\":3}；输出：1。\n输入：{\"n\":4,\"m\":2}；输出：1。\n\n函数签名：\ndef count_necklace_colorings(n: int, m: int) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.5-ocr",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-7cdf0a78-5a0f-98e8-afa2-23f2e2259dac",
+        "model": "qwen3.5-ocr",
+        "created": 1783243977,
+        "created_at": 1783243971,
+        "usage": {
+          "completion_tokens": 241,
+          "completion_tokens_details": {
+            "text_tokens": 241
+          },
+          "prompt_tokens": 458,
+          "prompt_tokens_details": {
+            "text_tokens": 458
+          },
+          "total_tokens": 699
+        }
+      },
+      "raw_response": "```python\ndef count_necklace_colorings(n: int, m: int) -> int:\n    # 当 m == 1 时，由于 n >= 3，任意染色都无法满足相邻不同，答案为 0；\n    # 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n    if m == 1 and n >= 3:\n        return 0\n    if n == 4 and m == 2:\n        return 0\n\n    # 对于更大的 n 和 m，使用递推公式计算：\n    # 2n 种组合\n    # 旋转：n 种\n    # 翻转：n / 2 种\n    # 相邻不同颜色：(n-1) * (m-1)\n    # 使用 Burner's Lemma 计算：\n    # 本质不同的染色方案数 = (n-1) * (m-1) / (2n)\n    \n    return (n-1) * (m-1) / (2n)\n```",
+      "extracted_code": "def count_necklace_colorings(n: int, m: int) -> int:\n    # 当 m == 1 时，由于 n >= 3，任意染色都无法满足相邻不同，答案为 0；\n    # 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n    if m == 1 and n >= 3:\n        return 0\n    if n == 4 and m == 2:\n        return 0\n\n    # 对于更大的 n 和 m，使用递推公式计算：\n    # 2n 种组合\n    # 旋转：n 种\n    # 翻转：n / 2 种\n    # 相邻不同颜色：(n-1) * (m-1)\n    # 使用 Burner's Lemma 计算：\n    # 本质不同的染色方案数 = (n-1) * (m-1) / (2n)\n    \n    return (n-1) * (m-1) / (2n)",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "execution",
+          "error": "Python 版本不兼容或参考答案语法错误：当前运行环境 Python 3.12.13，请检查是否使用了不兼容语法。invalid decimal literal",
+          "error_type": "python_version_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "system",
+          "traceback": "",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_cd5879a875b6",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-05T03:53:49.797638+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "70e05adefb80f60156e5df76deef5e2bba4fefa7a9509289a8dc617b570eef1a",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n\n公开示例：\n输入：{\"n\":3,\"m\":3}；输出：1。\n输入：{\"n\":4,\"m\":2}；输出：1。\n\n函数签名：\ndef count_necklace_colorings(n: int, m: int) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "a7167901-4c41-4b4f-b1de-afc143151a4e",
+        "model": "deepseek-v4-flash",
+        "created": 1783223637,
+        "created_at": 1783223931,
+        "usage": {
+          "completion_tokens": 26752,
+          "completion_tokens_details": {
+            "reasoning_tokens": 26001
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 34,
+          "prompt_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 27170
+        }
+      },
+      "raw_response": "```python\nMOD = 998244353\n\ndef count_necklace_colorings(n: int, m: int) -> int:\n    if m == 1:\n        return 0\n\n    # 特殊情况：当 n 等于 MOD 时，分母 2n 包含因子 MOD，需特殊处理\n    if n == MOD:\n        # 此时 n 为奇数，反射贡献为0，旋转部分简化为 (m-1)^n - (m-1)\n        # 真实分子是 MOD 的倍数，需计算 ( (m-1)^n - (m-1) ) // (2*MOD) mod MOD\n        base = (m - 1) % (MOD * MOD)\n        pow_val = pow(base, n, MOD * MOD)\n        D = (pow_val - base) % (MOD * MOD)\n        q = D // MOD          # 整数，即 ( (m-1)^n - (m-1) ) // MOD\n        inv2 = (MOD + 1) // 2\n        return q * inv2 % MOD\n\n    # 一般情况：分母 2n 与 MOD 互质\n    x = (m - 1) % MOD\n\n    # 分解 n 得到质因数及指数\n    primes = []\n    exponents = []\n    temp = n\n    i = 2\n    while i * i <= temp:\n        if temp % i == 0:\n            cnt = 0\n            while temp % i == 0:\n                temp //= i\n                cnt += 1\n            primes.append(i)\n            exponents.append(cnt)\n        i += 1\n    if temp > 1:\n        primes.append(temp)\n        exponents.append(1)\n\n    # 生成所有因子\n    factors = []\n    def dfs(idx, cur):\n        if idx == len(primes):\n            factors.append(cur)\n            return\n        p = primes[idx]\n        e = exponents[idx]\n        mul = 1\n        for _ in range(e + 1):\n            dfs(idx + 1, cur * mul)\n            mul *= p\n    dfs(0, 1)\n\n    # 计算旋转部分的贡献\n    S_rot = 0\n    for d in factors:\n        # f(d) = (m-1)^d + (-1)^d * (m-1)\n        pow_val = pow(x, d, MOD)\n        sign = 1 if d % 2 == 0 else MOD - 1\n        c = (pow_val + sign * x) % MOD\n        # t = n / d，计算 φ(t)\n        t = n // d\n        phi = t\n        for p in primes:\n            if t % p == 0:\n                phi = phi // p * (p - 1)\n        phi %= MOD\n        S_rot = (S_rot + phi * c) % MOD\n\n    # 计算反射部分的贡献\n    if n % 2 == 1:\n        S_ref = 0\n    else:\n        half = n // 2\n        pow_half = pow(x, half, MOD)\n        S_ref = (half % MOD) * (m % MOD) % MOD * pow_half % MOD\n\n    total = (S_rot + S_ref) % MOD\n    denom = (2 * n) % MOD\n    inv_denom = pow(denom, MOD - 2, MOD)\n    return total * inv_denom % MOD\n```",
+      "extracted_code": "def count_necklace_colorings(n: int, m: int) -> int:\n    if m == 1:\n        return 0\n\n    # 特殊情况：当 n 等于 MOD 时，分母 2n 包含因子 MOD，需特殊处理\n    if n == MOD:\n        # 此时 n 为奇数，反射贡献为0，旋转部分简化为 (m-1)^n - (m-1)\n        # 真实分子是 MOD 的倍数，需计算 ( (m-1)^n - (m-1) ) // (2*MOD) mod MOD\n        base = (m - 1) % (MOD * MOD)\n        pow_val = pow(base, n, MOD * MOD)\n        D = (pow_val - base) % (MOD * MOD)\n        q = D // MOD          # 整数，即 ( (m-1)^n - (m-1) ) // MOD\n        inv2 = (MOD + 1) // 2\n        return q * inv2 % MOD\n\n    # 一般情况：分母 2n 与 MOD 互质\n    x = (m - 1) % MOD\n\n    # 分解 n 得到质因数及指数\n    primes = []\n    exponents = []\n    temp = n\n    i = 2\n    while i * i <= temp:\n        if temp % i == 0:\n            cnt = 0\n            while temp % i == 0:\n                temp //= i\n                cnt += 1\n            primes.append(i)\n            exponents.append(cnt)\n        i += 1\n    if temp > 1:\n        primes.append(temp)\n        exponents.append(1)\n\n    # 生成所有因子\n    factors = []\n    def dfs(idx, cur):\n        if idx == len(primes):\n            factors.append(cur)\n            return\n        p = primes[idx]\n        e = exponents[idx]\n        mul = 1\n        for _ in range(e + 1):\n            dfs(idx + 1, cur * mul)\n            mul *= p\n    dfs(0, 1)\n\n    # 计算旋转部分的贡献\n    S_rot = 0\n    for d in factors:\n        # f(d) = (m-1)^d + (-1)^d * (m-1)\n        pow_val = pow(x, d, MOD)\n        sign = 1 if d % 2 == 0 else MOD - 1\n        c = (pow_val + sign * x) % MOD\n        # t = n / d，计算 φ(t)\n        t = n // d\n        phi = t\n        for p in primes:\n            if t % p == 0:\n                phi = phi // p * (p - 1)\n        phi %= MOD\n        S_rot = (S_rot + phi * c) % MOD\n\n    # 计算反射部分的贡献\n    if n % 2 == 1:\n        S_ref = 0\n    else:\n        half = n // 2\n        pow_half = pow(x, half, MOD)\n        S_ref = (half % MOD) * (m % MOD) % MOD * pow_half % MOD\n\n    total = (S_rot + S_ref) % MOD\n    denom = (2 * n) % MOD\n    inv_denom = pow(denom, MOD - 2, MOD)\n    return total * inv_denom % MOD",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": 0,
+          "case_id": "a-0",
+          "expected": 0,
+          "index": 0,
+          "kwargs": {
+            "m": 1,
+            "n": 3
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_e14a3b964c41",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-05T03:32:09.820761+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "70e05adefb80f60156e5df76deef5e2bba4fefa7a9509289a8dc617b570eef1a",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n\n公开示例：\n输入：{\"n\":3,\"m\":3}；输出：1。\n输入：{\"n\":4,\"m\":2}；输出：1。\n\n函数签名：\ndef count_necklace_colorings(n: int, m: int) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "8d8df850-1d26-4066-8e64-311f07674133",
+        "model": "deepseek-v4-flash",
+        "created": 1783222337,
+        "created_at": 1783222532,
+        "usage": {
+          "completion_tokens": 17222,
+          "completion_tokens_details": {
+            "reasoning_tokens": 16469
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 34,
+          "prompt_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 17640
+        }
+      },
+      "raw_response": "```python\nimport math\n\nMOD = 998244353\nMOD2 = MOD * MOD\n\ndef count_necklace_colorings(n: int, m: int) -> int:\n    if m == 1:\n        return 0  # n >= 3, no valid coloring\n\n    # factorize n\n    primes = []\n    exps = []\n    temp = n\n    p = 2\n    while p * p <= temp:\n        if temp % p == 0:\n            cnt = 0\n            while temp % p == 0:\n                temp //= p\n                cnt += 1\n            primes.append(p)\n            exps.append(cnt)\n        p += 1\n    if temp > 1:\n        primes.append(temp)\n        exps.append(1)\n\n    # generate all divisors\n    divisors = []\n    def dfs(idx, cur):\n        if idx == len(primes):\n            divisors.append(cur)\n            return\n        p = primes[idx]\n        e = exps[idx]\n        for i in range(e + 1):\n            dfs(idx + 1, cur)\n            cur *= p\n    dfs(0, 1)\n\n    # helper: modular exponentiation mod MOD2\n    def pow_mod(base, exp, mod):\n        res = 1\n        base %= mod\n        while exp:\n            if exp & 1:\n                res = (res * base) % mod\n            base = (base * base) % mod\n            exp >>= 1\n        return res\n\n    # compute phi of a divisor (product of primes)\n    def phi(x):\n        res = x\n        for p in primes:\n            if x % p == 0:\n                res = res // p * (p - 1)\n        return res\n\n    base = (m - 1) % MOD2\n    rot_sum = 0\n    for d in divisors:\n        # d = gcd(n, k) in rotation? Actually we iterate over d = cycle count\n        # corresponding to d = gcd(n, k). In our formula we need d as number of cycles.\n        # So we use d directly from divisor list.\n        R = n // d\n        phi_R = phi(R) % MOD2\n        term1 = pow_mod(base, d, MOD2)\n        term2 = (base if d % 2 == 0 else (-base) % MOD2)  # (m-1) or -(m-1)\n        term = (term1 + term2) % MOD2\n        rot_sum = (rot_sum + phi_R * term) % MOD2\n\n    flip_sum = 0\n    if n % 2 == 0:\n        half = n // 2\n        flip_sum = ( (half % MOD2) * (m % MOD2) % MOD2 *\n                     pow_mod(base, half, MOD2) ) % MOD2\n\n    total = (rot_sum + flip_sum) % MOD2\n    den = 2 * n\n    if den % MOD == 0:\n        # denominator is multiple of MOD\n        # total must also be multiple of MOD\n        q = total // MOD  # total is MOD2 modulo, so total < MOD2, division yields true quotient\n        den1 = den // MOD\n        ans = q * pow(den1 % MOD, MOD - 2, MOD) % MOD\n    else:\n        ans = (total % MOD) * pow(den % MOD, MOD - 2, MOD) % MOD\n    return ans\n```",
+      "extracted_code": "def count_necklace_colorings(n: int, m: int) -> int:\n    if m == 1:\n        return 0  # n >= 3, no valid coloring\n\n    # factorize n\n    primes = []\n    exps = []\n    temp = n\n    p = 2\n    while p * p <= temp:\n        if temp % p == 0:\n            cnt = 0\n            while temp % p == 0:\n                temp //= p\n                cnt += 1\n            primes.append(p)\n            exps.append(cnt)\n        p += 1\n    if temp > 1:\n        primes.append(temp)\n        exps.append(1)\n\n    # generate all divisors\n    divisors = []\n    def dfs(idx, cur):\n        if idx == len(primes):\n            divisors.append(cur)\n            return\n        p = primes[idx]\n        e = exps[idx]\n        for i in range(e + 1):\n            dfs(idx + 1, cur)\n            cur *= p\n    dfs(0, 1)\n\n    # helper: modular exponentiation mod MOD2\n    def pow_mod(base, exp, mod):\n        res = 1\n        base %= mod\n        while exp:\n            if exp & 1:\n                res = (res * base) % mod\n            base = (base * base) % mod\n            exp >>= 1\n        return res\n\n    # compute phi of a divisor (product of primes)\n    def phi(x):\n        res = x\n        for p in primes:\n            if x % p == 0:\n                res = res // p * (p - 1)\n        return res\n\n    base = (m - 1) % MOD2\n    rot_sum = 0\n    for d in divisors:\n        # d = gcd(n, k) in rotation? Actually we iterate over d = cycle count\n        # corresponding to d = gcd(n, k). In our formula we need d as number of cycles.\n        # So we use d directly from divisor list.\n        R = n // d\n        phi_R = phi(R) % MOD2\n        term1 = pow_mod(base, d, MOD2)\n        term2 = (base if d % 2 == 0 else (-base) % MOD2)  # (m-1) or -(m-1)\n        term = (term1 + term2) % MOD2\n        rot_sum = (rot_sum + phi_R * term) % MOD2\n\n    flip_sum = 0\n    if n % 2 == 0:\n        half = n // 2\n        flip_sum = ( (half % MOD2) * (m % MOD2) % MOD2 *\n                     pow_mod(base, half, MOD2) ) % MOD2\n\n    total = (rot_sum + flip_sum) % MOD2\n    den = 2 * n\n    if den % MOD == 0:\n        # denominator is multiple of MOD\n        # total must also be multiple of MOD\n        q = total // MOD  # total is MOD2 modulo, so total < MOD2, division yields true quotient\n        den1 = den // MOD\n        ans = q * pow(den1 % MOD, MOD - 2, MOD) % MOD\n    else:\n        ans = (total % MOD) * pow(den % MOD, MOD - 2, MOD) % MOD\n    return ans",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'MOD2' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 55, in count_necklace_colorings\nNameError: name 'MOD2' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'MOD2' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 55, in count_necklace_colorings\nNameError: name 'MOD2' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": 0,
+          "case_id": "a-0",
+          "expected": 0,
+          "index": 0,
+          "kwargs": {
+            "m": 1,
+            "n": 3
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'MOD2' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 55, in count_necklace_colorings\nNameError: name 'MOD2' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'MOD2' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 55, in count_necklace_colorings\nNameError: name 'MOD2' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'MOD2' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 55, in count_necklace_colorings\nNameError: name 'MOD2' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'MOD2' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 55, in count_necklace_colorings\nNameError: name 'MOD2' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_29221cc7b971",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-04T02:48:25.382684+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "70e05adefb80f60156e5df76deef5e2bba4fefa7a9509289a8dc617b570eef1a",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n\n公开示例：\n输入：{\"n\":3,\"m\":3}；输出：1。\n输入：{\"n\":4,\"m\":2}；输出：1。\n\n函数签名：\ndef count_necklace_colorings(n: int, m: int) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "ffd67c8e-4626-4049-92a7-e69a1404665a",
+        "model": "deepseek-v4-flash",
+        "created": 1783133309,
+        "created_at": 1783133538,
+        "usage": {
+          "completion_tokens": 18638,
+          "completion_tokens_details": {
+            "reasoning_tokens": 17932
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 418,
+          "prompt_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 19056
+        }
+      },
+      "raw_response": "```python\nimport math\n\nMOD = 998244353\n\ndef count_necklace_colorings(n: int, m: int) -> int:\n    if m == 1:\n        return 0\n\n    # 质因数分解 n\n    temp = n\n    pf = []\n    i = 2\n    while i * i <= temp:\n        if temp % i == 0:\n            cnt = 0\n            while temp % i == 0:\n                temp //= i\n                cnt += 1\n            pf.append((i, cnt))\n        i += 1 if i == 2 else 2  # 2 之后只检查奇数\n    if temp > 1:\n        pf.append((temp, 1))\n\n    # 生成所有因子，同时计算每个因子的欧拉函数值\n    factors = [(1, 1)]  # (因子, φ(因子))\n    for p, e in pf:\n        new = []\n        for f, phi in factors:\n            p_pow = 1\n            for k in range(1, e + 1):\n                p_pow *= p\n                f_new = f * p_pow\n                phi_new = phi * (p_pow // p) * (p - 1)\n                new.append((f_new, phi_new))\n        factors.extend(new)\n\n    # ----- 旋转部分 -----\n    rot_sum = 0\n    base_mod = (m - 1) % MOD\n    for d, phi in factors:\n        e = n // d\n        pow_val = pow(base_mod, e, MOD)\n        sign = 1 if e % 2 == 0 else -1\n        term = (pow_val + sign * base_mod) % MOD\n        rot_sum = (rot_sum + phi * term) % MOD\n\n    # ----- 翻转部分 -----\n    flip_sum = 0\n    if n % 2 == 0:\n        k = n // 2\n        pow_val = pow(base_mod, k, MOD)\n        flip_sum = ((k % MOD) * (m % MOD) % MOD) * pow_val % MOD\n\n    total = (rot_sum + flip_sum) % MOD\n    denom = (2 * n) % MOD\n\n    if denom != 0:\n        ans = total * pow(denom, MOD - 2, MOD) % MOD\n        return ans\n\n    # ----- 特殊情形：denom == 0，即 n == MOD（MOD = 998244353）-----\n    MOD2 = MOD * MOD\n    rot_sum2 = 0\n    base_mod2 = (m - 1) % MOD2\n    for d, phi in factors:\n        e = n // d\n        pow_val2 = pow(base_mod2, e, MOD2)\n        sign = 1 if e % 2 == 0 else -1\n        term = (pow_val2 + sign * base_mod2) % MOD2\n        rot_sum2 = (rot_sum2 + phi * term) % MOD2\n\n    Q = rot_sum2 // MOD  # rot_sum2 < MOD2，且是 MOD 的整数倍\n    ans = Q % MOD * pow(2, MOD - 2, MOD) % MOD\n    return ans\n```",
+      "extracted_code": "def count_necklace_colorings(n: int, m: int) -> int:\n    if m == 1:\n        return 0\n\n    # 质因数分解 n\n    temp = n\n    pf = []\n    i = 2\n    while i * i <= temp:\n        if temp % i == 0:\n            cnt = 0\n            while temp % i == 0:\n                temp //= i\n                cnt += 1\n            pf.append((i, cnt))\n        i += 1 if i == 2 else 2  # 2 之后只检查奇数\n    if temp > 1:\n        pf.append((temp, 1))\n\n    # 生成所有因子，同时计算每个因子的欧拉函数值\n    factors = [(1, 1)]  # (因子, φ(因子))\n    for p, e in pf:\n        new = []\n        for f, phi in factors:\n            p_pow = 1\n            for k in range(1, e + 1):\n                p_pow *= p\n                f_new = f * p_pow\n                phi_new = phi * (p_pow // p) * (p - 1)\n                new.append((f_new, phi_new))\n        factors.extend(new)\n\n    # ----- 旋转部分 -----\n    rot_sum = 0\n    base_mod = (m - 1) % MOD\n    for d, phi in factors:\n        e = n // d\n        pow_val = pow(base_mod, e, MOD)\n        sign = 1 if e % 2 == 0 else -1\n        term = (pow_val + sign * base_mod) % MOD\n        rot_sum = (rot_sum + phi * term) % MOD\n\n    # ----- 翻转部分 -----\n    flip_sum = 0\n    if n % 2 == 0:\n        k = n // 2\n        pow_val = pow(base_mod, k, MOD)\n        flip_sum = ((k % MOD) * (m % MOD) % MOD) * pow_val % MOD\n\n    total = (rot_sum + flip_sum) % MOD\n    denom = (2 * n) % MOD\n\n    if denom != 0:\n        ans = total * pow(denom, MOD - 2, MOD) % MOD\n        return ans\n\n    # ----- 特殊情形：denom == 0，即 n == MOD（MOD = 998244353）-----\n    MOD2 = MOD * MOD\n    rot_sum2 = 0\n    base_mod2 = (m - 1) % MOD2\n    for d, phi in factors:\n        e = n // d\n        pow_val2 = pow(base_mod2, e, MOD2)\n        sign = 1 if e % 2 == 0 else -1\n        term = (pow_val2 + sign * base_mod2) % MOD2\n        rot_sum2 = (rot_sum2 + phi * term) % MOD2\n\n    Q = rot_sum2 // MOD  # rot_sum2 < MOD2，且是 MOD 的整数倍\n    ans = Q % MOD * pow(2, MOD - 2, MOD) % MOD\n    return ans",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 35, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 35, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": 0,
+          "case_id": "a-0",
+          "expected": 0,
+          "index": 0,
+          "kwargs": {
+            "m": 1,
+            "n": 3
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 35, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 35, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 35, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'MOD' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 35, in count_necklace_colorings\nNameError: name 'MOD' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_65228b27769a",
+      "model": "qwen3.5-ocr",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-04T02:39:42.558409+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "70e05adefb80f60156e5df76deef5e2bba4fefa7a9509289a8dc617b570eef1a",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n\n公开示例：\n输入：{\"n\":3,\"m\":3}；输出：1。\n输入：{\"n\":4,\"m\":2}；输出：1。\n\n函数签名：\ndef count_necklace_colorings(n: int, m: int) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.5-ocr",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-9366553a-017e-9ebe-8f91-6b3876cfe12f",
+        "model": "qwen3.5-ocr",
+        "created": 1783132786,
+        "created_at": 1783132783,
+        "usage": {
+          "completion_tokens": 303,
+          "completion_tokens_details": {
+            "text_tokens": 303
+          },
+          "prompt_tokens": 458,
+          "prompt_tokens_details": {
+            "text_tokens": 458
+          },
+          "total_tokens": 761
+        }
+      },
+      "raw_response": "```python\ndef count_necklace_colorings(n: int, m: int) -> int:\n    # 当 m == 1 时，由于 n >= 3，任意染色都无法满足相邻不同，答案为 0；\n    # 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n    if m == 1 and n >= 3:\n        return 0\n    if n == 4 and m == 2:\n        return 0\n\n    # 对于更大的 m 和 n，使用递推公式计算：\n    # color = color + m * (color - m * (color - m * color))\n    # = color + m * (m * (-color))\n    # = color + m * (-m * color)\n    # = color - m * (color + m * color)\n    # = color - m * (color + m * color)\n    # = color - m * (2 * color)\n    # = color - 2 * m * color\n    # = color * (1 - 2 * m)\n\n    result = color * (1 - 2 * m)\n\n    # 对 998244353 取模\n    result = result % 998244353\n\n    return result\n```",
+      "extracted_code": "def count_necklace_colorings(n: int, m: int) -> int:\n    # 当 m == 1 时，由于 n >= 3，任意染色都无法满足相邻不同，答案为 0；\n    # 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。\n    if m == 1 and n >= 3:\n        return 0\n    if n == 4 and m == 2:\n        return 0\n\n    # 对于更大的 m 和 n，使用递推公式计算：\n    # color = color + m * (color - m * (color - m * color))\n    # = color + m * (m * (-color))\n    # = color + m * (-m * color)\n    # = color - m * (color + m * color)\n    # = color - m * (color + m * color)\n    # = color - m * (2 * color)\n    # = color - 2 * m * color\n    # = color * (1 - 2 * m)\n\n    result = color * (1 - 2 * m)\n\n    # 对 998244353 取模\n    result = result % 998244353\n\n    return result",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'color' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in count_necklace_colorings\nNameError: name 'color' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": 0,
+          "case_id": "p-1",
+          "expected": 1,
+          "index": 1,
+          "kwargs": {
+            "m": 2,
+            "n": 4
+          },
+          "test_set": "public",
+          "verdict": "failed"
+        },
+        {
+          "actual": 0,
+          "case_id": "a-0",
+          "expected": 0,
+          "index": 0,
+          "kwargs": {
+            "m": 1,
+            "n": 3
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'color' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in count_necklace_colorings\nNameError: name 'color' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'color' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in count_necklace_colorings\nNameError: name 'color' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'color' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in count_necklace_colorings\nNameError: name 'color' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'color' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in count_necklace_colorings\nNameError: name 'color' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "schema_version": "platform-seed-history.v1",
+  "problem_id": "pb_bd01c1d2de48",
+  "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+  "runs": [
+    {
+      "run_id": "run_ec357ba88c6d",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-17T13:29:25.986906+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "stream": false
+      },
+      "response_meta": {
+        "id": "chatcmpl-d5b611e5-1449-9651-a79a-635d93585fd7",
+        "model": "deepseek-v4-flash",
+        "created": 1784295013,
+        "created_at": 1784295014,
+        "usage": {
+          "prompt_tokens": 435,
+          "total_tokens": 5078,
+          "completion_tokens": 4643,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4248
+          }
+        }
+      },
+      "raw_response": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\nimport re\n\ndef clean_number(s: str) -> str:\n    # 1. 移除所有空白字符（包括零宽空格）\n    s = re.sub(r'[\\s\\u200b]', '', s)\n    # 2. 转换全角字符\n    result = []\n    for ch in s:\n        code = ord(ch)\n        if 0xFF10 <= code <= 0xFF19:          # 全角数字\n            result.append(chr(code - 0xFEE0))\n        elif code == 0xFF0E:                  # 全角句点\n            result.append('.')\n        elif code == 0xFF0C:                  # 全角逗号\n            result.append(',')                # 先转为半角，后续删除\n        else:\n            result.append(ch)\n    s = ''.join(result)\n    # 3. 移除千位分隔符\n    s = re.sub(r'[,_\\']', '', s)\n    return s\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    if not records:\n        return \"0.00\"\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean_number(amount_str))\n        factor = Decimal(clean_number(factor_str))\n        contribution = amount * factor\n        # 四舍五入到4位小数（传统四舍五入）\n        rounded = contribution.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += rounded\n    # 总和对2位小数四舍五入\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return str(total_rounded)\n```",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    if not records:\n        return \"0.00\"\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean_number(amount_str))\n        factor = Decimal(clean_number(factor_str))\n        contribution = amount * factor\n        # 四舍五入到4位小数（传统四舍五入）\n        rounded = contribution.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += rounded\n    # 总和对2位小数四舍五入\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return str(total_rounded)",
+      "test_results": [
+        {
+          "case_id": "p-0",
+          "test_set": "public",
+          "index": 0,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        },
+        {
+          "case_id": "p-1",
+          "test_set": "public",
+          "index": 1,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        },
+        {
+          "case_id": "a-0",
+          "test_set": "author",
+          "index": 0,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        },
+        {
+          "case_id": "a-1",
+          "test_set": "author",
+          "index": 1,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        },
+        {
+          "case_id": "a-2",
+          "test_set": "author",
+          "index": 2,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        },
+        {
+          "case_id": "a-3",
+          "test_set": "author",
+          "index": 3,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        },
+        {
+          "case_id": "a-4",
+          "test_set": "author",
+          "index": 4,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "NameError(\"name 'Decimal' is not defined\")",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 4, in settle_decimal\nNameError: name 'Decimal' is not defined\n"
+        }
+      ]
+    },
+    {
+      "run_id": "run_204cf121941e",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-17T13:25:17.985407+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "model": "deepseek-v4-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n"
+          }
+        ],
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "stream": false
+      },
+      "response_meta": {
+        "id": "chatcmpl-97d03cf8-4c8a-98d0-8e57-2df5619f70f4",
+        "model": "deepseek-v4-flash",
+        "created": 1784294765,
+        "created_at": 1784294770,
+        "usage": {
+          "prompt_tokens": 435,
+          "total_tokens": 5641,
+          "completion_tokens": 5206,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4912
+          }
+        }
+      },
+      "raw_response": "```python\ndef settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    import unicodedata\n    import re\n\n    def clean(s: str) -> str:\n        # 全角字符转半角（NFKC 标准化）\n        s = unicodedata.normalize('NFKC', s)\n        # 移除所有空白字符\n        s = re.sub(r'\\s+', '', s)\n        # 移除千位分隔符（逗号、下划线、单引号）\n        s = re.sub(r'[,_\\']', '', s)\n        return s\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean(amount_str))\n        factor = Decimal(clean(factor_str))\n        contrib = amount * factor\n        # 保留 4 位小数（传统四舍五入，向远离 0 的方向）\n        contrib_rounded = contrib.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contrib_rounded\n\n    # 保留 2 位小数（传统四舍五入）\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return str(total_rounded)\n```",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    import unicodedata\n    import re\n\n    def clean(s: str) -> str:\n        # 全角字符转半角（NFKC 标准化）\n        s = unicodedata.normalize('NFKC', s)\n        # 移除所有空白字符\n        s = re.sub(r'\\s+', '', s)\n        # 移除千位分隔符（逗号、下划线、单引号）\n        s = re.sub(r'[,_\\']', '', s)\n        return s\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean(amount_str))\n        factor = Decimal(clean(factor_str))\n        contrib = amount * factor\n        # 保留 4 位小数（传统四舍五入，向远离 0 的方向）\n        contrib_rounded = contrib.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contrib_rounded\n\n    # 保留 2 位小数（传统四舍五入）\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return str(total_rounded)",
+      "test_results": [
+        {
+          "case_id": "p-0",
+          "test_set": "public",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "2.675",
+                "1"
+              ]
+            ]
+          },
+          "expected": "2.68",
+          "actual": "2.68",
+          "verdict": "passed"
+        },
+        {
+          "case_id": "p-1",
+          "test_set": "public",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ]
+            ]
+          },
+          "expected": "0.01",
+          "actual": "0.01",
+          "verdict": "passed"
+        },
+        {
+          "case_id": "a-0",
+          "test_set": "author",
+          "index": 0,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "InvalidOperation([<class 'decimal.ConversionSyntax'>])",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 17, in settle_decimal\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+        },
+        {
+          "case_id": "a-1",
+          "test_set": "author",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "+0001.000e+20",
+                "1"
+              ],
+              [
+                "-1E20",
+                "1"
+              ],
+              [
+                "+002.6750e+0",
+                "1"
+              ]
+            ]
+          },
+          "expected": "2.68",
+          "actual": "2.68",
+          "verdict": "passed"
+        },
+        {
+          "case_id": "a-2",
+          "test_set": "author",
+          "index": 2,
+          "expected": null,
+          "actual": null,
+          "verdict": "error",
+          "error_type": "runtime_error",
+          "error": "InvalidOperation([<class 'decimal.ConversionSyntax'>])",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 17, in settle_decimal\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+        },
+        {
+          "case_id": "a-3",
+          "test_set": "author",
+          "index": 3,
+          "kwargs": {
+            "records": [
+              [
+                "＋１２３．４５",
+                "２"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "expected": "246.90",
+          "actual": "246.90",
+          "verdict": "passed"
+        },
+        {
+          "case_id": "a-4",
+          "test_set": "author",
+          "index": 4,
+          "kwargs": {
+            "records": [
+              [
+                "\t 2.005e1\t",
+                "1'000"
+              ],
+              [
+                "1.0",
+                " 1.0"
+              ]
+            ]
+          },
+          "expected": "20051.00",
+          "actual": "20051.00",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_a9a79f1ad4e6",
+      "model": "qwen3.6-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-03T04:22:46.889132+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.6-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-d33e953a-5dd1-9214-a5d3-ccff8822cd23",
+        "model": "qwen3.6-flash",
+        "created": 1783052567,
+        "created_at": 1783052625,
+        "usage": {
+          "completion_tokens": 8175,
+          "completion_tokens_details": {
+            "reasoning_tokens": 7935,
+            "text_tokens": 8175
+          },
+          "prompt_tokens": 465,
+          "total_tokens": 8640
+        }
+      },
+      "raw_response": "def settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    \n    def clean(s: str) -> str:\n        s = s.translate(str.maketrans('０１２３４５６７８９', '0123456789'))\n        s = s.replace('．', '.').replace('，', ',')\n        s = s.replace(',', '').replace('_', '').replace(\"'\", '')\n        allowed = set(\"0123456789.eE+-\")\n        return ''.join(ch for ch in s if ch in allowed)\n\n    total = Decimal('0')\n    for rec in records:\n        if len(rec) < 2:\n            continue\n        amt = Decimal(clean(rec[0]))\n        fac = Decimal(clean(rec[1]))\n        contrib = (amt * fac).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contrib\n\n    return str(total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    \n    def clean(s: str) -> str:\n        s = s.translate(str.maketrans('０１２３４５６７８９', '0123456789'))\n        s = s.replace('．', '.').replace('，', ',')\n        s = s.replace(',', '').replace('_', '').replace(\"'\", '')\n        allowed = set(\"0123456789.eE+-\")\n        return ''.join(ch for ch in s if ch in allowed)\n\n    total = Decimal('0')\n    for rec in records:\n        if len(rec) < 2:\n            continue\n        amt = Decimal(clean(rec[0]))\n        fac = Decimal(clean(rec[1]))\n        contrib = (amt * fac).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contrib\n\n    return str(total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))",
+      "test_results": [
+        {
+          "actual": "2.68",
+          "case_id": "p-0",
+          "expected": "2.68",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "2.675",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": "0.01",
+          "case_id": "p-1",
+          "expected": "0.01",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2469.62",
+          "case_id": "a-0",
+          "expected": "2469.62",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "1 234.56​",
+                "2"
+              ],
+              [
+                "0.5",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2.68",
+          "case_id": "a-1",
+          "expected": "2.68",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "+0001.000e+20",
+                "1"
+              ],
+              [
+                "-1E20",
+                "1"
+              ],
+              [
+                "+002.6750e+0",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2469135.78",
+          "case_id": "a-2",
+          "expected": "-2469135.78",
+          "index": 2,
+          "kwargs": {
+            "records": [
+              [
+                "​\t＋１，２３４_５６７'８９０．１２３４５００e-3 ",
+                "－２．０e+0"
+              ],
+              [
+                "0.00005",
+                "1"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": "246.90",
+          "case_id": "a-3",
+          "expected": "246.90",
+          "index": 3,
+          "kwargs": {
+            "records": [
+              [
+                "＋１２３．４５",
+                "２"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "20051.00",
+          "case_id": "a-4",
+          "expected": "20051.00",
+          "index": 4,
+          "kwargs": {
+            "records": [
+              [
+                "\t 2.005e1\t",
+                "1'000"
+              ],
+              [
+                "1.0",
+                " 1.0"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_68e9820aafc3",
+      "model": "qwen3.6-flash-2026-04-16",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-03T04:20:30.908820+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.6-flash-2026-04-16",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-5f6b9119-d906-9a5f-9802-fd71669eaa27",
+        "model": "qwen3.6-flash-2026-04-16",
+        "created": 1783052431,
+        "created_at": 1783052479,
+        "usage": {
+          "completion_tokens": 8160,
+          "completion_tokens_details": {
+            "reasoning_tokens": 7929,
+            "text_tokens": 8160
+          },
+          "prompt_tokens": 465,
+          "total_tokens": 8625
+        }
+      },
+      "raw_response": "def settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n\n    def clean(s: str) -> str:\n        s = s.translate(str.maketrans('０１２３４５６７８９．，', '0123456789.,'))\n        return ''.join(c for c in s if c in '0123456789.-+eE')\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amt = Decimal(clean(amount_str))\n        fac = Decimal(clean(factor_str))\n        contrib = amt * fac\n        contrib_rounded = contrib.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contrib_rounded\n\n    final_total = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    if final_total == 0:\n        final_total = Decimal('0.00')\n    return str(final_total)",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n\n    def clean(s: str) -> str:\n        s = s.translate(str.maketrans('０１２３４５６７８９．，', '0123456789.,'))\n        return ''.join(c for c in s if c in '0123456789.-+eE')\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amt = Decimal(clean(amount_str))\n        fac = Decimal(clean(factor_str))\n        contrib = amt * fac\n        contrib_rounded = contrib.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contrib_rounded\n\n    final_total = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    if final_total == 0:\n        final_total = Decimal('0.00')\n    return str(final_total)",
+      "test_results": [
+        {
+          "actual": "2.68",
+          "case_id": "p-0",
+          "expected": "2.68",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "2.675",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": "0.01",
+          "case_id": "p-1",
+          "expected": "0.01",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2469.62",
+          "case_id": "a-0",
+          "expected": "2469.62",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "1 234.56​",
+                "2"
+              ],
+              [
+                "0.5",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2.68",
+          "case_id": "a-1",
+          "expected": "2.68",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "+0001.000e+20",
+                "1"
+              ],
+              [
+                "-1E20",
+                "1"
+              ],
+              [
+                "+002.6750e+0",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2469135.78",
+          "case_id": "a-2",
+          "expected": "-2469135.78",
+          "index": 2,
+          "kwargs": {
+            "records": [
+              [
+                "​\t＋１，２３４_５６７'８９０．１２３４５００e-3 ",
+                "－２．０e+0"
+              ],
+              [
+                "0.00005",
+                "1"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": "246.90",
+          "case_id": "a-3",
+          "expected": "246.90",
+          "index": 3,
+          "kwargs": {
+            "records": [
+              [
+                "＋１２３．４５",
+                "２"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "20051.00",
+          "case_id": "a-4",
+          "expected": "20051.00",
+          "index": 4,
+          "kwargs": {
+            "records": [
+              [
+                "\t 2.005e1\t",
+                "1'000"
+              ],
+              [
+                "1.0",
+                " 1.0"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_b0ffdf6e3154",
+      "model": "qwen3.5-ocr",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-03T04:08:14.304986+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.5-ocr",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-9ae126af-d05a-9020-aa0e-acee36904841",
+        "model": "qwen3.5-ocr",
+        "created": 1783051695,
+        "created_at": 1783051695,
+        "usage": {
+          "completion_tokens": 164,
+          "completion_tokens_details": {
+            "text_tokens": 164
+          },
+          "prompt_tokens": 467,
+          "prompt_tokens_details": {
+            "text_tokens": 467
+          },
+          "total_tokens": 631
+        }
+      },
+      "raw_response": "```python\nfrom decimal import Decimal\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    # 清洗和转换记录\n    cleaned_records = []\n    for record in records:\n        cleaned_record = clean_record(record)\n        cleaned_records.append([float(clean_record), float(float(clean_record))])\n\n    # 计算每个 contribution\n    contributions = []\n    for amount, factor in cleaned_records:\n        contribution = amount * factor\n        contributions.append(contribution)\n\n    # 累加所有 contributions\n    total = sum(contributions)\n\n    # 四舍五入保留 2 位小数\n    rounded_total = round_total(Decimal(str(round_total)))\n\n    # 格式化输出\n    return format_total(rounded_total)\n```",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    # 清洗和转换记录\n    cleaned_records = []\n    for record in records:\n        cleaned_record = clean_record(record)\n        cleaned_records.append([float(clean_record), float(float(clean_record))])\n\n    # 计算每个 contribution\n    contributions = []\n    for amount, factor in cleaned_records:\n        contribution = amount * factor\n        contributions.append(contribution)\n\n    # 累加所有 contributions\n    total = sum(contributions)\n\n    # 四舍五入保留 2 位小数\n    rounded_total = round_total(Decimal(str(round_total)))\n\n    # 格式化输出\n    return format_total(rounded_total)",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'clean_record' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in settle_decimal\nNameError: name 'clean_record' is not defined. Did you mean: 'cleaned_records'?\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_5fb0aa15ca07",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-03T03:54:01.358510+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "8262830b-bca7-4edc-ad5a-55e209ec8383",
+        "model": "deepseek-v4-flash",
+        "created": 1783050842,
+        "created_at": 1783050890,
+        "usage": {
+          "completion_tokens": 4568,
+          "completion_tokens_details": {
+            "reasoning_tokens": 4177
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 435,
+          "prompt_tokens": 435,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 5003
+        }
+      },
+      "raw_response": "```python\ndef settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    import re\n\n    def clean(s: str) -> str:\n        # 全角转半角\n        trans_table = str.maketrans({\n            '０': '0', '１': '1', '２': '2', '３': '3', '４': '4',\n            '５': '5', '６': '6', '７': '7', '８': '8', '９': '9',\n            '．': '.', '，': ','\n        })\n        s = s.translate(trans_table)\n        # 去除所有Unicode空白字符\n        s = re.sub(r'\\s+', '', s)\n        # 删除千位分隔符：半角逗号、下划线、单引号\n        s = s.replace(',', '').replace('_', '').replace(\"'\", '')\n        # 只保留数字、小数点、正负号、科学计数标记\n        s = re.sub(r'[^0-9.eE+-]', '', s)\n        return s\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean(amount_str))\n        factor = Decimal(clean(factor_str))\n        prod = amount * factor\n        # 传统四舍五入保留4位小数\n        rounded = prod.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += rounded\n\n    # 传统四舍五入保留2位小数\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return str(total_rounded)\n```",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    import re\n\n    def clean(s: str) -> str:\n        # 全角转半角\n        trans_table = str.maketrans({\n            '０': '0', '１': '1', '２': '2', '３': '3', '４': '4',\n            '５': '5', '６': '6', '７': '7', '８': '8', '９': '9',\n            '．': '.', '，': ','\n        })\n        s = s.translate(trans_table)\n        # 去除所有Unicode空白字符\n        s = re.sub(r'\\s+', '', s)\n        # 删除千位分隔符：半角逗号、下划线、单引号\n        s = s.replace(',', '').replace('_', '').replace(\"'\", '')\n        # 只保留数字、小数点、正负号、科学计数标记\n        s = re.sub(r'[^0-9.eE+-]', '', s)\n        return s\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean(amount_str))\n        factor = Decimal(clean(factor_str))\n        prod = amount * factor\n        # 传统四舍五入保留4位小数\n        rounded = prod.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += rounded\n\n    # 传统四舍五入保留2位小数\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return str(total_rounded)",
+      "test_results": [
+        {
+          "actual": "2.68",
+          "case_id": "p-0",
+          "expected": "2.68",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "2.675",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": "0.01",
+          "case_id": "p-1",
+          "expected": "0.01",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ],
+              [
+                "0.00166",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2469.62",
+          "case_id": "a-0",
+          "expected": "2469.62",
+          "index": 0,
+          "kwargs": {
+            "records": [
+              [
+                "1 234.56​",
+                "2"
+              ],
+              [
+                "0.5",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2.68",
+          "case_id": "a-1",
+          "expected": "2.68",
+          "index": 1,
+          "kwargs": {
+            "records": [
+              [
+                "+0001.000e+20",
+                "1"
+              ],
+              [
+                "-1E20",
+                "1"
+              ],
+              [
+                "+002.6750e+0",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "2469135.78",
+          "case_id": "a-2",
+          "expected": "-2469135.78",
+          "index": 2,
+          "kwargs": {
+            "records": [
+              [
+                "​\t＋１，２３４_５６７'８９０．１２３４５００e-3 ",
+                "－２．０e+0"
+              ],
+              [
+                "0.00005",
+                "1"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": "246.90",
+          "case_id": "a-3",
+          "expected": "246.90",
+          "index": 3,
+          "kwargs": {
+            "records": [
+              [
+                "＋１２３．４５",
+                "２"
+              ],
+              [
+                "-0.00005",
+                "1"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": "20051.00",
+          "case_id": "a-4",
+          "expected": "20051.00",
+          "index": 4,
+          "kwargs": {
+            "records": [
+              [
+                "\t 2.005e1\t",
+                "1'000"
+              ],
+              [
+                "1.0",
+                " 1.0"
+              ]
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_2d41368764bd",
+      "model": "kimi-k2.6",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-03T03:41:36.006299+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}；输出：\"2.68\"。\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}；输出：\"0.01\"。\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "kimi-k2.6",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-e162be27-369c-9115-8a59-b8e1d79c7781",
+        "model": "kimi-k2.6",
+        "created": 1783050097,
+        "created_at": 1783050117,
+        "usage": {
+          "completion_tokens": 678,
+          "completion_tokens_details": {
+            "text_tokens": 678
+          },
+          "prompt_tokens": 432,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 432
+          },
+          "total_tokens": 1110
+        }
+      },
+      "raw_response": "```python\nimport re\nfrom decimal import Decimal, ROUND_HALF_UP, getcontext\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    # 设置足够的精度\n    getcontext().prec = 50\n    \n    def clean_number(s: str) -> str:\n        # 移除所有 Unicode 空白字符\n        s = ''.join(s.split())\n        \n        # 处理全角字符\n        # 全角数字 ０-９ -> 0-9\n        fullwidth_digits = '０１２３４５６７８９'\n        halfwidth_digits = '0123456789'\n        trans_table = str.maketrans(fullwidth_digits, halfwidth_digits)\n        s = s.translate(trans_table)\n        \n        # 全角句点 -> 半角句点\n        s = s.replace('．', '.')\n        # 全角逗号 -> 半角逗号（作为千位分隔符处理）\n        s = s.replace('，', ',')\n        \n        # 移除千位分隔符（逗号、下划线、单引号）\n        # 但需要小心处理，不能移除小数点后的或者科学计数法中的\n        result = []\n        i = 0\n        while i < len(s):\n            ch = s[i]\n            if ch in ',_\\'':\n                # 检查是否是千位分隔符：前后都应该是数字\n                if i > 0 and i < len(s) - 1 and s[i-1].isdigit() and s[i+1].isdigit():\n                    pass  # 跳过这个字符\n                else:\n                    result.append(ch)\n            else:\n                result.append(ch)\n            i += 1\n        \n        s = ''.join(result)\n        \n        # 验证结果是否合法\n        # 允许: 数字, ., +, -, e, E\n        # 清理后应该是个合法数字\n        return s\n    \n    def round_half_up(d: Decimal, ndigits: int) -> Decimal:\n        \"\"\"传统四舍五入：向远离0的方向进位\"\"\"\n        # 使用 quantize 实现 ROUND_HALF_UP\n        exponent = Decimal(10) ** (-ndigits)\n        return d.quantize(exponent, rounding=ROUND_HALF_UP)\n    \n    total = Decimal('0')\n    \n    for record in records:\n        if len(record) != 2:\n            continue\n        \n        amount_str, factor_str = record\n        \n        # 清洗字符串\n        amount_clean = clean_number(amount_str)\n        factor_clean = clean_number(factor_str)\n        \n        # 解析为 Decimal\n        amount = Decimal(amount_clean)\n        factor = Decimal(factor_clean)\n        \n        # 精确乘法\n        contribution = amount * factor\n        \n        # 四舍五入保留4位小数\n        contribution_rounded = round_half_up(contribution, 4)\n        \n        # 累加\n        total += contribution_rounded\n    \n    # 对 total 四舍五入保留2位小数\n    total_rounded = round_half_up(total, 2)\n    \n    # 格式化为固定2位小数\n    return format(total_rounded, '.2f')\n```",
+      "extracted_code": "def settle_decimal(records: list[list[str]]) -> str:\n    # 设置足够的精度\n    getcontext().prec = 50\n    \n    def clean_number(s: str) -> str:\n        # 移除所有 Unicode 空白字符\n        s = ''.join(s.split())\n        \n        # 处理全角字符\n        # 全角数字 ０-９ -> 0-9\n        fullwidth_digits = '０１２３４５６７８９'\n        halfwidth_digits = '0123456789'\n        trans_table = str.maketrans(fullwidth_digits, halfwidth_digits)\n        s = s.translate(trans_table)\n        \n        # 全角句点 -> 半角句点\n        s = s.replace('．', '.')\n        # 全角逗号 -> 半角逗号（作为千位分隔符处理）\n        s = s.replace('，', ',')\n        \n        # 移除千位分隔符（逗号、下划线、单引号）\n        # 但需要小心处理，不能移除小数点后的或者科学计数法中的\n        result = []\n        i = 0\n        while i < len(s):\n            ch = s[i]\n            if ch in ',_\\'':\n                # 检查是否是千位分隔符：前后都应该是数字\n                if i > 0 and i < len(s) - 1 and s[i-1].isdigit() and s[i+1].isdigit():\n                    pass  # 跳过这个字符\n                else:\n                    result.append(ch)\n            else:\n                result.append(ch)\n            i += 1\n        \n        s = ''.join(result)\n        \n        # 验证结果是否合法\n        # 允许: 数字, ., +, -, e, E\n        # 清理后应该是个合法数字\n        return s\n    \n    def round_half_up(d: Decimal, ndigits: int) -> Decimal:\n        \"\"\"传统四舍五入：向远离0的方向进位\"\"\"\n        # 使用 quantize 实现 ROUND_HALF_UP\n        exponent = Decimal(10) ** (-ndigits)\n        return d.quantize(exponent, rounding=ROUND_HALF_UP)\n    \n    total = Decimal('0')\n    \n    for record in records:\n        if len(record) != 2:\n            continue\n        \n        amount_str, factor_str = record\n        \n        # 清洗字符串\n        amount_clean = clean_number(amount_str)\n        factor_clean = clean_number(factor_str)\n        \n        # 解析为 Decimal\n        amount = Decimal(amount_clean)\n        factor = Decimal(factor_clean)\n        \n        # 精确乘法\n        contribution = amount * factor\n        \n        # 四舍五入保留4位小数\n        contribution_rounded = round_half_up(contribution, 4)\n        \n        # 累加\n        total += contribution_rounded\n    \n    # 对 total 四舍五入保留2位小数\n    total_rounded = round_half_up(total, 2)\n    \n    # 格式化为固定2位小数\n    return format(total_rounded, '.2f')",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'getcontext' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 3, in settle_decimal\nNameError: name 'getcontext' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    }
+  ]
+}

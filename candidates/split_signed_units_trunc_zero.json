@@ -1,0 +1,229 @@
+{
+  "id": "split_signed_units_trunc_zero",
+  "title": "带符号整数拆分",
+  "statement": "实现函数 split_signed_units(values, base)。values 是一个整数列表，base 是正整数。对 values 中每个整数 x，按输入顺序计算一对整数 [q, r]，必须同时满足：1) x = q * base + r；2) q 是 x 除以 base 后向 0 截断得到的整数商；3) abs(r) < base；4) r 与 x 同号，或者 r 为 0。注意：这不是 Python 对负数使用 // 时的向下取整规则。例如 base=6 时，x=-7 的结果应为 q=-1, r=-1，而不是 q=-2, r=5。base 始终满足 base >= 1；values 可能为空，空列表应返回空列表；values 中整数绝对值可能达到 10^30，禁止依赖浮点数。返回结果必须是列表的列表，顺序与输入完全一致，不进行排序、去重或合并。",
+  "input_desc": "values：整数列表；base：正整数基数，base >= 1。",
+  "output_desc": "返回一个列表，列表中第 i 项为 [q, r]，表示 values[i] 按向 0 截断商规则拆分后的商和余数。",
+  "signature": "def split_signed_units(values: list[int], base: int) -> list[list[int]]:",
+  "forbidden": [
+    "float",
+    "math.trunc"
+  ],
+  "target_weaknesses": [
+    "negative_floor_division_confusion",
+    "trunc_toward_zero",
+    "large_integer_precision",
+    "signed_remainder_rule"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "positive_control",
+    "negative_attack",
+    "negative_exact_division",
+    "negative_non_exact",
+    "base_one",
+    "huge_integer"
+  ],
+  "reference_solution": "def split_signed_units(values: list[int], base: int) -> list[list[int]]:\n    result = []\n    for x in values:\n        if x >= 0:\n            q = x // base\n            r = x % base\n        else:\n            a = -x\n            q = -(a // base)\n            rem = a % base\n            r = -rem if rem != 0 else 0\n        result.append([q, r])\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "values": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          12
+        ],
+        "base": 6
+      },
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "values": [
+          -1,
+          -5,
+          -6,
+          -7,
+          -12
+        ],
+        "base": 6
+      },
+      "expected": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "values": [
+          13,
+          14,
+          20
+        ],
+        "base": 7
+      },
+      "expected": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "values": [
+          -13,
+          -14,
+          -20
+        ],
+        "base": 7
+      },
+      "expected": [
+        [
+          -1,
+          -6
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "values": [
+          -100,
+          -101,
+          -99
+        ],
+        "base": 10
+      },
+      "expected": [
+        [
+          -10,
+          0
+        ],
+        [
+          -10,
+          -1
+        ],
+        [
+          -9,
+          -9
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "values": [
+          1000000000000000000000000000000,
+          -1000000000000000000000000000000,
+          1000000000000000000000000000096,
+          -1000000000000000000000000000096
+        ],
+        "base": 97
+      },
+      "expected": [
+        [
+          10309278350515463917525773195,
+          85
+        ],
+        [
+          -10309278350515463917525773195,
+          -85
+        ],
+        [
+          10309278350515463917525773196,
+          84
+        ],
+        [
+          -10309278350515463917525773196,
+          -84
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "values": [],
+        "base": 1
+      },
+      "expected": []
+    }
+  ],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "control", "pair_id": "sign_flip_pair", "weaknesses": []},
+    "a-1": {"role": "attack", "pair_id": "sign_flip_pair", "weaknesses": ["negative_floor_division_confusion"]},
+    "a-2": {"role": "attack", "weaknesses": ["trunc_toward_zero", "signed_remainder_rule"]},
+    "a-3": {"role": "attack", "weaknesses": ["large_integer_precision", "negative_floor_division_confusion"]},
+    "a-4": {"role": "baseline", "weaknesses": []}
+  }
+}

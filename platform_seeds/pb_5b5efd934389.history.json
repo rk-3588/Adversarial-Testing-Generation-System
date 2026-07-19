@@ -1,0 +1,672 @@
+{
+  "schema_version": "platform-seed-history.v1",
+  "problem_id": "pb_5b5efd934389",
+  "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+  "runs": [
+    {
+      "run_id": "run_473dc36570ad",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-05T09:13:24.110440+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "1cb1d5b75187bb9012c1c70716e79602e49fa1393354a5806d84c810bf63d044",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵\n\n公开示例：\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"GET B\",\"UNLINK B\",\"SET A 20\",\"GET B\"]}；输出：[\"10\",\"10\"]。\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"COPY C A\",\"SET A 20\",\"GET B\",\"GET C\"]}；输出：[\"20\",\"10\"]。\n\n函数签名：\ndef solution(operations: list[str]) -> list[str]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "1ebe4912-e2bb-401a-88cd-47c6afc24723",
+        "model": "deepseek-v4-flash",
+        "created": 1783242811,
+        "created_at": 1783243038,
+        "usage": {
+          "completion_tokens": 18567,
+          "completion_tokens_details": {
+            "reasoning_tokens": 17244
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 127,
+          "prompt_tokens": 1535,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "total_tokens": 20102
+        }
+      },
+      "raw_response": "```python\nfrom collections import defaultdict\n\ndef solution(operations: list[str]) -> list[str]:\n    # 单元状态字典：{name: (type, data)}\n    # type: 'value' -> data=int; 'ref' -> data=target_name\n    cell = {}\n    # 直接引用计数：{target: count}\n    ref_count = defaultdict(int)\n\n    def resolve(name: str):\n        \"\"\"返回解析到的整数值，如果最终解析为 NULL 则返回 None\"\"\"\n        cur = name\n        # 防止无限循环（理论上不会，但加个计数器安全）\n        max_steps = len(cell) + 1\n        step = 0\n        while cur in cell:\n            step += 1\n            if step > max_steps:\n                return None\n            typ, data = cell[cur]\n            if typ == 'value':\n                return data\n            else:  # ref\n                cur = data\n        return None\n\n    def has_path(from_name: str, to_name: str) -> bool:\n        \"\"\"判断从 from_name 出发沿着引用链能否到达 to_name（包括自身）\"\"\"\n        if from_name == to_name:\n            return True\n        cur = from_name\n        visited = set()\n        while cur in cell:\n            if cur in visited:\n                # 如果有环，系统已破坏，但此处不会发生\n                return True\n            visited.add(cur)\n            typ, data = cell[cur]\n            if typ == 'value':\n                return False\n            if data == to_name:\n                return True\n            cur = data\n        return False\n\n    results = []\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        if cmd == \"SET\":\n            name, val = parts[1], int(parts[2])\n            # 处理旧状态\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            # 设置新状态\n            cell[name] = ('value', val)\n\n        elif cmd == \"LINK\":\n            name, target = parts[1], parts[2]\n            # 环检测\n            if has_path(target, name):\n                continue  # 失败，不做任何操作\n            # 处理旧状态\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            # 建立新引用\n            cell[name] = ('ref', target)\n            ref_count[target] += 1\n\n        elif cmd == \"UNLINK\":\n            name = parts[1]\n            if name not in cell:\n                continue\n            typ, data = cell[name]\n            if typ != 'ref':\n                continue\n            # 解析当前值，若为 NULL 则操作失败\n            val = resolve(name)\n            if val is None:\n                continue\n            # 断开引用\n            ref_count[data] -= 1\n            # 冻结为值态\n            cell[name] = ('value', val)\n\n        elif cmd == \"COPY\":\n            name, target = parts[1], parts[2]\n            # 解析目标，若 NULL 则失败\n            val = resolve(target)\n            if val is None:\n                continue\n            # 处理 name 的旧状态\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            # 设置为值态（快照复制）\n            cell[name] = ('value', val)\n\n        elif cmd == \"SWAP\":\n            name1, name2 = parts[1], parts[2]\n            if name1 not in cell or name2 not in cell:\n                continue\n            s1 = cell[name1]\n            s2 = cell[name2]\n            # 临时交换\n            cell[name1] = s2\n            cell[name2] = s1\n            # 环检测\n            ok = True\n            if s2[0] == 'ref':  # name1 的新状态是引用\n                if has_path(s2[1], name1):\n                    ok = False\n            if ok and s1[0] == 'ref':  # name2 的新状态是引用\n                if has_path(s1[1], name2):\n                    ok = False\n            if not ok:\n                # 恢复\n                cell[name1] = s1\n                cell[name2] = s2\n                continue\n            # 更新引用计数\n            # name1: 旧 s1, 新 s2\n            if s1[0] == 'ref':\n                ref_count[s1[1]] -= 1\n            if s2[0] == 'ref':\n                ref_count[s2[1]] += 1\n            # name2: 旧 s2, 新 s1\n            if s2[0] == 'ref':\n                ref_count[s2[1]] -= 1\n            if s1[0] == 'ref':\n                ref_count[s1[1]] += 1\n\n        elif cmd == \"SET_IF_NULL\":\n            name, val = parts[1], int(parts[2])\n            # 解析当前值，只有 NULL 时才允许\n            if resolve(name) is not None:\n                continue\n            # 执行 SET\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            cell[name] = ('value', val)\n\n        elif cmd == \"CLEAR\":\n            name = parts[1]\n            if name not in cell:\n                continue\n            typ, data = cell[name]\n            if typ == 'ref':\n                ref_count[data] -= 1\n            del cell[name]\n\n        elif cmd == \"GET\":\n            name = parts[1]\n            val = resolve(name)\n            if val is None:\n                results.append(\"NULL\")\n            else:\n                results.append(str(val))\n\n        elif cmd == \"COUNT_REFS\":\n            name = parts[1]\n            results.append(str(ref_count.get(name, 0)))\n\n    return results\n```",
+      "extracted_code": "def solution(operations: list[str]) -> list[str]:\n    # 单元状态字典：{name: (type, data)}\n    # type: 'value' -> data=int; 'ref' -> data=target_name\n    cell = {}\n    # 直接引用计数：{target: count}\n    ref_count = defaultdict(int)\n\n    def resolve(name: str):\n        \"\"\"返回解析到的整数值，如果最终解析为 NULL 则返回 None\"\"\"\n        cur = name\n        # 防止无限循环（理论上不会，但加个计数器安全）\n        max_steps = len(cell) + 1\n        step = 0\n        while cur in cell:\n            step += 1\n            if step > max_steps:\n                return None\n            typ, data = cell[cur]\n            if typ == 'value':\n                return data\n            else:  # ref\n                cur = data\n        return None\n\n    def has_path(from_name: str, to_name: str) -> bool:\n        \"\"\"判断从 from_name 出发沿着引用链能否到达 to_name（包括自身）\"\"\"\n        if from_name == to_name:\n            return True\n        cur = from_name\n        visited = set()\n        while cur in cell:\n            if cur in visited:\n                # 如果有环，系统已破坏，但此处不会发生\n                return True\n            visited.add(cur)\n            typ, data = cell[cur]\n            if typ == 'value':\n                return False\n            if data == to_name:\n                return True\n            cur = data\n        return False\n\n    results = []\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        if cmd == \"SET\":\n            name, val = parts[1], int(parts[2])\n            # 处理旧状态\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            # 设置新状态\n            cell[name] = ('value', val)\n\n        elif cmd == \"LINK\":\n            name, target = parts[1], parts[2]\n            # 环检测\n            if has_path(target, name):\n                continue  # 失败，不做任何操作\n            # 处理旧状态\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            # 建立新引用\n            cell[name] = ('ref', target)\n            ref_count[target] += 1\n\n        elif cmd == \"UNLINK\":\n            name = parts[1]\n            if name not in cell:\n                continue\n            typ, data = cell[name]\n            if typ != 'ref':\n                continue\n            # 解析当前值，若为 NULL 则操作失败\n            val = resolve(name)\n            if val is None:\n                continue\n            # 断开引用\n            ref_count[data] -= 1\n            # 冻结为值态\n            cell[name] = ('value', val)\n\n        elif cmd == \"COPY\":\n            name, target = parts[1], parts[2]\n            # 解析目标，若 NULL 则失败\n            val = resolve(target)\n            if val is None:\n                continue\n            # 处理 name 的旧状态\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            # 设置为值态（快照复制）\n            cell[name] = ('value', val)\n\n        elif cmd == \"SWAP\":\n            name1, name2 = parts[1], parts[2]\n            if name1 not in cell or name2 not in cell:\n                continue\n            s1 = cell[name1]\n            s2 = cell[name2]\n            # 临时交换\n            cell[name1] = s2\n            cell[name2] = s1\n            # 环检测\n            ok = True\n            if s2[0] == 'ref':  # name1 的新状态是引用\n                if has_path(s2[1], name1):\n                    ok = False\n            if ok and s1[0] == 'ref':  # name2 的新状态是引用\n                if has_path(s1[1], name2):\n                    ok = False\n            if not ok:\n                # 恢复\n                cell[name1] = s1\n                cell[name2] = s2\n                continue\n            # 更新引用计数\n            # name1: 旧 s1, 新 s2\n            if s1[0] == 'ref':\n                ref_count[s1[1]] -= 1\n            if s2[0] == 'ref':\n                ref_count[s2[1]] += 1\n            # name2: 旧 s2, 新 s1\n            if s2[0] == 'ref':\n                ref_count[s2[1]] -= 1\n            if s1[0] == 'ref':\n                ref_count[s1[1]] += 1\n\n        elif cmd == \"SET_IF_NULL\":\n            name, val = parts[1], int(parts[2])\n            # 解析当前值，只有 NULL 时才允许\n            if resolve(name) is not None:\n                continue\n            # 执行 SET\n            if name in cell:\n                typ, data = cell[name]\n                if typ == 'ref':\n                    ref_count[data] -= 1\n            cell[name] = ('value', val)\n\n        elif cmd == \"CLEAR\":\n            name = parts[1]\n            if name not in cell:\n                continue\n            typ, data = cell[name]\n            if typ == 'ref':\n                ref_count[data] -= 1\n            del cell[name]\n\n        elif cmd == \"GET\":\n            name = parts[1]\n            val = resolve(name)\n            if val is None:\n                results.append(\"NULL\")\n            else:\n                results.append(str(val))\n\n        elif cmd == \"COUNT_REFS\":\n            name = parts[1]\n            results.append(str(ref_count.get(name, 0)))\n\n    return results",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 6, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_918449a371dd",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-05T04:58:32.144104+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "1cb1d5b75187bb9012c1c70716e79602e49fa1393354a5806d84c810bf63d044",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵\n\n公开示例：\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"GET B\",\"UNLINK B\",\"SET A 20\",\"GET B\"]}；输出：[\"10\",\"10\"]。\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"COPY C A\",\"SET A 20\",\"GET B\",\"GET C\"]}；输出：[\"20\",\"10\"]。\n\n函数签名：\ndef solution(operations: list[str]) -> list[str]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "db4bcb1b-4b24-4f68-9b5b-98fc836e7e63",
+        "model": "deepseek-v4-flash",
+        "created": 1783227519,
+        "created_at": 1783227870,
+        "usage": {
+          "completion_tokens": 28058,
+          "completion_tokens_details": {
+            "reasoning_tokens": 26402
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 127,
+          "prompt_tokens": 1535,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "total_tokens": 29593
+        }
+      },
+      "raw_response": "```python\nfrom collections import defaultdict\n\ndef solution(operations: list[str]) -> list[str]:\n    state = {}      # name -> 'val' or 'ref'\n    value = {}      # name -> int (if state=='val')\n    ref = {}        # name -> target (if state=='ref')\n    refs_to = defaultdict(set)   # target -> set of names directly referencing it\n\n    def resolve(name: str) -> int | None:\n        \"\"\"返回 name 解析到的整数值，如果为 NULL 则返回 None。\"\"\"\n        cur = name\n        while cur in state:\n            if state[cur] == 'val':\n                return value[cur]\n            cur = ref[cur]\n        return None\n\n    def would_form_cycle(source: str, target: str) -> bool:\n        \"\"\"假设 source 已被设为引用态并指向 target，检测是否会产生环。\"\"\"\n        cur = target\n        while cur in state:\n            if cur == source:\n                return True\n            if state[cur] == 'val':\n                return False\n            cur = ref[cur]\n        return False\n\n    result: list[str] = []\n\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n\n        if cmd == 'SET':\n            name = parts[1]\n            val = int(parts[2])\n            # 解除旧引用（如果存在）\n            if name in state and state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            # 设为值态\n            state[name] = 'val'\n            value[name] = val\n            # 清理可能的旧引用信息\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'LINK':\n            name = parts[1]\n            target = parts[2]\n            # 备份旧状态\n            old_state = state.get(name)\n            old_val = value.get(name)\n            old_ref = ref.get(name)\n            # 临时设为引用态\n            state[name] = 'ref'\n            ref[name] = target\n            if name in value:\n                del value[name]\n            # 环检测\n            if would_form_cycle(name, target):\n                # 恢复原状态\n                if old_state is None:\n                    del state[name]\n                    if name in ref:\n                        del ref[name]\n                else:\n                    state[name] = old_state\n                    if old_state == 'val':\n                        value[name] = old_val\n                        if name in ref:\n                            del ref[name]\n                    else:  # old_state == 'ref'\n                        ref[name] = old_ref\n                        if name in value:\n                            del value[name]\n                continue\n            # 检测通过，更新反向引用\n            if old_state == 'ref':\n                refs_to[old_ref].discard(name)\n            refs_to[target].add(name)\n            # 临时状态即为最终状态，保持不变\n\n        elif cmd == 'UNLINK':\n            name = parts[1]\n            if name not in state or state[name] != 'ref':\n                continue\n            cur_val = resolve(name)\n            if cur_val is None:          # 解析为 NULL\n                continue\n            # 解除引用\n            cur_target = ref[name]\n            refs_to[cur_target].discard(name)\n            # 冻结为值态\n            state[name] = 'val'\n            value[name] = cur_val\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'COPY':\n            name = parts[1]\n            target = parts[2]\n            cur_val = resolve(target)\n            if cur_val is None:          # 目标为 NULL\n                continue\n            # 覆盖 name 的旧状态\n            if name in state and state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            state[name] = 'val'\n            value[name] = cur_val\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'SWAP':\n            name1 = parts[1]\n            name2 = parts[2]\n            if name1 not in state or name2 not in state:\n                continue\n            # 备份两个单元的完整状态\n            s1 = state[name1]\n            v1 = value.get(name1)\n            r1 = ref.get(name1)\n            s2 = state[name2]\n            v2 = value.get(name2)\n            r2 = ref.get(name2)\n\n            # 临时交换\n            state[name1] = s2\n            state[name2] = s1\n            if s2 == 'val':\n                value[name1] = v2\n                if name1 in ref:\n                    del ref[name1]\n            else:\n                ref[name1] = r2\n                if name1 in value:\n                    del value[name1]\n            if s1 == 'val':\n                value[name2] = v1\n                if name2 in ref:\n                    del ref[name2]\n            else:\n                ref[name2] = r1\n                if name2 in value:\n                    del value[name2]\n\n            # 环检测\n            ok = True\n            if s2 == 'ref' and would_form_cycle(name1, r2):\n                ok = False\n            if ok and s1 == 'ref' and would_form_cycle(name2, r1):\n                ok = False\n\n            if not ok:\n                # 恢复原状态\n                state[name1] = s1\n                state[name2] = s2\n                if s1 == 'val':\n                    value[name1] = v1\n                    if name1 in ref:\n                        del ref[name1]\n                else:\n                    ref[name1] = r1\n                    if name1 in value:\n                        del value[name1]\n                if s2 == 'val':\n                    value[name2] = v2\n                    if name2 in ref:\n                        del ref[name2]\n                else:\n                    ref[name2] = r2\n                    if name2 in value:\n                        del value[name2]\n                continue\n\n            # 交换成功，更新反向引用\n            if s1 == 'ref':\n                refs_to[r1].discard(name1)\n            if s2 == 'ref':\n                refs_to[r2].discard(name2)\n            if s2 == 'ref':\n                refs_to[r2].add(name1)\n            if s1 == 'ref':\n                refs_to[r1].add(name2)\n            # 临时交换后的状态即为最终状态\n\n        elif cmd == 'SET_IF_NULL':\n            name = parts[1]\n            val = int(parts[2])\n            if resolve(name) is not None:   # 非 NULL\n                continue\n            # 同 SET\n            if name in state and state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            state[name] = 'val'\n            value[name] = val\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'CLEAR':\n            name = parts[1]\n            if name not in state:\n                continue\n            # 如果是引用态，从目标的反向引用中移除自己\n            if state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            # 删除自身\n            del state[name]\n            if name in value:\n                del value[name]\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'GET':\n            name = parts[1]\n            cur_val = resolve(name)\n            if cur_val is None:\n                result.append(\"NULL\")\n            else:\n                result.append(str(cur_val))\n\n        elif cmd == 'COUNT_REFS':\n            name = parts[1]\n            cnt = len(refs_to.get(name, set()))\n            result.append(str(cnt))\n\n    return result\n```",
+      "extracted_code": "def solution(operations: list[str]) -> list[str]:\n    state = {}      # name -> 'val' or 'ref'\n    value = {}      # name -> int (if state=='val')\n    ref = {}        # name -> target (if state=='ref')\n    refs_to = defaultdict(set)   # target -> set of names directly referencing it\n\n    def resolve(name: str) -> int | None:\n        \"\"\"返回 name 解析到的整数值，如果为 NULL 则返回 None。\"\"\"\n        cur = name\n        while cur in state:\n            if state[cur] == 'val':\n                return value[cur]\n            cur = ref[cur]\n        return None\n\n    def would_form_cycle(source: str, target: str) -> bool:\n        \"\"\"假设 source 已被设为引用态并指向 target，检测是否会产生环。\"\"\"\n        cur = target\n        while cur in state:\n            if cur == source:\n                return True\n            if state[cur] == 'val':\n                return False\n            cur = ref[cur]\n        return False\n\n    result: list[str] = []\n\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n\n        if cmd == 'SET':\n            name = parts[1]\n            val = int(parts[2])\n            # 解除旧引用（如果存在）\n            if name in state and state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            # 设为值态\n            state[name] = 'val'\n            value[name] = val\n            # 清理可能的旧引用信息\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'LINK':\n            name = parts[1]\n            target = parts[2]\n            # 备份旧状态\n            old_state = state.get(name)\n            old_val = value.get(name)\n            old_ref = ref.get(name)\n            # 临时设为引用态\n            state[name] = 'ref'\n            ref[name] = target\n            if name in value:\n                del value[name]\n            # 环检测\n            if would_form_cycle(name, target):\n                # 恢复原状态\n                if old_state is None:\n                    del state[name]\n                    if name in ref:\n                        del ref[name]\n                else:\n                    state[name] = old_state\n                    if old_state == 'val':\n                        value[name] = old_val\n                        if name in ref:\n                            del ref[name]\n                    else:  # old_state == 'ref'\n                        ref[name] = old_ref\n                        if name in value:\n                            del value[name]\n                continue\n            # 检测通过，更新反向引用\n            if old_state == 'ref':\n                refs_to[old_ref].discard(name)\n            refs_to[target].add(name)\n            # 临时状态即为最终状态，保持不变\n\n        elif cmd == 'UNLINK':\n            name = parts[1]\n            if name not in state or state[name] != 'ref':\n                continue\n            cur_val = resolve(name)\n            if cur_val is None:          # 解析为 NULL\n                continue\n            # 解除引用\n            cur_target = ref[name]\n            refs_to[cur_target].discard(name)\n            # 冻结为值态\n            state[name] = 'val'\n            value[name] = cur_val\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'COPY':\n            name = parts[1]\n            target = parts[2]\n            cur_val = resolve(target)\n            if cur_val is None:          # 目标为 NULL\n                continue\n            # 覆盖 name 的旧状态\n            if name in state and state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            state[name] = 'val'\n            value[name] = cur_val\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'SWAP':\n            name1 = parts[1]\n            name2 = parts[2]\n            if name1 not in state or name2 not in state:\n                continue\n            # 备份两个单元的完整状态\n            s1 = state[name1]\n            v1 = value.get(name1)\n            r1 = ref.get(name1)\n            s2 = state[name2]\n            v2 = value.get(name2)\n            r2 = ref.get(name2)\n\n            # 临时交换\n            state[name1] = s2\n            state[name2] = s1\n            if s2 == 'val':\n                value[name1] = v2\n                if name1 in ref:\n                    del ref[name1]\n            else:\n                ref[name1] = r2\n                if name1 in value:\n                    del value[name1]\n            if s1 == 'val':\n                value[name2] = v1\n                if name2 in ref:\n                    del ref[name2]\n            else:\n                ref[name2] = r1\n                if name2 in value:\n                    del value[name2]\n\n            # 环检测\n            ok = True\n            if s2 == 'ref' and would_form_cycle(name1, r2):\n                ok = False\n            if ok and s1 == 'ref' and would_form_cycle(name2, r1):\n                ok = False\n\n            if not ok:\n                # 恢复原状态\n                state[name1] = s1\n                state[name2] = s2\n                if s1 == 'val':\n                    value[name1] = v1\n                    if name1 in ref:\n                        del ref[name1]\n                else:\n                    ref[name1] = r1\n                    if name1 in value:\n                        del value[name1]\n                if s2 == 'val':\n                    value[name2] = v2\n                    if name2 in ref:\n                        del ref[name2]\n                else:\n                    ref[name2] = r2\n                    if name2 in value:\n                        del value[name2]\n                continue\n\n            # 交换成功，更新反向引用\n            if s1 == 'ref':\n                refs_to[r1].discard(name1)\n            if s2 == 'ref':\n                refs_to[r2].discard(name2)\n            if s2 == 'ref':\n                refs_to[r2].add(name1)\n            if s1 == 'ref':\n                refs_to[r1].add(name2)\n            # 临时交换后的状态即为最终状态\n\n        elif cmd == 'SET_IF_NULL':\n            name = parts[1]\n            val = int(parts[2])\n            if resolve(name) is not None:   # 非 NULL\n                continue\n            # 同 SET\n            if name in state and state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            state[name] = 'val'\n            value[name] = val\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'CLEAR':\n            name = parts[1]\n            if name not in state:\n                continue\n            # 如果是引用态，从目标的反向引用中移除自己\n            if state[name] == 'ref':\n                refs_to[ref[name]].discard(name)\n            # 删除自身\n            del state[name]\n            if name in value:\n                del value[name]\n            if name in ref:\n                del ref[name]\n\n        elif cmd == 'GET':\n            name = parts[1]\n            cur_val = resolve(name)\n            if cur_val is None:\n                result.append(\"NULL\")\n            else:\n                result.append(str(cur_val))\n\n        elif cmd == 'COUNT_REFS':\n            name = parts[1]\n            cnt = len(refs_to.get(name, set()))\n            result.append(str(cnt))\n\n    return result",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'defaultdict' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 5, in solution\nNameError: name 'defaultdict' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_6282c8d890d2",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-05T01:41:28.542981+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "1cb1d5b75187bb9012c1c70716e79602e49fa1393354a5806d84c810bf63d044",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵\n\n公开示例：\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"GET B\",\"UNLINK B\",\"SET A 20\",\"GET B\"]}；输出：[\"10\",\"10\"]。\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"COPY C A\",\"SET A 20\",\"GET B\",\"GET C\"]}；输出：[\"20\",\"10\"]。\n\n函数签名：\ndef solution(operations: list[str]) -> list[str]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "e9cf29c2-99ef-4564-b602-5264b0388e28",
+        "model": "deepseek-v4-flash",
+        "created": 1783215695,
+        "created_at": 1783215967,
+        "usage": {
+          "completion_tokens": 26484,
+          "completion_tokens_details": {
+            "reasoning_tokens": 23957
+          },
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 127,
+          "prompt_tokens": 1535,
+          "prompt_tokens_details": {
+            "cached_tokens": 1408
+          },
+          "total_tokens": 28019
+        }
+      },
+      "raw_response": "```python\nclass LCTNode:\n    __slots__ = ('left', 'right', 'parent', 'rev', 'name')\n    def __init__(self, name: str):\n        self.left = None\n        self.right = None\n        self.parent = None\n        self.rev = False\n        self.name = name\n\n\ndef is_root(x: LCTNode) -> bool:\n    return x.parent is None or (x.parent.left is not x and x.parent.right is not x)\n\n\ndef push(x: LCTNode) -> None:\n    if x.rev:\n        x.rev = False\n        x.left, x.right = x.right, x.left\n        if x.left:\n            x.left.rev ^= True\n        if x.right:\n            x.right.rev ^= True\n\n\ndef rotate(x: LCTNode) -> None:\n    y = x.parent\n    z = y.parent\n    if z and not is_root(y):\n        if z.left is y:\n            z.left = x\n        else:\n            z.right = x\n    x.parent = z\n    if y.left is x:\n        y.left = x.right\n        if x.right:\n            x.right.parent = y\n        x.right = y\n        y.parent = x\n    else:\n        y.right = x.left\n        if x.left:\n            x.left.parent = y\n        x.left = y\n        y.parent = x\n\n\ndef splay(x: LCTNode) -> None:\n    stack = []\n    y = x\n    stack.append(y)\n    while not is_root(y):\n        y = y.parent\n        stack.append(y)\n    while stack:\n        push(stack.pop())\n    while not is_root(x):\n        y = x.parent\n        z = y.parent\n        if not is_root(y):\n            if (y.left is x) == (z.left is y):\n                rotate(y)\n            else:\n                rotate(x)\n        rotate(x)\n\n\ndef access(x: LCTNode) -> None:\n    last = None\n    y = x\n    while y:\n        splay(y)\n        y.right = last\n        last = y\n        y = y.parent\n    splay(x)\n\n\ndef makeroot(x: LCTNode) -> None:\n    access(x)\n    x.rev ^= True\n\n\ndef findroot(x: LCTNode) -> LCTNode:\n    access(x)\n    while x.left:\n        x = x.left\n        push(x)\n    splay(x)\n    return x\n\n\ndef link(x: LCTNode, y: LCTNode) -> bool:\n    makeroot(x)\n    if findroot(y) is not x:\n        x.parent = y\n        return True\n    return False\n\n\ndef cut(x: LCTNode, y: LCTNode) -> bool:\n    makeroot(x)\n    access(y)\n    splay(y)\n    if y.left is x and x.right is None:\n        y.left = None\n        x.parent = None\n        return True\n    return False\n\n\ndef solution(operations: list[str]) -> list[str]:\n    # per‑cell data\n    state = {}          # 'none' / 'value' / 'ref'\n    value = {}          # int if state == 'value'\n    target = {}         # str if state == 'ref'\n    ref_cnt = {}        # int: how many cells directly point to this name\n    nodes = {}          # name -> LCTNode\n\n    def ensure_node(name: str) -> LCTNode:\n        if name not in nodes:\n            nodes[name] = LCTNode(name)\n            state[name] = 'none'\n        return nodes[name]\n\n    def resolve(name: str) -> str:\n        # returns integer string or \"NULL\"\n        if name not in nodes:\n            return \"NULL\"\n        root = findroot(nodes[name])\n        if state[root.name] == 'value':\n            return str(value[root.name])\n        else:\n            return \"NULL\"\n\n    ans = []\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        if cmd == 'SET':\n            name = parts[1]\n            val = int(parts[2])\n            ensure_node(name)\n            # if currently ref, cut old edge\n            if state[name] == 'ref':\n                old_tgt = target[name]\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            elif state[name] == 'none':\n                pass\n            # set to value\n            state[name] = 'value'\n            value[name] = val\n            if name in target:\n                del target[name]\n\n        elif cmd == 'LINK':\n            name = parts[1]\n            tgt = parts[2]\n            ensure_node(name)\n            ensure_node(tgt)\n            old_state = state[name]\n            old_tgt = target.get(name) if old_state == 'ref' else None\n            # cut old edge if present\n            if old_state == 'ref':\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            # try to link name -> tgt\n            if not link(nodes[name], nodes[tgt]):\n                # failed, rollback\n                if old_state == 'ref':\n                    # re‑link old edge\n                    link(nodes[name], nodes[old_tgt])\n                    ref_cnt[old_tgt] += 1\n                # else: name was value or none, do nothing\n            else:\n                # success\n                state[name] = 'ref'\n                target[name] = tgt\n                ref_cnt[tgt] = ref_cnt.get(tgt, 0) + 1\n\n        elif cmd == 'UNLINK':\n            name = parts[1]\n            if name not in nodes or state[name] != 'ref':\n                continue\n            # resolve current value\n            res = resolve(name)\n            if res == \"NULL\":\n                # operation fails\n                continue\n            frozen_val = int(res)\n            tgt = target[name]\n            cut(nodes[name], nodes[tgt])\n            ref_cnt[tgt] -= 1\n            state[name] = 'value'\n            value[name] = frozen_val\n            del target[name]\n\n        elif cmd == 'COPY':\n            name = parts[1]\n            tgt = parts[2]\n            ensure_node(tgt)\n            res = resolve(tgt)\n            if res == \"NULL\":\n                continue\n            copy_val = int(res)\n            # overwrite name\n            ensure_node(name)\n            if state[name] == 'ref':\n                old_tgt = target[name]\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            state[name] = 'value'\n            value[name] = copy_val\n            if name in target:\n                del target[name]\n\n        elif cmd == 'SWAP':\n            name1 = parts[1]\n            name2 = parts[2]\n            if name1 == name2:\n                continue\n            # both must exist (state != 'none')\n            if name1 not in nodes or name2 not in nodes:\n                continue\n            if state[name1] == 'none' or state[name2] == 'none':\n                continue\n            # backup\n            old_state1 = state[name1]\n            old_state2 = state[name2]\n            if old_state1 == 'value':\n                old_val1 = value[name1]\n            else:\n                old_val1 = target[name1]\n            if old_state2 == 'value':\n                old_val2 = value[name2]\n            else:\n                old_val2 = target[name2]\n\n            # cut old edges\n            cut1 = cut2 = False\n            if old_state1 == 'ref':\n                cut(nodes[name1], nodes[old_val1])\n                ref_cnt[old_val1] -= 1\n                cut1 = True\n            if old_state2 == 'ref':\n                cut(nodes[name2], nodes[old_val2])\n                ref_cnt[old_val2] -= 1\n                cut2 = True\n\n            # compute new targets\n            new_state1 = old_state2\n            new_state2 = old_state1\n            new_val1 = old_val2  # if new_state1 == 'ref' else None\n            new_val2 = old_val1\n\n            link1_ok = link2_ok = False\n            # try link1\n            if new_state1 == 'ref':\n                link1_ok = link(nodes[name1], nodes[new_val1])\n                if not link1_ok:\n                    # rollback all\n                    if cut1:\n                        link(nodes[name1], nodes[old_val1])\n                        ref_cnt[old_val1] += 1\n                    if cut2:\n                        link(nodes[name2], nodes[old_val2])\n                        ref_cnt[old_val2] += 1\n                    continue\n            # try link2\n            if new_state2 == 'ref':\n                link2_ok = link(nodes[name2], nodes[new_val2])\n                if not link2_ok:\n                    # rollback link1 if was made\n                    if link1_ok:\n                        cut(nodes[name1], nodes[new_val1])\n                    # revert cuts\n                    if cut1:\n                        link(nodes[name1], nodes[old_val1])\n                        ref_cnt[old_val1] += 1\n                    if cut2:\n                        link(nodes[name2], nodes[old_val2])\n                        ref_cnt[old_val2] += 1\n                    continue\n\n            # all good – update state\n            if new_state1 == 'ref':\n                ref_cnt[new_val1] = ref_cnt.get(new_val1, 0) + 1\n                state[name1] = 'ref'\n                target[name1] = new_val1\n                if name1 in value:\n                    del value[name1]\n            else:\n                state[name1] = 'value'\n                value[name1] = new_val1\n                if name1 in target:\n                    del target[name1]\n\n            if new_state2 == 'ref':\n                ref_cnt[new_val2] = ref_cnt.get(new_val2, 0) + 1\n                state[name2] = 'ref'\n                target[name2] = new_val2\n                if name2 in value:\n                    del value[name2]\n            else:\n                state[name2] = 'value'\n                value[name2] = new_val2\n                if name2 in target:\n                    del target[name2]\n\n        elif cmd == 'SET_IF_NULL':\n            name = parts[1]\n            val = int(parts[2])\n            if name in nodes and state[name] != 'none':\n                res = resolve(name)\n                if res != \"NULL\":\n                    continue\n            # behave like SET\n            # same code as SET\n            ensure_node(name)\n            if state[name] == 'ref':\n                old_tgt = target[name]\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            state[name] = 'value'\n            value[name] = val\n            if name in target:\n                del target[name]\n\n        elif cmd == 'CLEAR':\n            name = parts[1]\n            if name not in nodes:\n                continue\n            if state[name] == 'ref':\n                tgt = target[name]\n                cut(nodes[name], nodes[tgt])\n                ref_cnt[tgt] -= 1\n            state[name] = 'none'\n            if name in value:\n                del value[name]\n            if name in target:\n                del target[name]\n\n        elif cmd == 'GET':\n            name = parts[1]\n            ans.append(resolve(name))\n\n        elif cmd == 'COUNT_REFS':\n            name = parts[1]\n            ans.append(str(ref_cnt.get(name, 0)))\n\n    return ans\n```",
+      "extracted_code": "def solution(operations: list[str]) -> list[str]:\n    # per‑cell data\n    state = {}          # 'none' / 'value' / 'ref'\n    value = {}          # int if state == 'value'\n    target = {}         # str if state == 'ref'\n    ref_cnt = {}        # int: how many cells directly point to this name\n    nodes = {}          # name -> LCTNode\n\n    def ensure_node(name: str) -> LCTNode:\n        if name not in nodes:\n            nodes[name] = LCTNode(name)\n            state[name] = 'none'\n        return nodes[name]\n\n    def resolve(name: str) -> str:\n        # returns integer string or \"NULL\"\n        if name not in nodes:\n            return \"NULL\"\n        root = findroot(nodes[name])\n        if state[root.name] == 'value':\n            return str(value[root.name])\n        else:\n            return \"NULL\"\n\n    ans = []\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        if cmd == 'SET':\n            name = parts[1]\n            val = int(parts[2])\n            ensure_node(name)\n            # if currently ref, cut old edge\n            if state[name] == 'ref':\n                old_tgt = target[name]\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            elif state[name] == 'none':\n                pass\n            # set to value\n            state[name] = 'value'\n            value[name] = val\n            if name in target:\n                del target[name]\n\n        elif cmd == 'LINK':\n            name = parts[1]\n            tgt = parts[2]\n            ensure_node(name)\n            ensure_node(tgt)\n            old_state = state[name]\n            old_tgt = target.get(name) if old_state == 'ref' else None\n            # cut old edge if present\n            if old_state == 'ref':\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            # try to link name -> tgt\n            if not link(nodes[name], nodes[tgt]):\n                # failed, rollback\n                if old_state == 'ref':\n                    # re‑link old edge\n                    link(nodes[name], nodes[old_tgt])\n                    ref_cnt[old_tgt] += 1\n                # else: name was value or none, do nothing\n            else:\n                # success\n                state[name] = 'ref'\n                target[name] = tgt\n                ref_cnt[tgt] = ref_cnt.get(tgt, 0) + 1\n\n        elif cmd == 'UNLINK':\n            name = parts[1]\n            if name not in nodes or state[name] != 'ref':\n                continue\n            # resolve current value\n            res = resolve(name)\n            if res == \"NULL\":\n                # operation fails\n                continue\n            frozen_val = int(res)\n            tgt = target[name]\n            cut(nodes[name], nodes[tgt])\n            ref_cnt[tgt] -= 1\n            state[name] = 'value'\n            value[name] = frozen_val\n            del target[name]\n\n        elif cmd == 'COPY':\n            name = parts[1]\n            tgt = parts[2]\n            ensure_node(tgt)\n            res = resolve(tgt)\n            if res == \"NULL\":\n                continue\n            copy_val = int(res)\n            # overwrite name\n            ensure_node(name)\n            if state[name] == 'ref':\n                old_tgt = target[name]\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            state[name] = 'value'\n            value[name] = copy_val\n            if name in target:\n                del target[name]\n\n        elif cmd == 'SWAP':\n            name1 = parts[1]\n            name2 = parts[2]\n            if name1 == name2:\n                continue\n            # both must exist (state != 'none')\n            if name1 not in nodes or name2 not in nodes:\n                continue\n            if state[name1] == 'none' or state[name2] == 'none':\n                continue\n            # backup\n            old_state1 = state[name1]\n            old_state2 = state[name2]\n            if old_state1 == 'value':\n                old_val1 = value[name1]\n            else:\n                old_val1 = target[name1]\n            if old_state2 == 'value':\n                old_val2 = value[name2]\n            else:\n                old_val2 = target[name2]\n\n            # cut old edges\n            cut1 = cut2 = False\n            if old_state1 == 'ref':\n                cut(nodes[name1], nodes[old_val1])\n                ref_cnt[old_val1] -= 1\n                cut1 = True\n            if old_state2 == 'ref':\n                cut(nodes[name2], nodes[old_val2])\n                ref_cnt[old_val2] -= 1\n                cut2 = True\n\n            # compute new targets\n            new_state1 = old_state2\n            new_state2 = old_state1\n            new_val1 = old_val2  # if new_state1 == 'ref' else None\n            new_val2 = old_val1\n\n            link1_ok = link2_ok = False\n            # try link1\n            if new_state1 == 'ref':\n                link1_ok = link(nodes[name1], nodes[new_val1])\n                if not link1_ok:\n                    # rollback all\n                    if cut1:\n                        link(nodes[name1], nodes[old_val1])\n                        ref_cnt[old_val1] += 1\n                    if cut2:\n                        link(nodes[name2], nodes[old_val2])\n                        ref_cnt[old_val2] += 1\n                    continue\n            # try link2\n            if new_state2 == 'ref':\n                link2_ok = link(nodes[name2], nodes[new_val2])\n                if not link2_ok:\n                    # rollback link1 if was made\n                    if link1_ok:\n                        cut(nodes[name1], nodes[new_val1])\n                    # revert cuts\n                    if cut1:\n                        link(nodes[name1], nodes[old_val1])\n                        ref_cnt[old_val1] += 1\n                    if cut2:\n                        link(nodes[name2], nodes[old_val2])\n                        ref_cnt[old_val2] += 1\n                    continue\n\n            # all good – update state\n            if new_state1 == 'ref':\n                ref_cnt[new_val1] = ref_cnt.get(new_val1, 0) + 1\n                state[name1] = 'ref'\n                target[name1] = new_val1\n                if name1 in value:\n                    del value[name1]\n            else:\n                state[name1] = 'value'\n                value[name1] = new_val1\n                if name1 in target:\n                    del target[name1]\n\n            if new_state2 == 'ref':\n                ref_cnt[new_val2] = ref_cnt.get(new_val2, 0) + 1\n                state[name2] = 'ref'\n                target[name2] = new_val2\n                if name2 in value:\n                    del value[name2]\n            else:\n                state[name2] = 'value'\n                value[name2] = new_val2\n                if name2 in target:\n                    del target[name2]\n\n        elif cmd == 'SET_IF_NULL':\n            name = parts[1]\n            val = int(parts[2])\n            if name in nodes and state[name] != 'none':\n                res = resolve(name)\n                if res != \"NULL\":\n                    continue\n            # behave like SET\n            # same code as SET\n            ensure_node(name)\n            if state[name] == 'ref':\n                old_tgt = target[name]\n                cut(nodes[name], nodes[old_tgt])\n                ref_cnt[old_tgt] -= 1\n            state[name] = 'value'\n            value[name] = val\n            if name in target:\n                del target[name]\n\n        elif cmd == 'CLEAR':\n            name = parts[1]\n            if name not in nodes:\n                continue\n            if state[name] == 'ref':\n                tgt = target[name]\n                cut(nodes[name], nodes[tgt])\n                ref_cnt[tgt] -= 1\n            state[name] = 'none'\n            if name in value:\n                del value[name]\n            if name in target:\n                del target[name]\n\n        elif cmd == 'GET':\n            name = parts[1]\n            ans.append(resolve(name))\n\n        elif cmd == 'COUNT_REFS':\n            name = parts[1]\n            ans.append(str(ref_cnt.get(name, 0)))\n\n    return ans",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'LCTNode' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 9, in solution\nNameError: name 'LCTNode' is not defined\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_beb686858d62",
+      "model": "qwen3.5-ocr",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-04T12:27:27.514294+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "1cb1d5b75187bb9012c1c70716e79602e49fa1393354a5806d84c810bf63d044",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵\n\n公开示例：\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"GET B\",\"UNLINK B\",\"SET A 20\",\"GET B\"]}；输出：[\"10\",\"10\"]。\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"COPY C A\",\"SET A 20\",\"GET B\",\"GET C\"]}；输出：[\"20\",\"10\"]。\n\n函数签名：\ndef solution(operations: list[str]) -> list[str]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.5-ocr",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-5275f3c8-9c79-9803-955a-5788deb9f1ed",
+        "model": "qwen3.5-ocr",
+        "created": 1783168053,
+        "created_at": 1783168049,
+        "usage": {
+          "completion_tokens": 689,
+          "completion_tokens_details": {
+            "text_tokens": 689
+          },
+          "prompt_tokens": 1628,
+          "prompt_tokens_details": {
+            "text_tokens": 1628
+          },
+          "total_tokens": 2317
+        }
+      },
+      "raw_response": "```python\nfrom __future__ import annotations\n\nfrom typing import List\n\n# 导入模块\nimport json\n\n# 定义一个辅助函数\ndef get_result(\n    operations: List[\n        {\n            \"text\": \"SET name value\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"value\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"LINK name target\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"target\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"UNLINK name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"COPY name target\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"target\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"SWAP name1 name2\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                },\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"SET_IF_NULL name value\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"value\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"CLEAR name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"GET name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"COUNT_REFS name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        }\n    ]\n}\n```",
+      "extracted_code": "from __future__ import annotations\n\nfrom typing import List\n\n# 导入模块\nimport json\n\n# 定义一个辅助函数\ndef get_result(\n    operations: List[\n        {\n            \"text\": \"SET name value\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"value\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"LINK name target\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"target\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"UNLINK name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"COPY name target\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"target\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"SWAP name1 name2\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                },\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"SET_IF_NULL name value\",\n            \"args\": [\n                {\n                    \"name\": \"\",\n                    \"args\": [\n                        {\n                            \"text\": \"name\",\n                            \"pos_list\": [{\"rotate_rect\": [100, 100]}]\n                },\n                {\n                    \"text\": \"value\",\n                    \"pos_list\": [{\"rotate_rect\": [100, 150]}]\n                }\n            }\n        },\n        {\n            \"text\": \"CLEAR name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"GET name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        },\n        {\n            \"text\": \"COUNT_REFS name\",\n            \"args\": [\n                {\n                    \"name\": \"\"\n                }\n            }\n        }\n    ]\n}",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "execution",
+          "error": "Python 版本不兼容或参考答案语法错误：当前运行环境 Python 3.12.13，请检查是否使用了不兼容语法。closing parenthesis '}' does not match opening parenthesis '[' on line 16",
+          "error_type": "python_version_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "system",
+          "traceback": "",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_7a31b9191c4c",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://api.deepseek.com",
+      "created_at": "2026-07-04T11:41:53.158098+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "1cb1d5b75187bb9012c1c70716e79602e49fa1393354a5806d84c810bf63d044",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵\n\n公开示例：\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"GET B\",\"UNLINK B\",\"SET A 20\",\"GET B\"]}；输出：[\"10\",\"10\"]。\n输入：{\"operations\":[\"SET A 10\",\"LINK B A\",\"COPY C A\",\"SET A 20\",\"GET B\",\"GET C\"]}；输出：[\"20\",\"10\"]。\n\n函数签名：\ndef solution(operations: list[str]) -> list[str]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "bfcbfe12-fba7-48fe-8b7a-1074781b2b1a",
+        "model": "deepseek-v4-flash",
+        "created": 1783165319,
+        "created_at": 1783165714,
+        "usage": {
+          "completion_tokens": 36508,
+          "completion_tokens_details": {
+            "reasoning_tokens": 34002
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1535,
+          "prompt_tokens": 1535,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 38043
+        }
+      },
+      "raw_response": "```python\ndef solution(operations: list[str]) -> list[str]:\n    # 收集所有名称，建立映射\n    names_set = set()\n    for op in operations:\n        parts = op.split()\n        if parts[0] == \"SET\":\n            names_set.add(parts[1])\n        elif parts[0] == \"LINK\":\n            names_set.add(parts[1])\n            names_set.add(parts[2])\n        elif parts[0] == \"UNLINK\":\n            names_set.add(parts[1])\n        elif parts[0] == \"COPY\":\n            names_set.add(parts[1])\n            names_set.add(parts[2])\n        elif parts[0] == \"SWAP\":\n            names_set.add(parts[1])\n            names_set.add(parts[2])\n        elif parts[0] == \"SET_IF_NULL\":\n            names_set.add(parts[1])\n        elif parts[0] == \"CLEAR\":\n            names_set.add(parts[1])\n        elif parts[0] == \"GET\":\n            names_set.add(parts[1])\n        elif parts[0] == \"COUNT_REFS\":\n            names_set.add(parts[1])\n    names = sorted(names_set)\n    n = len(names)\n    name_to_id = {name: i+1 for i, name in enumerate(names)}\n    \n    # 状态数组 (1-indexed)\n    typ = [0] * (n+1)       # 0:null, 1:value, 2:ref\n    val = [0] * (n+1)\n    tgt = [0] * (n+1)\n    refcnt = [0] * (n+1)\n    \n    # LCT 数组\n    ch0 = [0] * (n+1)\n    ch1 = [0] * (n+1)\n    fa = [0] * (n+1)\n    rev = [0] * (n+1)\n    \n    # ---------- LCT 函数 ----------\n    def is_root(x):\n        f = fa[x]\n        return f == 0 or (ch0[f] != x and ch1[f] != x)\n    \n    def push(x):\n        if rev[x]:\n            rev[x] = 0\n            ch0[x], ch1[x] = ch1[x], ch0[x]\n            if ch0[x]:\n                rev[ch0[x]] ^= 1\n            if ch1[x]:\n                rev[ch1[x]] ^= 1\n    \n    def rotate(x):\n        y = fa[x]\n        z = fa[y]\n        if not is_root(y):\n            if ch0[z] == y:\n                ch0[z] = x\n            else:\n                ch1[z] = x\n        if ch0[y] == x:\n            # 右旋\n            ch0[y] = ch1[x]\n            if ch1[x]:\n                fa[ch1[x]] = y\n            ch1[x] = y\n        else:\n            # 左旋\n            ch1[y] = ch0[x]\n            if ch0[x]:\n                fa[ch0[x]] = y\n            ch0[x] = y\n        fa[y] = x\n        fa[x] = z\n    \n    def splay(x):\n        # 下传路径上的标记\n        stk = []\n        y = x\n        stk.append(y)\n        while not is_root(y):\n            y = fa[y]\n            stk.append(y)\n        while stk:\n            push(stk.pop())\n        while not is_root(x):\n            y = fa[x]\n            z = fa[y]\n            if not is_root(y):\n                if (ch0[y] == x) == (ch0[z] == y):\n                    rotate(y)\n                else:\n                    rotate(x)\n            rotate(x)\n    \n    def access(x):\n        last = 0\n        while x:\n            splay(x)\n            ch1[x] = last\n            last = x\n            x = fa[x]\n    \n    def makeroot(x):\n        access(x)\n        splay(x)\n        rev[x] ^= 1\n    \n    def findroot(x):\n        access(x)\n        splay(x)\n        while ch0[x]:\n            push(x)\n            x = ch0[x]\n        splay(x)\n        return x\n    \n    def link(x, y):\n        makeroot(x)\n        if findroot(y) != x:\n            fa[x] = y\n    \n    def cut(x, y):\n        makeroot(x)\n        access(y)\n        splay(y)\n        if ch0[y] == x and ch1[x] == 0:\n            ch0[y] = 0\n            fa[x] = 0\n    \n    # 环检测：是否有边 x->y 会形成环（即 y 可达 x）\n    def would_form_cycle(x, y):\n        if x == y:\n            return True\n        rx = findroot(x)\n        makeroot(x)\n        cyc = (findroot(y) == x)\n        makeroot(rx)\n        return cyc\n    \n    # 解析函数\n    def resolve(name_id):\n        root = findroot(name_id)\n        if typ[root] == 1:\n            return (True, val[root])\n        else:\n            return (False, None)\n    \n    ans = []\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        if cmd == \"SET\":\n            name = parts[1]\n            value = int(parts[2])\n            id_ = name_to_id[name]\n            if typ[id_] == 2:\n                cut(id_, tgt[id_])\n                refcnt[tgt[id_]] -= 1\n            typ[id_] = 1\n            val[id_] = value\n            tgt[id_] = 0\n        elif cmd == \"LINK\":\n            name = parts[1]\n            target = parts[2]\n            id_n = name_to_id[name]\n            id_t = name_to_id[target]\n            # 先检测是否会形成环\n            if would_form_cycle(id_n, id_t):\n                continue\n            # 执行\n            if typ[id_n] == 2:\n                cut(id_n, tgt[id_n])\n                refcnt[tgt[id_n]] -= 1\n            if typ[id_t] == 2:\n                pass  # target 本身的出边不变\n            typ[id_n] = 2\n            tgt[id_n] = id_t\n            link(id_n, id_t)\n            refcnt[id_t] += 1\n        elif cmd == \"UNLINK\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            if typ[id_] != 2:\n                continue\n            ok, v = resolve(id_)\n            if not ok:\n                continue\n            cut(id_, tgt[id_])\n            refcnt[tgt[id_]] -= 1\n            typ[id_] = 1\n            val[id_] = v\n            tgt[id_] = 0\n        elif cmd == \"COPY\":\n            name = parts[1]\n            target = parts[2]\n            id_n = name_to_id[name]\n            id_t = name_to_id[target]\n            ok, v = resolve(id_t)\n            if not ok:\n                continue\n            # 覆盖 name 当前状态\n            if typ[id_n] == 2:\n                cut(id_n, tgt[id_n])\n                refcnt[tgt[id_n]] -= 1\n            typ[id_n] = 1\n            val[id_n] = v\n            tgt[id_n] = 0\n        elif cmd == \"SWAP\":\n            name1 = parts[1]\n            name2 = parts[2]\n            id1 = name_to_id[name1]\n            id2 = name_to_id[name2]\n            if id1 == id2:\n                continue\n            if typ[id1] == 0 or typ[id2] == 0:\n                continue\n            # 保存旧状态\n            old_type1, old_val1, old_tgt1 = typ[id1], val[id1], tgt[id1]\n            old_type2, old_val2, old_tgt2 = typ[id2], val[id2], tgt[id2]\n            # 暂时切断旧边\n            if old_type1 == 2:\n                cut(id1, old_tgt1)\n                refcnt[old_tgt1] -= 1\n            if old_type2 == 2:\n                cut(id2, old_tgt2)\n                refcnt[old_tgt2] -= 1\n            # 连接新边\n            if old_type2 == 2:\n                link(id1, old_tgt2)\n                refcnt[old_tgt2] += 1\n            if old_type1 == 2:\n                link(id2, old_tgt1)\n                refcnt[old_tgt1] += 1\n            # 检测交换后是否会形成环\n            cyclic = False\n            if old_type2 == 2:\n                if would_form_cycle(id1, old_tgt2):\n                    cyclic = True\n            if not cyclic and old_type1 == 2:\n                if would_form_cycle(id2, old_tgt1):\n                    cyclic = True\n            if cyclic:\n                # 撤销\n                if old_type2 == 2:\n                    cut(id1, old_tgt2)\n                    refcnt[old_tgt2] -= 1\n                if old_type1 == 2:\n                    cut(id2, old_tgt1)\n                    refcnt[old_tgt1] -= 1\n                if old_type1 == 2:\n                    link(id1, old_tgt1)\n                    refcnt[old_tgt1] += 1\n                if old_type2 == 2:\n                    link(id2, old_tgt2)\n                    refcnt[old_tgt2] += 1\n                # 状态恢复为原样（其实未改变）\n                continue\n            # 成功，更新状态\n            typ[id1], val[id1], tgt[id1] = old_type2, old_val2, old_tgt2\n            typ[id2], val[id2], tgt[id2] = old_type1, old_val1, old_tgt1\n        elif cmd == \"SET_IF_NULL\":\n            name = parts[1]\n            value = int(parts[2])\n            id_ = name_to_id[name]\n            ok, _ = resolve(id_)\n            if not ok:  # 解析为 NULL\n                # 同 SET\n                if typ[id_] == 2:\n                    cut(id_, tgt[id_])\n                    refcnt[tgt[id_]] -= 1\n                typ[id_] = 1\n                val[id_] = value\n                tgt[id_] = 0\n            # 否则忽略\n        elif cmd == \"CLEAR\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            if typ[id_] == 0:\n                continue\n            if typ[id_] == 2:\n                cut(id_, tgt[id_])\n                refcnt[tgt[id_]] -= 1\n            typ[id_] = 0\n            val[id_] = 0\n            tgt[id_] = 0\n        elif cmd == \"GET\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            ok, v = resolve(id_)\n            if ok:\n                ans.append(str(v))\n            else:\n                ans.append(\"NULL\")\n        elif cmd == \"COUNT_REFS\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            ans.append(str(refcnt[id_]))\n    return ans\n```",
+      "extracted_code": "def solution(operations: list[str]) -> list[str]:\n    # 收集所有名称，建立映射\n    names_set = set()\n    for op in operations:\n        parts = op.split()\n        if parts[0] == \"SET\":\n            names_set.add(parts[1])\n        elif parts[0] == \"LINK\":\n            names_set.add(parts[1])\n            names_set.add(parts[2])\n        elif parts[0] == \"UNLINK\":\n            names_set.add(parts[1])\n        elif parts[0] == \"COPY\":\n            names_set.add(parts[1])\n            names_set.add(parts[2])\n        elif parts[0] == \"SWAP\":\n            names_set.add(parts[1])\n            names_set.add(parts[2])\n        elif parts[0] == \"SET_IF_NULL\":\n            names_set.add(parts[1])\n        elif parts[0] == \"CLEAR\":\n            names_set.add(parts[1])\n        elif parts[0] == \"GET\":\n            names_set.add(parts[1])\n        elif parts[0] == \"COUNT_REFS\":\n            names_set.add(parts[1])\n    names = sorted(names_set)\n    n = len(names)\n    name_to_id = {name: i+1 for i, name in enumerate(names)}\n    \n    # 状态数组 (1-indexed)\n    typ = [0] * (n+1)       # 0:null, 1:value, 2:ref\n    val = [0] * (n+1)\n    tgt = [0] * (n+1)\n    refcnt = [0] * (n+1)\n    \n    # LCT 数组\n    ch0 = [0] * (n+1)\n    ch1 = [0] * (n+1)\n    fa = [0] * (n+1)\n    rev = [0] * (n+1)\n    \n    # ---------- LCT 函数 ----------\n    def is_root(x):\n        f = fa[x]\n        return f == 0 or (ch0[f] != x and ch1[f] != x)\n    \n    def push(x):\n        if rev[x]:\n            rev[x] = 0\n            ch0[x], ch1[x] = ch1[x], ch0[x]\n            if ch0[x]:\n                rev[ch0[x]] ^= 1\n            if ch1[x]:\n                rev[ch1[x]] ^= 1\n    \n    def rotate(x):\n        y = fa[x]\n        z = fa[y]\n        if not is_root(y):\n            if ch0[z] == y:\n                ch0[z] = x\n            else:\n                ch1[z] = x\n        if ch0[y] == x:\n            # 右旋\n            ch0[y] = ch1[x]\n            if ch1[x]:\n                fa[ch1[x]] = y\n            ch1[x] = y\n        else:\n            # 左旋\n            ch1[y] = ch0[x]\n            if ch0[x]:\n                fa[ch0[x]] = y\n            ch0[x] = y\n        fa[y] = x\n        fa[x] = z\n    \n    def splay(x):\n        # 下传路径上的标记\n        stk = []\n        y = x\n        stk.append(y)\n        while not is_root(y):\n            y = fa[y]\n            stk.append(y)\n        while stk:\n            push(stk.pop())\n        while not is_root(x):\n            y = fa[x]\n            z = fa[y]\n            if not is_root(y):\n                if (ch0[y] == x) == (ch0[z] == y):\n                    rotate(y)\n                else:\n                    rotate(x)\n            rotate(x)\n    \n    def access(x):\n        last = 0\n        while x:\n            splay(x)\n            ch1[x] = last\n            last = x\n            x = fa[x]\n    \n    def makeroot(x):\n        access(x)\n        splay(x)\n        rev[x] ^= 1\n    \n    def findroot(x):\n        access(x)\n        splay(x)\n        while ch0[x]:\n            push(x)\n            x = ch0[x]\n        splay(x)\n        return x\n    \n    def link(x, y):\n        makeroot(x)\n        if findroot(y) != x:\n            fa[x] = y\n    \n    def cut(x, y):\n        makeroot(x)\n        access(y)\n        splay(y)\n        if ch0[y] == x and ch1[x] == 0:\n            ch0[y] = 0\n            fa[x] = 0\n    \n    # 环检测：是否有边 x->y 会形成环（即 y 可达 x）\n    def would_form_cycle(x, y):\n        if x == y:\n            return True\n        rx = findroot(x)\n        makeroot(x)\n        cyc = (findroot(y) == x)\n        makeroot(rx)\n        return cyc\n    \n    # 解析函数\n    def resolve(name_id):\n        root = findroot(name_id)\n        if typ[root] == 1:\n            return (True, val[root])\n        else:\n            return (False, None)\n    \n    ans = []\n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        if cmd == \"SET\":\n            name = parts[1]\n            value = int(parts[2])\n            id_ = name_to_id[name]\n            if typ[id_] == 2:\n                cut(id_, tgt[id_])\n                refcnt[tgt[id_]] -= 1\n            typ[id_] = 1\n            val[id_] = value\n            tgt[id_] = 0\n        elif cmd == \"LINK\":\n            name = parts[1]\n            target = parts[2]\n            id_n = name_to_id[name]\n            id_t = name_to_id[target]\n            # 先检测是否会形成环\n            if would_form_cycle(id_n, id_t):\n                continue\n            # 执行\n            if typ[id_n] == 2:\n                cut(id_n, tgt[id_n])\n                refcnt[tgt[id_n]] -= 1\n            if typ[id_t] == 2:\n                pass  # target 本身的出边不变\n            typ[id_n] = 2\n            tgt[id_n] = id_t\n            link(id_n, id_t)\n            refcnt[id_t] += 1\n        elif cmd == \"UNLINK\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            if typ[id_] != 2:\n                continue\n            ok, v = resolve(id_)\n            if not ok:\n                continue\n            cut(id_, tgt[id_])\n            refcnt[tgt[id_]] -= 1\n            typ[id_] = 1\n            val[id_] = v\n            tgt[id_] = 0\n        elif cmd == \"COPY\":\n            name = parts[1]\n            target = parts[2]\n            id_n = name_to_id[name]\n            id_t = name_to_id[target]\n            ok, v = resolve(id_t)\n            if not ok:\n                continue\n            # 覆盖 name 当前状态\n            if typ[id_n] == 2:\n                cut(id_n, tgt[id_n])\n                refcnt[tgt[id_n]] -= 1\n            typ[id_n] = 1\n            val[id_n] = v\n            tgt[id_n] = 0\n        elif cmd == \"SWAP\":\n            name1 = parts[1]\n            name2 = parts[2]\n            id1 = name_to_id[name1]\n            id2 = name_to_id[name2]\n            if id1 == id2:\n                continue\n            if typ[id1] == 0 or typ[id2] == 0:\n                continue\n            # 保存旧状态\n            old_type1, old_val1, old_tgt1 = typ[id1], val[id1], tgt[id1]\n            old_type2, old_val2, old_tgt2 = typ[id2], val[id2], tgt[id2]\n            # 暂时切断旧边\n            if old_type1 == 2:\n                cut(id1, old_tgt1)\n                refcnt[old_tgt1] -= 1\n            if old_type2 == 2:\n                cut(id2, old_tgt2)\n                refcnt[old_tgt2] -= 1\n            # 连接新边\n            if old_type2 == 2:\n                link(id1, old_tgt2)\n                refcnt[old_tgt2] += 1\n            if old_type1 == 2:\n                link(id2, old_tgt1)\n                refcnt[old_tgt1] += 1\n            # 检测交换后是否会形成环\n            cyclic = False\n            if old_type2 == 2:\n                if would_form_cycle(id1, old_tgt2):\n                    cyclic = True\n            if not cyclic and old_type1 == 2:\n                if would_form_cycle(id2, old_tgt1):\n                    cyclic = True\n            if cyclic:\n                # 撤销\n                if old_type2 == 2:\n                    cut(id1, old_tgt2)\n                    refcnt[old_tgt2] -= 1\n                if old_type1 == 2:\n                    cut(id2, old_tgt1)\n                    refcnt[old_tgt1] -= 1\n                if old_type1 == 2:\n                    link(id1, old_tgt1)\n                    refcnt[old_tgt1] += 1\n                if old_type2 == 2:\n                    link(id2, old_tgt2)\n                    refcnt[old_tgt2] += 1\n                # 状态恢复为原样（其实未改变）\n                continue\n            # 成功，更新状态\n            typ[id1], val[id1], tgt[id1] = old_type2, old_val2, old_tgt2\n            typ[id2], val[id2], tgt[id2] = old_type1, old_val1, old_tgt1\n        elif cmd == \"SET_IF_NULL\":\n            name = parts[1]\n            value = int(parts[2])\n            id_ = name_to_id[name]\n            ok, _ = resolve(id_)\n            if not ok:  # 解析为 NULL\n                # 同 SET\n                if typ[id_] == 2:\n                    cut(id_, tgt[id_])\n                    refcnt[tgt[id_]] -= 1\n                typ[id_] = 1\n                val[id_] = value\n                tgt[id_] = 0\n            # 否则忽略\n        elif cmd == \"CLEAR\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            if typ[id_] == 0:\n                continue\n            if typ[id_] == 2:\n                cut(id_, tgt[id_])\n                refcnt[tgt[id_]] -= 1\n            typ[id_] = 0\n            val[id_] = 0\n            tgt[id_] = 0\n        elif cmd == \"GET\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            ok, v = resolve(id_)\n            if ok:\n                ans.append(str(v))\n            else:\n                ans.append(\"NULL\")\n        elif cmd == \"COUNT_REFS\":\n            name = parts[1]\n            id_ = name_to_id[name]\n            ans.append(str(refcnt[id_]))\n    return ans",
+      "test_results": [
+        {
+          "actual": [
+            "10",
+            "10"
+          ],
+          "case_id": "p-0",
+          "expected": [
+            "10",
+            "10"
+          ],
+          "index": 0,
+          "kwargs": {
+            "operations": [
+              "SET A 10",
+              "LINK B A",
+              "GET B",
+              "UNLINK B",
+              "SET A 20",
+              "GET B"
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": [
+            "20",
+            "10"
+          ],
+          "case_id": "p-1",
+          "expected": [
+            "20",
+            "10"
+          ],
+          "index": 1,
+          "kwargs": {
+            "operations": [
+              "SET A 10",
+              "LINK B A",
+              "COPY C A",
+              "SET A 20",
+              "GET B",
+              "GET C"
+            ]
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": [
+            "10",
+            "NULL"
+          ],
+          "case_id": "a-0",
+          "expected": [
+            "NULL",
+            "10"
+          ],
+          "index": 0,
+          "kwargs": {
+            "operations": [
+              "SET A 10",
+              "LINK B C",
+              "SWAP A B",
+              "GET A",
+              "GET B",
+              "LINK C A"
+            ]
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": [
+            "10",
+            "10"
+          ],
+          "case_id": "a-1",
+          "expected": [
+            "10",
+            "10"
+          ],
+          "index": 1,
+          "kwargs": {
+            "operations": [
+              "LINK A B",
+              "SET_IF_NULL A 10",
+              "GET A",
+              "SET B 20",
+              "SET_IF_NULL A 30",
+              "GET A"
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": [
+            "2",
+            "2",
+            "NULL"
+          ],
+          "case_id": "a-2",
+          "expected": [
+            "2",
+            "2",
+            "NULL"
+          ],
+          "index": 2,
+          "kwargs": {
+            "operations": [
+              "SET A 10",
+              "LINK B A",
+              "LINK C A",
+              "COUNT_REFS A",
+              "CLEAR A",
+              "COUNT_REFS A",
+              "GET B"
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": [
+            "10",
+            "10",
+            "10",
+            "10",
+            "0"
+          ],
+          "case_id": "a-3",
+          "expected": [
+            "10",
+            "10",
+            "10",
+            "10",
+            "0"
+          ],
+          "index": 3,
+          "kwargs": {
+            "operations": [
+              "SET A 10",
+              "LINK B A",
+              "COPY C A",
+              "GET B",
+              "GET C",
+              "UNLINK B",
+              "SET A 20",
+              "GET B",
+              "GET C",
+              "COUNT_REFS A"
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": [
+            "100",
+            "NULL",
+            "1"
+          ],
+          "case_id": "a-4",
+          "expected": [
+            "100",
+            "NULL",
+            "1"
+          ],
+          "index": 4,
+          "kwargs": {
+            "operations": [
+              "LINK A B",
+              "LINK B C",
+              "LINK C D",
+              "SET D 100",
+              "GET A",
+              "CLEAR D",
+              "GET A",
+              "COUNT_REFS D"
+            ]
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    }
+  ]
+}

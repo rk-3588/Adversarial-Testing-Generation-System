@@ -1,0 +1,121 @@
+{
+  "id": "split_escaped_fields_state_machine",
+  "title": "转义分号字段拆分",
+  "statement": "实现函数 split_escaped_fields(text)，按严格的单次状态机规则拆分字符串字段。text 只包含 ASCII 字符。未转义的分号 ';' 是字段分隔符，不属于任何字段；反斜杠只会作为转义前缀出现，并且只会转义分号 ';' 或反斜杠本身。遇到转义时，反斜杠不加入字段，被转义的那个字符按普通字符加入当前字段，例如 '\\;' 产生字段内容中的 ';'，'\\\\' 产生字段内容中的单个反斜杠。输入保证不存在悬空反斜杠，也不存在反斜杠转义其他字符的情况。必须保留所有空字段，包括字符串开头的空字段、连续分隔符产生的空字段、以及结尾分隔符产生的结尾空字段。扫描顺序从左到右，结果顺序必须与原字段顺序一致。不要先用占位符替换转义片段再 split，因为占位符可能与原始文本冲突；应按字符状态确定每个分号是否为分隔符。",
+  "input_desc": "text: 待拆分的 ASCII 字符串，满足题面给出的转义合法性约束。",
+  "output_desc": "返回按未转义分号拆分后的字段字符串列表，转义前缀被移除，被转义字符保留为普通字符。",
+  "signature": "def split_escaped_fields(text: str) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "escaped_separator_state",
+    "empty_field_preservation",
+    "placeholder_collision",
+    "backslash_escape_handling"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "leading_trailing_empty",
+    "consecutive_empty",
+    "control_no_escape",
+    "escaped_delimiter_attack",
+    "escaped_backslash",
+    "mixed_empty_and_escape"
+  ],
+  "reference_solution": "def split_escaped_fields(text: str) -> list[str]:\n    bs = chr(92)\n    fields = []\n    current = []\n    i = 0\n    n = len(text)\n    while i < n:\n        ch = text[i]\n        if ch == bs:\n            i += 1\n            current.append(text[i])\n        elif ch == ';':\n            fields.append(''.join(current))\n            current = []\n        else:\n            current.append(ch)\n        i += 1\n    fields.append(''.join(current))\n    return fields\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "text": "a;b;c"
+      },
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "text": ";a;;b;"
+      },
+      "expected": [
+        "",
+        "a",
+        "",
+        "b",
+        ""
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "text": "red;blue;green"
+      },
+      "expected": [
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "text": "red\\;blue;green"
+      },
+      "expected": [
+        "red;blue",
+        "green"
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "text": "a;;x;y;"
+      },
+      "expected": [
+        "a",
+        "",
+        "x",
+        "y",
+        ""
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "text": "a;;x\\\\y;"
+      },
+      "expected": [
+        "a",
+        "",
+        "x\\y",
+        ""
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "text": ";semi\\;;\\\\;end;"
+      },
+      "expected": [
+        "",
+        "semi;",
+        "\\",
+        "end",
+        ""
+      ]
+    }
+  ],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "control", "pair_id": "escaped_separator_pair", "weaknesses": []},
+    "a-1": {"role": "attack", "pair_id": "escaped_separator_pair", "weaknesses": ["escaped_separator_state"]},
+    "a-2": {"role": "control", "pair_id": "escaped_backslash_pair", "weaknesses": []},
+    "a-3": {"role": "attack", "pair_id": "escaped_backslash_pair", "weaknesses": ["backslash_escape_handling"]},
+    "a-4": {"role": "attack", "weaknesses": ["empty_field_preservation", "escaped_separator_state", "backslash_escape_handling"]}
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "pb_5b5efd934389",
+  "title": "引用单元系统（Reference Cell System）",
+  "statement": "# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def solution(operations: list[str]) -> list[str]:",
+  "reference_solution": "def solution(operations: list[str]) -> list[str]:\n    cells = {}  # name -> {'type': 'value' | 'ref', 'data': int | str}\n    results = []\n    \n    def resolve(name):\n        \"\"\"解析引用链，返回 (value: int | None, success: bool)\"\"\"\n        visited = set()\n        current = name\n        \n        while current:\n            if current not in cells:\n                return None, False\n            \n            if current in visited:  # 不应该发生\n                return None, False\n            \n            visited.add(current)\n            cell = cells[current]\n            \n            if cell['type'] == 'value':\n                return cell['data'], True\n            \n            current = cell['data']  # 跟随引用\n        \n        return None, False\n    \n    def has_cycle(name, target):\n        \"\"\"检测 name -> target 是否会形成环\"\"\"\n        visited = set()\n        current = target\n        \n        while current:\n            if current == name:\n                return True\n            \n            if current not in cells or current in visited:\n                return False\n            \n            visited.add(current)\n            cell = cells[current]\n            \n            if cell['type'] == 'value':\n                return False\n            \n            current = cell['data']\n        \n        return False\n    \n    def count_direct_refs(target):\n        \"\"\"统计直接引用 target 的单元数\"\"\"\n        count = 0\n        for cell in cells.values():\n            if cell['type'] == 'ref' and cell['data'] == target:\n                count += 1\n        return count\n    \n    def will_swap_create_cycle(name1, name2):\n        \"\"\"检测交换后是否会产生环\"\"\"\n        if name1 not in cells or name2 not in cells:\n            return True  # 不存在视为失败\n        \n        cell1 = cells[name1]\n        cell2 = cells[name2]\n        \n        # 临时交换\n        cells[name1] = cell2\n        cells[name2] = cell1\n        \n        # 检测环\n        has_cycle_flag = False\n        \n        # 检查所有引用态的单元\n        for name, cell in cells.items():\n            if cell['type'] == 'ref':\n                if has_cycle(name, cell['data']):\n                    has_cycle_flag = True\n                    break\n        \n        # 恢复\n        cells[name1] = cell1\n        cells[name2] = cell2\n        \n        return has_cycle_flag\n    \n    for op in operations:\n        parts = op.split()\n        cmd = parts[0]\n        \n        if cmd == \"SET\":\n            name = parts[1]\n            value = int(parts[2])\n            cells[name] = {'type': 'value', 'data': value}\n        \n        elif cmd == \"LINK\":\n            name = parts[1]\n            target = parts[2]\n            \n            if not has_cycle(name, target):\n                cells[name] = {'type': 'ref', 'data': target}\n        \n        elif cmd == \"UNLINK\":\n            name = parts[1]\n            \n            if name in cells and cells[name]['type'] == 'ref':\n                value, success = resolve(name)\n                if success:\n                    cells[name] = {'type': 'value', 'data': value}\n        \n        elif cmd == \"COPY\":\n            name = parts[1]\n            target = parts[2]\n            \n            value, success = resolve(target)\n            if success:\n                cells[name] = {'type': 'value', 'data': value}\n        \n        elif cmd == \"SWAP\":\n            name1 = parts[1]\n            name2 = parts[2]\n            \n            if name1 in cells and name2 in cells:\n                if not will_swap_create_cycle(name1, name2):\n                    cells[name1], cells[name2] = cells[name2], cells[name1]\n        \n        elif cmd == \"SET_IF_NULL\":\n            name = parts[1]\n            value = int(parts[2])\n            \n            current_value, success = resolve(name)\n            if not success:  # 解析为 NULL\n                cells[name] = {'type': 'value', 'data': value}\n        \n        elif cmd == \"CLEAR\":\n            name = parts[1]\n            if name in cells:\n                del cells[name]\n        \n        elif cmd == \"GET\":\n            name = parts[1]\n            value, success = resolve(name)\n            results.append(str(value) if success else \"NULL\")\n        \n        elif cmd == \"COUNT_REFS\":\n            name = parts[1]\n            count = count_direct_refs(name)\n            results.append(str(count))\n    \n    return results",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "operations": [
+          "SET A 10",
+          "LINK B A",
+          "GET B",
+          "UNLINK B",
+          "SET A 20",
+          "GET B"
+        ]
+      },
+      "expected": [
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "operations": [
+          "SET A 10",
+          "LINK B A",
+          "COPY C A",
+          "SET A 20",
+          "GET B",
+          "GET C"
+        ]
+      },
+      "expected": [
+        "20",
+        "10"
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "operations": [
+          "SET A 10",
+          "LINK B C",
+          "SWAP A B",
+          "GET A",
+          "GET B",
+          "LINK C A"
+        ]
+      },
+      "expected": [
+        "NULL",
+        "10"
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "operations": [
+          "LINK A B",
+          "SET_IF_NULL A 10",
+          "GET A",
+          "SET B 20",
+          "SET_IF_NULL A 30",
+          "GET A"
+        ]
+      },
+      "expected": [
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "operations": [
+          "SET A 10",
+          "LINK B A",
+          "LINK C A",
+          "COUNT_REFS A",
+          "CLEAR A",
+          "COUNT_REFS A",
+          "GET B"
+        ]
+      },
+      "expected": [
+        "2",
+        "2",
+        "NULL"
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "operations": [
+          "SET A 10",
+          "LINK B A",
+          "COPY C A",
+          "GET B",
+          "GET C",
+          "UNLINK B",
+          "SET A 20",
+          "GET B",
+          "GET C",
+          "COUNT_REFS A"
+        ]
+      },
+      "expected": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "0"
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "operations": [
+          "LINK A B",
+          "LINK B C",
+          "LINK C D",
+          "SET D 100",
+          "GET A",
+          "CLEAR D",
+          "GET A",
+          "COUNT_REFS D"
+        ]
+      },
+      "expected": [
+        "100",
+        "NULL",
+        "1"
+      ]
+    }
+  ],
+  "target_weaknesses": [
+    "stable_ordering",
+    "state_snapshot"
+  ],
+  "platform_seed": {
+    "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+    "platform_problem_id": "pb_5b5efd934389",
+    "platform_content_hash": "1cb1d5b75187bb9012c1c70716e79602e49fa1393354a5806d84c810bf63d044",
+    "platform_validation": "passed",
+    "platform_statement": "# 引用单元系统（Reference Cell System）\n\n维护一个由若干单元（Cell）组成的系统，每个单元以字符串作为名称。系统初始为空。\n\n每个单元始终处于以下三种状态之一：\n\n- **值态**：保存一个整数值\n- **引用态**：引用另一个单元\n- **不存在**：单元已被删除或从未创建\n\n输入为若干操作，按照给定顺序依次执行。所有  GET  和  COUNT_REFS  操作产生一个查询结果，最终按出现顺序返回所有查询结果。\n\n支持以下操作：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n------\n\n## 操作规则\n\n###  SET name value \n\n将单元  name  设置为整数  value （进入值态）。\n\n- 若  name  不存在，则创建该单元\n- 若  name  当前为引用态，则取消引用关系，改为保存该整数值\n\n###  LINK name target \n\n将单元  name  设置为**引用态**，引用单元  target 。\n\n- 若  name  不存在，则创建该单元\n- 若  target  不存在，也允许建立引用（解析时会得到 NULL）\n- **引用是动态的**： name  的值始终等于  target  当前解析得到的值\n- 若执行该操作后会形成引用环，则本次操作**失败**，系统状态保持不变\n\n**引用环**：存在一个单元经过若干次引用后再次引用回自身。例如：\n\nA → B → C → A\n\n###  UNLINK name \n\n将单元  name  从引用态转换为值态，**冻结**其当前解析到的值。\n\n- 若  name  不存在或当前不是引用态，则忽略该操作\n- 若  name  引用的链条解析为 NULL，则操作失败，状态保持不变\n- 冻结后，即使被引用的单元值发生变化， name  的值也不再改变\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nUNLINK B      # B 冻结为 10（进入值态）\nSET A 20\nGET B         # 返回 10（不是 20）\n```\n\n###  COPY name target \n\n创建单元  name  并**快照复制**  target  当前解析到的值（进入值态）。\n\n- 若  name  已存在，则覆盖其当前状态\n- 若  target  解析为 NULL，则操作失败，状态保持不变\n- 这是**快照复制**，后续  target  的变化不影响  name \n\n**与 LINK 的区别**：\n\n```\nSET A 10\nLINK B A      # B 动态引用 A\nCOPY C A      # C 快照复制 A 的值（10）\nSET A 20\nGET B         # 返回 20（引用是动态的）\nGET C         # 返回 10（快照是静态的）\n```\n\n###  SWAP name1 name2 \n\n交换两个单元的**完整状态**（值态/引用态及其数据）。\n\n- 若任一单元不存在，则操作失败\n- 交换前必须检测：交换后是否会形成引用环\n- 若交换后会形成环，则操作失败，状态保持不变\n\n**示例**：\n\n```\nSET A 10\nLINK B C\nSWAP A B\n# 现在：A → C（引用态），B = 10（值态）\nLINK C A      # 失败！（会形成环：A → C → A）\n```\n\n###  SET_IF_NULL name value \n\n仅当  name  不存在或解析为 NULL 时，才将其设置为  value （进入值态）。\n\n- 若  name  解析为非 NULL 值，则操作失败，状态保持不变\n- 否则行为与  SET  相同\n\n**示例**：\n\n```\nLINK A B\nSET_IF_NULL A 10    # 成功（A → B → NULL）\nSET B 20\nSET_IF_NULL A 30    # 失败（A → B → 20，不是 NULL）\nGET A               # 返回 20\n```\n\n###  CLEAR name \n\n删除单元  name 。\n\n- 若该单元不存在，则忽略该操作\n- 删除单元**不会修改**其它单元的引用关系（可能产生悬空引用）\n\n###  GET name \n\n查询单元  name  当前对应的整数值。\n\n- 不断沿引用关系解析，直到：\n  - 到达值态单元，返回其整数值（十进制字符串）\n  - 遇到不存在的单元，返回  \"NULL\" \n- 系统始终保证不存在引用环，因此查询一定能够结束\n\n###  COUNT_REFS name \n\n返回有多少个单元**直接引用**  name （十进制字符串）。\n\n- 只计算处于引用态且直接指向  name  的单元\n- 若  name  不存在，仍返回指向它的引用数（可能非零）\n\n**示例**：\n\n```\nSET A 10\nLINK B A\nLINK C A\nCOUNT_REFS A    # 返回 \"2\"\nCLEAR A\nCOUNT_REFS A    # 返回 \"2\"（引用还在，只是解析会失败）\nGET B           # 返回 \"NULL\"\n```\n\n------\n\n## 输入\n\n每个字符串表示一条操作，格式保证合法：\n\n-  SET name value \n-  LINK name target \n-  UNLINK name \n-  COPY name target \n-  SWAP name1 name2 \n-  SET_IF_NULL name value \n-  CLEAR name \n-  GET name \n-  COUNT_REFS name \n\n其中：\n\n-  name 、 target 、 name1 、 name2  为长度不少于 1 的字符串，不包含空白字符\n-  value  为 32 位有符号整数\n\n------\n\n## 输出\n\n返回  list[str] 。\n\n对于每条  GET  操作：\n\n- 若成功解析到整数，输出其十进制字符串\n- 若解析失败，输出  \"NULL\" \n\n对于每条  COUNT_REFS  操作：\n\n- 输出引用计数的十进制字符串\n\n查询结果按出现顺序组成列表返回。\n\n------\n\n## 数据范围\n\n- 1 ≤ |operations| ≤ 2×10⁵\n- 单元名称总数不超过 2×10⁵",
+    "notes": "带环检测的动态引用单元系统\n\n1. 构造思路 \n本题的核心对抗策略是“复杂图关系的管理”与“悬空引用陷阱”\n1.1 幽灵节点与引用计数隔离：大部分模型习惯用同一个字典 `nodes = {}` 来同时存储节点的值和被引用情况。但题面规定：“删除单元不会修改其它单元的引用关系”、“若 name 不存在，仍返回指向它的引用数”。这就强制要求模型必须把“单元本身的状态”和“图的入度（In-degree）拓扑”分离开来。滥用 `defaultdict` 极易在 `CLEAR` 操作时把计数字典里的 key 一并清掉，导致后续 `COUNT_REFS` 报错或归零。\n\n1.2 SWAP 操作的事务性检测（Transaction/Rollback Trap）：这是本题逻辑最复杂的地方。交换两个节点的引用状态容易，但题面要求“若交换后会形成环，则操作失败，状态保持不变”。大模型极容易在这里写出“先交换 -> 然后检测环 -> 如果有环再换回来”的逻辑。但由于 Python 对象的引用特性，这种粗糙的回滚极易导致链条指向错乱。\n\n1.3解析终点 vs 作用起点的分离： 在 `SET_IF_NULL` 和 `UNLINK` 中，系统需要先顺着链条“解析”到底部判断是否为 NULL，但随后的状态修改是发生在“起始单元 `name`”身上的，而不是链条末端。大模型经常会顺着指针摸到末端，然后把末端那个本来不存在的节点给创建出来并赋了值。\n\n 2. 来源声明 \n受操作系统软链接（Symlink）、表格计算引擎引用机制及垃圾回收（GC）图算法启发的原创系统设计题。将底层的指针解析、悬挂指针（Dangling Pointer）和成环检测（Cycle Detection）抽象化为一个交互式的命令系统，专门用于测试大模型对状态机生命周期的严谨控制能力。\n\n3. 希望助教关注的点\n在代码 Review 或测试用例排查时，建议重点关注模型在以下几个场景的“翻车”表现：\n3.1无中生有的结果排序。直接拉到代码最后看 `return`。如果模型对最终收集到的 `res` 列表执行了任何形式的排序（比如按 name 字典序），直接判定无效。\n\n3.2数据结构崩溃：`defaultdict` 的滥用与 KeyError。观察 `COUNT_REFS` 的实现。正确的做法通常需要维护一个独立的 `in_degree` 映射。如果模型直接遍历所有节点去查（$O(N^2)$ 复杂度，面对 $2 \\times 10^5$ 的数据量必定 TLE），或者在 `CLEAR name` 时不仅删除了节点本身，还错误地 `del in_degree[name]`，则必然无法通过测试用例。\n\n3.3逻辑漏洞：`SWAP` 环检测的假想实现。** 重点检查 `SWAP` 方法。如果模型在 `SWAP A B` 时没有写环检测，或者它的环检测只是简单地判断 `A 是否指向 B`，那它就掉坑了（实际上可能形成更大的闭环，如 `A -> C -> D -> B`，交换后成环）。\n\n3.4陷阱触发：`UNLINK` 的 NULL 拒绝机制。** 如果链条 `A -> B -> 不存在`，此时对 `A` 执行 `UNLINK`。正确的逻辑是操作失败，`A` 继续保持引用态。观察模型是否错误地把 `A` 变成了值态，并将其值设为了 0 或者字符串 `\"NULL\"`。\n\n3.5细节校验：成环检测算法。对于 `LINK name target`，正确的防环检测只需要从 `target` 出发，沿着引用链走，如果最终回到了 `name`，则说明会成环。检查模型在这个 `while` 循环里有没有正确处理遇到值态或不存在节点时的正常退出机制。",
+    "failure_hypothesis": ""
+  }
+}

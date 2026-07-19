@@ -1,0 +1,844 @@
+{
+  "schema_version": "platform-seed-audit.v1",
+  "seed_count": 5,
+  "aggregate_classification_counts": {
+    "mixed_semantic_and_runtime": 1,
+    "nonsemantic_error": 5,
+    "runtime_error": 13,
+    "semantic_wrong_output": 8
+  },
+  "semantic_seed_count": 4,
+  "seeds": [
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "seed_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "target_weaknesses": [
+        "stable_ordering"
+      ],
+      "reference_valid": true,
+      "historical_run_count": 5,
+      "classification_counts": {
+        "nonsemantic_error": 1,
+        "semantic_wrong_output": 4
+      },
+      "semantic_signal_count": 6,
+      "clean_semantic_run_count": 4,
+      "semantic_models": [
+        "kimi-k2.6",
+        "qwen3.6-flash"
+      ],
+      "semantic_endpoints": [
+        "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+      ],
+      "recurring_semantic_failures": [
+        {
+          "fingerprint": "b523d5425d65",
+          "count": 3,
+          "base_urls": [
+            "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+          ],
+          "signals": [
+            {
+              "run_id": "run_4230de7a1e1e",
+              "model": "kimi-k2.6",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "a-0",
+              "expected": -1,
+              "actual": 1,
+              "fingerprint": "b523d5425d65"
+            },
+            {
+              "run_id": "run_e35c998ddb0d",
+              "model": "kimi-k2.6",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "a-0",
+              "expected": -1,
+              "actual": 1,
+              "fingerprint": "b523d5425d65"
+            },
+            {
+              "run_id": "run_260e4e5d144a",
+              "model": "kimi-k2.6",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "a-0",
+              "expected": -1,
+              "actual": 1,
+              "fingerprint": "b523d5425d65"
+            }
+          ]
+        },
+        {
+          "fingerprint": "36e1815a7af2",
+          "count": 2,
+          "base_urls": [
+            "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+          ],
+          "signals": [
+            {
+              "run_id": "run_e35c998ddb0d",
+              "model": "kimi-k2.6",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "p-0",
+              "expected": -1,
+              "actual": 0,
+              "fingerprint": "36e1815a7af2"
+            },
+            {
+              "run_id": "run_260e4e5d144a",
+              "model": "kimi-k2.6",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "p-0",
+              "expected": -1,
+              "actual": 0,
+              "fingerprint": "36e1815a7af2"
+            }
+          ]
+        },
+        {
+          "fingerprint": "7d50d579b685",
+          "count": 1,
+          "base_urls": [
+            "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+          ],
+          "signals": [
+            {
+              "run_id": "run_3a361ce2c108",
+              "model": "qwen3.6-flash",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "p-1",
+              "expected": -1,
+              "actual": 1,
+              "fingerprint": "7d50d579b685"
+            }
+          ]
+        }
+      ],
+      "promotion_status": "validated_mutation_seed",
+      "runs": [
+        {
+          "run_id": "run_4230de7a1e1e",
+          "model": "kimi-k2.6",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "a-0"
+          ],
+          "error_case_ids": []
+        },
+        {
+          "run_id": "run_e35c998ddb0d",
+          "model": "kimi-k2.6",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "p-0",
+            "a-0"
+          ],
+          "error_case_ids": []
+        },
+        {
+          "run_id": "run_260e4e5d144a",
+          "model": "kimi-k2.6",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "p-0",
+            "a-0"
+          ],
+          "error_case_ids": []
+        },
+        {
+          "run_id": "run_07c01d025f10",
+          "model": "qwen3.5-ocr",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "nonsemantic_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "execution"
+          ]
+        },
+        {
+          "run_id": "run_3a361ce2c108",
+          "model": "qwen3.6-flash",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "p-1"
+          ],
+          "error_case_ids": []
+        }
+      ]
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "seed_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "target_weaknesses": [
+        "unicode_normalization",
+        "decimal_rounding"
+      ],
+      "reference_valid": true,
+      "historical_run_count": 7,
+      "classification_counts": {
+        "runtime_error": 4,
+        "semantic_wrong_output": 3
+      },
+      "semantic_signal_count": 3,
+      "clean_semantic_run_count": 3,
+      "semantic_models": [
+        "deepseek-v4-flash",
+        "qwen3.6-flash",
+        "qwen3.6-flash-2026-04-16"
+      ],
+      "semantic_endpoints": [
+        "https://api.deepseek.com",
+        "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+      ],
+      "recurring_semantic_failures": [
+        {
+          "fingerprint": "b68025a3dd9f",
+          "count": 3,
+          "base_urls": [
+            "https://api.deepseek.com",
+            "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+          ],
+          "signals": [
+            {
+              "run_id": "run_a9a79f1ad4e6",
+              "model": "qwen3.6-flash",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "a-2",
+              "expected": "-2469135.78",
+              "actual": "2469135.78",
+              "fingerprint": "b68025a3dd9f"
+            },
+            {
+              "run_id": "run_68e9820aafc3",
+              "model": "qwen3.6-flash-2026-04-16",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "a-2",
+              "expected": "-2469135.78",
+              "actual": "2469135.78",
+              "fingerprint": "b68025a3dd9f"
+            },
+            {
+              "run_id": "run_5fb0aa15ca07",
+              "model": "deepseek-v4-flash",
+              "base_url": "https://api.deepseek.com",
+              "case_id": "a-2",
+              "expected": "-2469135.78",
+              "actual": "2469135.78",
+              "fingerprint": "b68025a3dd9f"
+            }
+          ]
+        }
+      ],
+      "promotion_status": "validated_mutation_seed",
+      "runs": [
+        {
+          "run_id": "run_ec357ba88c6d",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_204cf121941e",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "a-0",
+            "a-2"
+          ]
+        },
+        {
+          "run_id": "run_a9a79f1ad4e6",
+          "model": "qwen3.6-flash",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "a-2"
+          ],
+          "error_case_ids": []
+        },
+        {
+          "run_id": "run_68e9820aafc3",
+          "model": "qwen3.6-flash-2026-04-16",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "a-2"
+          ],
+          "error_case_ids": []
+        },
+        {
+          "run_id": "run_b0ffdf6e3154",
+          "model": "qwen3.5-ocr",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_5fb0aa15ca07",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "a-2"
+          ],
+          "error_case_ids": []
+        },
+        {
+          "run_id": "run_2d41368764bd",
+          "model": "kimi-k2.6",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "seed_path": "platform_seeds\\pb_5b5efd934389.json",
+      "target_weaknesses": [
+        "stable_ordering",
+        "state_snapshot"
+      ],
+      "reference_valid": true,
+      "historical_run_count": 5,
+      "classification_counts": {
+        "nonsemantic_error": 1,
+        "runtime_error": 3,
+        "semantic_wrong_output": 1
+      },
+      "semantic_signal_count": 1,
+      "clean_semantic_run_count": 1,
+      "semantic_models": [
+        "deepseek-v4-flash"
+      ],
+      "semantic_endpoints": [
+        "https://api.deepseek.com"
+      ],
+      "recurring_semantic_failures": [
+        {
+          "fingerprint": "bf670509c072",
+          "count": 1,
+          "base_urls": [
+            "https://api.deepseek.com"
+          ],
+          "signals": [
+            {
+              "run_id": "run_7a31b9191c4c",
+              "model": "deepseek-v4-flash",
+              "base_url": "https://api.deepseek.com",
+              "case_id": "a-0",
+              "expected": [
+                "NULL",
+                "10"
+              ],
+              "actual": [
+                "10",
+                "NULL"
+              ],
+              "fingerprint": "bf670509c072"
+            }
+          ]
+        }
+      ],
+      "promotion_status": "single_observation",
+      "runs": [
+        {
+          "run_id": "run_473dc36570ad",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_918449a371dd",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_6282c8d890d2",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_beb686858d62",
+          "model": "qwen3.5-ocr",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "nonsemantic_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "execution"
+          ]
+        },
+        {
+          "run_id": "run_7a31b9191c4c",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "semantic_wrong_output",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "a-0"
+          ],
+          "error_case_ids": []
+        }
+      ]
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "seed_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "target_weaknesses": [
+        "boundary_degeneracy"
+      ],
+      "reference_valid": true,
+      "historical_run_count": 5,
+      "classification_counts": {
+        "mixed_semantic_and_runtime": 1,
+        "nonsemantic_error": 1,
+        "runtime_error": 3
+      },
+      "semantic_signal_count": 1,
+      "clean_semantic_run_count": 0,
+      "semantic_models": [
+        "qwen3.5-ocr"
+      ],
+      "semantic_endpoints": [
+        "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+      ],
+      "recurring_semantic_failures": [
+        {
+          "fingerprint": "f68f32bc34dd",
+          "count": 1,
+          "base_urls": [
+            "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+          ],
+          "signals": [
+            {
+              "run_id": "run_65228b27769a",
+              "model": "qwen3.5-ocr",
+              "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+              "case_id": "p-1",
+              "expected": 1,
+              "actual": 0,
+              "fingerprint": "f68f32bc34dd"
+            }
+          ]
+        }
+      ],
+      "promotion_status": "mixed_evidence",
+      "runs": [
+        {
+          "run_id": "run_cc1177028fb5",
+          "model": "qwen3.5-ocr",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "nonsemantic_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "execution"
+          ]
+        },
+        {
+          "run_id": "run_cd5879a875b6",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_e14a3b964c41",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_29221cc7b971",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://api.deepseek.com",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_65228b27769a",
+          "model": "qwen3.5-ocr",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "mixed_semantic_and_runtime",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [
+            "p-1"
+          ],
+          "error_case_ids": [
+            "p-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "seed_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "target_weaknesses": [
+        "unicode_normalization",
+        "boundary_degeneracy"
+      ],
+      "reference_valid": true,
+      "historical_run_count": 5,
+      "classification_counts": {
+        "nonsemantic_error": 2,
+        "runtime_error": 3
+      },
+      "semantic_signal_count": 0,
+      "clean_semantic_run_count": 0,
+      "semantic_models": [],
+      "semantic_endpoints": [],
+      "recurring_semantic_failures": [],
+      "promotion_status": "needs_new_evidence",
+      "runs": [
+        {
+          "run_id": "run_beb5c76c4e6f",
+          "model": "qwen3.5-ocr",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "nonsemantic_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "execution"
+          ]
+        },
+        {
+          "run_id": "run_52d311b0fb47",
+          "model": "qwen3.7-plus",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_346aa6f91dc8",
+          "model": "qwen3.7-max",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        },
+        {
+          "run_id": "run_8dd14b82253e",
+          "model": "kimi-k2.6",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "nonsemantic_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "execution"
+          ]
+        },
+        {
+          "run_id": "run_72cc93d2c77b",
+          "model": "deepseek-v4-flash",
+          "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "classification": "runtime_error",
+          "request_shape": [
+            "messages",
+            "model",
+            "stream",
+            "temperature",
+            "top_p"
+          ],
+          "semantic_case_ids": [],
+          "error_case_ids": [
+            "p-0",
+            "p-1",
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        }
+      ]
+    }
+  ]
+}

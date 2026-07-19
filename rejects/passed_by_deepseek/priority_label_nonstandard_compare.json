@@ -1,0 +1,92 @@
+{
+  "id": "priority_label_nonstandard_compare",
+  "title": "非标准标签优先级比较",
+  "statement": "实现一个函数，比较两个合法标签字符串的优先级，返回 -1、0 或 1。标签格式为：核心版本，后面可选一个预发布部分；核心版本与预发布部分用一个连字符 '-' 分隔。核心版本由 1 到 6 个数字字段组成，字段之间用 '.' 分隔；每个核心数字字段非空，只含 ASCII 数字 '0' 到 '9'，长度为 1 到 12，可以有前导零。预发布部分如果存在，必须包含 1 到 6 个标识符，标识符之间用 '.' 分隔；每个标识符非空，长度为 1 到 12，只能包含 ASCII 数字、大写英文字母和小写英文字母。输入保证合法，不需要处理非法格式；不存在构建元数据、空字段、空标识符或多个连字符。\n\n比较规则必须完全按以下顺序执行：\n1. 先比较核心版本字段，从左到右逐字段比较。\n2. 比较两个核心数字字段时，先按十进制整数值比较；整数值较小者优先级更小。\n3. 如果两个核心数字字段整数值相等，则原始字段长度更长者优先级更大，即前导零更多的一方更大；例如 '02' 大于 '2'。\n4. 如果所有公共核心字段都相同，但核心字段数量不同，不补零，字段数较少者优先级更小；例如 '1' 小于 '1.0'。\n5. 只有核心版本完全相同时，才比较预发布部分。没有预发布部分的正式版大于有预发布部分的版本。\n6. 如果二者都没有预发布部分，则相等。\n7. 如果二者都有预发布部分，则从左到右逐个比较预发布标识符。\n8. 预发布标识符如果只含 ASCII 数字，则为数字标识符；否则为非数字标识符。\n9. 数字标识符小于非数字标识符。\n10. 两个数字标识符比较时，先按十进制整数值比较；若整数值相等，则原始标识符长度更长者更大。\n11. 两个非数字标识符比较时，先按字符长度比较，长度更短者更小；若长度相同，再按 ASCII 码字典序比较。\n12. 如果所有公共预发布标识符都相同，但标识符数量不同，标识符更多者优先级更大。\n13. 如果以上全部相同，返回 0。\n\n函数返回值要求：left 小于 right 返回 -1，left 等于 right 返回 0，left 大于 right 返回 1。比较必须是确定性的，不能使用随机数、当前时间、系统区域设置或第三方版本比较库。",
+  "input_desc": "left 和 right 是两个合法标签字符串，格式和允许字符范围见题面。",
+  "output_desc": "返回整数：left 的优先级小于 right 时返回 -1，相等时返回 0，大于 right 时返回 1。",
+  "signature": "def compare_priority_label(left: str, right: str) -> int:",
+  "forbidden": [
+    "packaging",
+    "semver",
+    "LooseVersion",
+    "StrictVersion",
+    "pkg_resources"
+  ],
+  "target_weaknesses": [
+    "nonstandard_version_ordering",
+    "no_zero_padding_field_count",
+    "leading_zero_tiebreak",
+    "prerelease_identifier_rules",
+    "ascii_length_before_lexicographic"
+  ],
+  "coverage_requirements": [
+    "field_count_no_padding",
+    "core_leading_zero",
+    "formal_greater_than_prerelease",
+    "numeric_vs_nonnumeric",
+    "numeric_identifier_length",
+    "nonnumeric_length_order",
+    "extra_prerelease_identifier"
+  ],
+  "reference_solution": "def compare_priority_label(left: str, right: str) -> int:\n    def sign(x: int) -> int:\n        if x < 0:\n            return -1\n        if x > 0:\n            return 1\n        return 0\n\n    def split_label(s: str):\n        if '-' in s:\n            core_part, pre_part = s.split('-', 1)\n            pre = pre_part.split('.')\n        else:\n            core_part = s\n            pre = None\n        return core_part.split('.'), pre\n\n    def cmp_numeric_text(a: str, b: str) -> int:\n        va = int(a)\n        vb = int(b)\n        if va != vb:\n            return sign(va - vb)\n        if len(a) != len(b):\n            return sign(len(a) - len(b))\n        return 0\n\n    def cmp_core(acore, bcore) -> int:\n        n = min(len(acore), len(bcore))\n        for i in range(n):\n            c = cmp_numeric_text(acore[i], bcore[i])\n            if c != 0:\n                return c\n        if len(acore) != len(bcore):\n            return sign(len(acore) - len(bcore))\n        return 0\n\n    def cmp_identifier(a: str, b: str) -> int:\n        an = a.isdigit()\n        bn = b.isdigit()\n        if an and not bn:\n            return -1\n        if bn and not an:\n            return 1\n        if an and bn:\n            return cmp_numeric_text(a, b)\n        if len(a) != len(b):\n            return sign(len(a) - len(b))\n        if a < b:\n            return -1\n        if a > b:\n            return 1\n        return 0\n\n    def cmp_pre(apre, bpre) -> int:\n        if apre is None and bpre is None:\n            return 0\n        if apre is None:\n            return 1\n        if bpre is None:\n            return -1\n        n = min(len(apre), len(bpre))\n        for i in range(n):\n            c = cmp_identifier(apre[i], bpre[i])\n            if c != 0:\n                return c\n        if len(apre) != len(bpre):\n            return sign(len(apre) - len(bpre))\n        return 0\n\n    left_core, left_pre = split_label(left)\n    right_core, right_pre = split_label(right)\n    core_cmp = cmp_core(left_core, right_core)\n    if core_cmp != 0:\n        return core_cmp\n    return cmp_pre(left_pre, right_pre)\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "left": "1.0",
+        "right": "1"
+      },
+      "expected": 1
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "left": "2-9",
+        "right": "2-a"
+      },
+      "expected": -1
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "left": "1.02",
+        "right": "1.2"
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "left": "3.001",
+        "right": "3.001-zzz"
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "left": "4-02",
+        "right": "4-2"
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "left": "5-b",
+        "right": "5-aa"
+      },
+      "expected": -1
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "left": "6-rc.1.x",
+        "right": "6-rc.1"
+      },
+      "expected": 1
+    }
+  ]
+}

@@ -1,3 +1,0 @@
-2026-07-07T13:03:09.887Z [ERROR]: API call error: Error: Request failed after 1 retries: TypeError: fetch failed (Cause: AggregateError)
-2026-07-07T13:03:15.617Z [ERROR]: API call error: Error: Request failed after 1 retries: TypeError: fetch failed (Cause: AggregateError)
-2026-07-07T13:03:21.546Z [ERROR]: API call error: Error: Request failed after 1 retries: TypeError: fetch failed (Cause: AggregateError)

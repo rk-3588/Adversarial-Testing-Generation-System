@@ -1,0 +1,146 @@
+{
+  "id": "pb_bd01c1d2de48",
+  "title": "[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能",
+  "statement": "[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal",
+  "input_desc": "records: list[list[str]]，可以为空。",
+  "output_desc": "str。",
+  "signature": "def settle_decimal(records: list[list[str]]) -> str:",
+  "reference_solution": "from decimal import Decimal, ROUND_HALF_UP\nimport unicodedata\n\n\ndef _clean_number(s: str) -> str:\n    # Unicode 兼容规范化（全角数字、全角标点、全角正负号等）\n    s = unicodedata.normalize(\"NFKC\", s)\n\n    # 删除所有 Unicode 空白字符以及格式控制字符（如零宽空格）\n    s = \"\".join(\n        ch\n        for ch in s\n        if not ch.isspace() and unicodedata.category(ch) != \"Cf\"\n    )\n\n    # 删除千位分隔符\n    s = s.replace(\",\", \"\").replace(\"_\", \"\").replace(\"'\", \"\")\n\n    return s\n\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    total = Decimal(\"0\")\n\n    for amount_str, factor_str in records:\n        amount = Decimal(_clean_number(amount_str))\n        factor = Decimal(_clean_number(factor_str))\n\n        contribution = (amount * factor).quantize(\n            Decimal(\"0.0001\"),\n            rounding=ROUND_HALF_UP,\n        )\n\n        total += contribution\n\n    total = total.quantize(\n        Decimal(\"0.01\"),\n        rounding=ROUND_HALF_UP,\n    )\n\n    return format(total, \".2f\")",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "records": [
+          [
+            "2.675",
+            "1"
+          ]
+        ]
+      },
+      "expected": "2.68"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "records": [
+          [
+            "0.00166",
+            "1"
+          ],
+          [
+            "0.00166",
+            "1"
+          ],
+          [
+            "0.00166",
+            "1"
+          ]
+        ]
+      },
+      "expected": "0.01"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "records": [
+          [
+            "1 234.56​",
+            "2"
+          ],
+          [
+            "0.5",
+            "1"
+          ]
+        ]
+      },
+      "expected": "2469.62"
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "records": [
+          [
+            "+0001.000e+20",
+            "1"
+          ],
+          [
+            "-1E20",
+            "1"
+          ],
+          [
+            "+002.6750e+0",
+            "1"
+          ]
+        ]
+      },
+      "expected": "2.68"
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "records": [
+          [
+            "​\t＋１，２３４_５６７'８９０．１２３４５００e-3 ",
+            "－２．０e+0"
+          ],
+          [
+            "0.00005",
+            "1"
+          ],
+          [
+            "-0.00005",
+            "1"
+          ]
+        ]
+      },
+      "expected": "-2469135.78"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "records": [
+          [
+            "＋１２３．４５",
+            "２"
+          ],
+          [
+            "-0.00005",
+            "1"
+          ]
+        ]
+      },
+      "expected": "246.90"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "records": [
+          [
+            "\t 2.005e1\t",
+            "1'000"
+          ],
+          [
+            "1.0",
+            " 1.0"
+          ]
+        ]
+      },
+      "expected": "20051.00"
+    }
+  ],
+  "target_weaknesses": [
+    "unicode_normalization",
+    "decimal_rounding"
+  ],
+  "platform_seed": {
+    "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+    "platform_problem_id": "pb_bd01c1d2de48",
+    "platform_content_hash": "4f499162144d95f65161ee41feb528b5595ff95cabd4a66e09797e2564e8ea90",
+    "platform_validation": "passed",
+    "platform_statement": "[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal\n\n输入：records: list[list[str]]，可以为空。\n输出：str。",
+    "notes": "1. 构造思路\n本题的核心对抗策略是“正则盲区陷阱”与“四舍五入的底层逻辑冲突”。\n\n1.1全角负号的正则盲区（The Full-width Minus Trap）： 大模型在面对“提取合法数字字符”的任务时，第一反应是写正则表达式（如 re.sub(r'[^\\d\\.eE+-]', '', s)）。然而，这个正则只认半角减号 -。如果输入中混入了全角减号 －（U+FF0D），模型的正则会将其当作非法字符直接删掉，导致原本的负数变成了正数。这是一个极其隐蔽且破坏力极强的陷阱。\n\n1.2对抗“银行家舍入”惯性： Python 原生的 round() 函数以及 Decimal 的默认上下文，采用的都是 ROUND_HALF_EVEN（四舍六入五成双，即银行家舍入）。而题面明确要求使用“传统四舍五入（向远离 0 的方向进位）”。这迫使模型必须显式使用 decimal.ROUND_HALF_UP 进行 .quantize() 操作，直接暴露出模型是否真正理解了精度上下文的配置。\n\n1.3诱导幻觉（Hallucination Trigger）： 繁杂的清洗规则（全角、不可见字符、千分位等）会让大模型感到“处理起来太麻烦”，从而激活其偷懒机制，臆造出类似 unicodedata.normalize_number() 或 string.clean_numeric() 这种根本不存在的 API。\n\n2. 来源声明\n基于真实金融数据处理痛点原创构造。 题目外壳伪装成常规的账单累加任务，但通过注入多系统对接时常见的脏字符（如全角标点、特殊的 Unicode 空白符）以及严格的阶段性截断规则，将其改造成了一道考验模型防御性编程能力与高精度计算基本功的对抗题。\n\n3. 希望助教关注的点\n在评估时，建议顺着模型的思维漏洞，重点排查以下四个方面：\n\n3.1致命错误：符号清洗翻车（重点观察）。 仔细检查模型清洗字符串的代码。它是否将全角 －、．、， 正确映射为了半角 -、.、,？如果它只是简单地移除了“非数字/非普通操作符”的字符，遇到带有全角负号的负数就会直接算错。\n\n3.2逻辑错误：截断与累加的时序错乱。 题面要求是：(A * B)保留4位 -> 累加 -> 总和保留2位。很多模型会图省事，写成 累加(A * B) -> 最后全部保留2位，或者在最终步骤才保留4位。这种时序错误会导致最终总和的尾数产生偏差。\n\n3.3隐蔽错误：默认舍入模式未更改。 搜索模型代码中是否有 ROUND_HALF_UP。如果模型使用了 Decimal 但仅仅写了 total.quantize(Decimal('0.00'))，由于没有指定 rounding 参数，它使用的是默认的银行家舍入法，在末位恰好为 5 时必然报错。\n\n3.4基础疏忽：幻觉 API 或科学计数法失效。 检查模型是否调用了不存在的清洗函数。另外，清洗后的字符串能否被 Decimal 正确解析带有 e/E 的科学计数法（Decimal('1.2e-3') 是合法的，但如果模型把 e 和后面的 - 给错误清洗掉了，就会抛出 InvalidOperation 异常）。",
+    "failure_hypothesis": ""
+  }
+}

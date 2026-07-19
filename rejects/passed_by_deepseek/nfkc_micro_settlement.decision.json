@@ -1,0 +1,6 @@
+{
+  "candidate": "nfkc_micro_settlement",
+  "decision": "rejected",
+  "reason": "deepseek-v4-flash passed all 7 cases under platform-compatible direct evaluation",
+  "evaluation": "runs/decimal_mutation_001/eval/deepseek-direct.json"
+}

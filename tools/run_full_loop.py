@@ -10,6 +10,14 @@ import time
 from pathlib import Path
 from typing import Any
 
+from model_config import (
+    DEFAULT_SOLVER_MAX_TOKENS,
+    FORMAL_SOLVER_REQUEST_TIMEOUT_MS,
+    STRONG_MODELS,
+    TARGET_MODELS,
+    model_csv,
+)
+
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -165,6 +173,9 @@ def enrich_run_candidates(args: argparse.Namespace, run_dir: Path) -> dict[str, 
         }
         if result["returncode"] == 0 and parsed and parsed.get("ok"):
             ok_count += 1
+            item["enriched"] = True
+        else:
+            item["enriched"] = False
         results.append(item)
     return {
         "total": len(paths),
@@ -172,6 +183,23 @@ def enrich_run_candidates(args: argparse.Namespace, run_dir: Path) -> dict[str, 
         "failed_count": len(paths) - ok_count,
         "results": results,
     }
+
+
+def quarantine_failed_enrichment(run_dir: Path, enrichment: dict[str, Any]) -> list[str]:
+    """Keep unverified test rewrites out of the formal evaluation set."""
+    quarantine_dir = run_dir / "rejects" / "enrichment_failed"
+    moved: list[str] = []
+    for item in enrichment.get("results", []):
+        if item.get("enriched"):
+            continue
+        source = Path(str(item.get("path", "")))
+        if not source.exists():
+            continue
+        quarantine_dir.mkdir(parents=True, exist_ok=True)
+        target = quarantine_dir / source.name
+        shutil.move(str(source), str(target))
+        moved.append(str(target))
+    return moved
 
 
 def stage_event(run_dir: Path, stage: str, status: str, detail: dict[str, Any]) -> None:
@@ -215,16 +243,36 @@ def main() -> int:
     parser.add_argument("--finalist-min-attack-score", type=float, default=0.5)
     parser.add_argument(
         "--target-models",
-        default="deepseek-v4-flash,qwen3.7-plus,qwen-coder-turbo,glm-5.2,kimi-k2.7-code",
+        default=model_csv(TARGET_MODELS),
     )
     parser.add_argument(
         "--strong-models",
-        default="deepseek-v4-flash,qwen3.7-plus,kimi-k2.7-code",
+        default=model_csv(STRONG_MODELS),
         help="Models whose wrong outputs control promotion and attack_score.",
     )
     parser.add_argument("--process-timeout", type=float, default=1200)
     parser.add_argument("--case-timeout", type=float, default=2.0)
-    parser.add_argument("--enrich-tests", action="store_true", help="After generation, ask a second model pass to replace tests with stronger kwargs.")
+    parser.add_argument("--solver-max-tokens", type=int, default=DEFAULT_SOLVER_MAX_TOKENS, help="Legacy-only completion-token cap for solver calls.")
+    parser.add_argument("--platform-compatible", action="store_true", default=True, help="Match CodeSetArena's official prompt and omit max_tokens (default).")
+    parser.add_argument("--legacy-solver-profile", action="store_false", dest="platform_compatible", help="Use the former local prompt and explicit completion-token cap.")
+    parser.add_argument(
+        "--solver-request-timeout-ms",
+        type=int,
+        default=FORMAL_SOLVER_REQUEST_TIMEOUT_MS,
+        help="Hard end-to-end solver budget for formal Promptfoo evaluation.",
+    )
+    parser.add_argument(
+        "--enrich-tests",
+        action="store_true",
+        default=True,
+        help="Use a second model pass to replace tests with stronger kwargs (default).",
+    )
+    parser.add_argument(
+        "--no-enrich-tests",
+        action="store_false",
+        dest="enrich_tests",
+        help="Skip second-phase test generation; intended only for debugging.",
+    )
     args = parser.parse_args()
 
     run_dir = ROOT / "runs" / args.run_id
@@ -246,6 +294,9 @@ def main() -> int:
             "target_models": args.target_models,
             "strong_models": args.strong_models,
             "eval_repeats": args.eval_repeats,
+            "solver_max_tokens": args.solver_max_tokens,
+            "platform_compatible": args.platform_compatible,
+            "solver_request_timeout_ms": args.solver_request_timeout_ms,
         },
     )
 
@@ -299,6 +350,7 @@ def main() -> int:
 
     if args.enrich_tests and generated_count > 0:
         enrichment = enrich_run_candidates(args, run_dir)
+        quarantined = quarantine_failed_enrichment(run_dir, enrichment)
         stage_event(
             run_dir,
             "enrich_tests",
@@ -307,6 +359,7 @@ def main() -> int:
                 "total": enrichment["total"],
                 "ok_count": enrichment["ok_count"],
                 "failed_count": enrichment["failed_count"],
+                "quarantined": quarantined,
                 "results": enrichment["results"],
             },
         )
@@ -324,15 +377,20 @@ def main() -> int:
         if not candidates_dir.exists() or not list(candidates_dir.glob("*.json")):
             stage_event(run_dir, "build_config", "skipped", {"reason": "no run candidates"})
             return 0
-        build = run_command(
-            [
+        build_command = [
                 sys.executable,
                 str(ROOT / "tools" / "build_promptfoo_config.py"),
                 "--candidates-dir",
                 str(candidates_dir),
                 "--output",
                 str(config_path),
-            ],
+                "--request-timeout-ms",
+                str(args.solver_request_timeout_ms),
+            ]
+        if not args.platform_compatible:
+            build_command.extend(["--legacy-solver-profile", "--max-tokens", str(args.solver_max_tokens)])
+        build = run_command(
+            build_command,
             timeout=120,
         )
         if build["returncode"] == 0 and config_path.exists():
@@ -367,6 +425,8 @@ def main() -> int:
                     str(config_path),
                     "-EnvFile",
                     args.solver_env_file,
+                    "-RequestTimeoutMs",
+                    str(args.solver_request_timeout_ms),
                 ]
                 + (["--no-cache"] if args.no_cache_eval else []),
                 timeout=args.eval_timeout,

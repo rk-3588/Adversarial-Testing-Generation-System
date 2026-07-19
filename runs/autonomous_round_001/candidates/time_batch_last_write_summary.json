@@ -1,0 +1,488 @@
+{
+  "id": "time_batch_last_write_summary",
+  "title": "时间批次最后写入汇总",
+  "statement": "给定一个事件列表 events，每个事件都是长度为 3 的列表 [time, key, value]。time 是整数，key 是非空字符串，value 是整数。输入事件的整体顺序可能不是按 time 排序的。\n\n请按 time 升序处理事件。对于同一个 time 内的事件，必须按照它们在原输入列表中的先后顺序判断“最后一次出现”：如果同一 time 内同一个 key 出现多次，只保留原输入中最后一次出现的那个 value。注意，这里的“最后一次”只看原输入顺序，不能因为排序而改变同刻事件的先后。\n\n返回每个不同 time 的一个批次汇总。每个批次是字典 {\"time\": time, \"changes\": changes}，其中 changes 是该 time 保留下来的 key/value 列表，格式为 [[key, value], ...]，并且必须按 key 的字典序升序排列。\n\n跨 time 的同一个 key 互不合并：如果 key 在多个 time 出现，每个 time 都按该 time 自己的规则输出。即使某个 time 的最终 value 与更早 time 相同，只要该 time 有保留下来的事件，也要在该 time 的 changes 中输出。若 events 为空，返回空列表。",
+  "input_desc": "events: 事件列表，每个事件为 [time, key, value]。time 为整数，key 为非空字符串，value 为整数。",
+  "output_desc": "按 time 升序排列的批次汇总列表。每个元素为 {\"time\": time, \"changes\": [[key, value], ...]}，changes 内按 key 字典序升序排列。",
+  "signature": "def summarize_time_batches(events: list[list[object]]) -> list[dict[str, object]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "same_timestamp_stability",
+    "cross_time_overwrite"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "unsorted_time",
+    "same_time_duplicate",
+    "key_sort",
+    "cross_time_repeat",
+    "same_value_repeat",
+    "control_sort_confusion"
+  ],
+  "reference_solution": "def summarize_time_batches(events: list[list[object]]) -> list[dict[str, object]]:\n    batches = {}\n    for index, event in enumerate(events):\n        time, key, value = event\n        if time not in batches:\n            batches[time] = {}\n        batches[time][key] = (index, value)\n\n    result = []\n    for time in sorted(batches):\n        changes = []\n        for key in sorted(batches[time]):\n            changes.append([key, batches[time][key][1]])\n        result.append({\"time\": time, \"changes\": changes})\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "events": [
+          [
+            2,
+            "b",
+            20
+          ],
+          [
+            1,
+            "a",
+            10
+          ],
+          [
+            2,
+            "a",
+            30
+          ],
+          [
+            1,
+            "a",
+            11
+          ],
+          [
+            2,
+            "aa",
+            40
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "time": 1,
+          "changes": [
+            [
+              "a",
+              11
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "changes": [
+            [
+              "a",
+              30
+            ],
+            [
+              "aa",
+              40
+            ],
+            [
+              "b",
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "events": []
+      },
+      "expected": []
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "events": [
+          [
+            2,
+            "b",
+            1
+          ],
+          [
+            1,
+            "c",
+            7
+          ],
+          [
+            2,
+            "a",
+            3
+          ],
+          [
+            1,
+            "a",
+            4
+          ],
+          [
+            3,
+            "d",
+            0
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "time": 1,
+          "changes": [
+            [
+              "a",
+              4
+            ],
+            [
+              "c",
+              7
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "changes": [
+            [
+              "a",
+              3
+            ],
+            [
+              "b",
+              1
+            ]
+          ]
+        },
+        {
+          "time": 3,
+          "changes": [
+            [
+              "d",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "events": [
+          [
+            2,
+            "b",
+            1
+          ],
+          [
+            1,
+            "c",
+            7
+          ],
+          [
+            2,
+            "b",
+            3
+          ],
+          [
+            1,
+            "a",
+            4
+          ],
+          [
+            3,
+            "d",
+            0
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "time": 1,
+          "changes": [
+            [
+              "a",
+              4
+            ],
+            [
+              "c",
+              7
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "changes": [
+            [
+              "b",
+              3
+            ]
+          ]
+        },
+        {
+          "time": 3,
+          "changes": [
+            [
+              "d",
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "events": [
+          [
+            3,
+            "x",
+            5
+          ],
+          [
+            1,
+            "a",
+            5
+          ],
+          [
+            2,
+            "b",
+            9
+          ],
+          [
+            3,
+            "c",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "time": 1,
+          "changes": [
+            [
+              "a",
+              5
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "changes": [
+            [
+              "b",
+              9
+            ]
+          ]
+        },
+        {
+          "time": 3,
+          "changes": [
+            [
+              "c",
+              1
+            ],
+            [
+              "x",
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "events": [
+          [
+            3,
+            "x",
+            5
+          ],
+          [
+            1,
+            "a",
+            5
+          ],
+          [
+            2,
+            "x",
+            5
+          ],
+          [
+            3,
+            "c",
+            1
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "time": 1,
+          "changes": [
+            [
+              "a",
+              5
+            ]
+          ]
+        },
+        {
+          "time": 2,
+          "changes": [
+            [
+              "x",
+              5
+            ]
+          ]
+        },
+        {
+          "time": 3,
+          "changes": [
+            [
+              "c",
+              1
+            ],
+            [
+              "x",
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "events": [
+          [
+            4,
+            "b",
+            100
+          ],
+          [
+            2,
+            "a",
+            2
+          ],
+          [
+            4,
+            "a",
+            1
+          ],
+          [
+            4,
+            "b",
+            50
+          ],
+          [
+            3,
+            "b",
+            50
+          ],
+          [
+            4,
+            "aa",
+            -1
+          ],
+          [
+            4,
+            "b",
+            75
+          ],
+          [
+            2,
+            "b",
+            75
+          ],
+          [
+            4,
+            "a",
+            2
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "time": 2,
+          "changes": [
+            [
+              "a",
+              2
+            ],
+            [
+              "b",
+              75
+            ]
+          ]
+        },
+        {
+          "time": 3,
+          "changes": [
+            [
+              "b",
+              50
+            ]
+          ]
+        },
+        {
+          "time": 4,
+          "changes": [
+            [
+              "a",
+              2
+            ],
+            [
+              "aa",
+              -1
+            ],
+            [
+              "b",
+              75
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage_notes": [
+    "public p-0 覆盖乱序 time、同一 time 内 key 排序、同一 time 重复 key 取原输入最后一次；p-1 覆盖空输入。",
+    "pair_edge_1: a-0 在每个 time 内 key 都唯一，因此不触发同刻重复或原输入稳定性规则；a-1 仅把 time=2 的一个唯一 key 改成已出现的 key，使同一 time 内 b 重复，必须按原输入顺序保留最后一个 b。",
+    "pair_edge_2: a-2 的所有 key 只出现在一个 time，因此不触发跨 time 重复规则；a-3 仅把一个中间批次的 key 改成已在另一个 time 出现的 x，且 value 相同，要求不能跨 time 合并或去重。",
+    "a-4 同时覆盖同刻重复 key、乱序 time、跨 time 重复 key、相同 value 重复以及 changes 按 key 排序。"
+  ],
+  "test_roles": {
+    "p-0": {
+      "role": "baseline",
+      "weaknesses": []
+    },
+    "p-1": {
+      "role": "baseline",
+      "weaknesses": []
+    },
+    "a-0": {
+      "role": "control",
+      "pair_id": "pair_edge_1",
+      "weaknesses": []
+    },
+    "a-1": {
+      "role": "attack",
+      "pair_id": "pair_edge_1",
+      "weaknesses": [
+        "same_timestamp_stability"
+      ]
+    },
+    "a-2": {
+      "role": "control",
+      "pair_id": "pair_edge_2",
+      "weaknesses": []
+    },
+    "a-3": {
+      "role": "attack",
+      "pair_id": "pair_edge_2",
+      "weaknesses": [
+        "cross_time_overwrite"
+      ]
+    },
+    "a-4": {
+      "role": "attack",
+      "weaknesses": [
+        "same_timestamp_stability",
+        "cross_time_overwrite"
+      ]
+    }
+  }
+}

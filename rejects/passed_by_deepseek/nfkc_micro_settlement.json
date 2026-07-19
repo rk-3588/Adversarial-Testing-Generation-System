@@ -1,0 +1,132 @@
+{
+  "id": "nfkc_micro_settlement",
+  "title": "脏格式微额结算",
+  "statement": "实现一个小规模结算函数。输入为最多 10 条记录，每条记录包含两个数值字符串，分别表示数量和单价。每个数值字符串只会包含以下有限脏格式：全角数字、全角正号、全角负号、全角小数点、ASCII 千位分隔符逗号以及 U+200B 零宽空格；除此之外均为普通十进制数字形式。处理每个数值字符串时，必须先做 Unicode NFKC 规范化，再删除所有 U+200B 和 ASCII 逗号，然后按精确十进制数解析。全角负号在 NFKC 后应作为负号保留，不能丢弃。对每条记录，先计算 数量 * 单价，并使用 ROUND_HALF_UP 规则保留 4 位小数；再将所有记录的四位小数结果累加，最后使用 ROUND_HALF_UP 规则保留 2 位小数。返回值必须是字符串，且始终包含恰好 2 位小数，包括负数和零。空输入的结果为 \"0.00\"。输入顺序就是累加顺序；由于使用 Decimal 精确计算，不允许使用二进制浮点数造成非确定性结果。",
+  "input_desc": "records 是一个列表，长度为 0 到 10。每个元素是长度为 2 的列表 [quantity, unit_price]，两者都是需要按题面规则清洗和解析的数值字符串。",
+  "output_desc": "返回结算总额字符串，按每条乘积先四舍五入到 4 位、总和再四舍五入到 2 位，始终保留恰好 2 位小数。",
+  "signature": "def settle_micro_amount(records: list[list[str]]) -> str:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "fullwidth_minus_preservation",
+    "nfkc_before_cleanup",
+    "decimal_round_half_up",
+    "per_item_rounding_before_sum"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "fullwidth_minus",
+    "zero_width_space",
+    "ascii_thousands_separator",
+    "per_item_rounding",
+    "final_rounding",
+    "sign_contrast"
+  ],
+  "reference_solution": "from decimal import Decimal, ROUND_HALF_UP\nimport unicodedata\n\n\ndef settle_micro_amount(records: list[list[str]]) -> str:\n    q4 = Decimal('0.0001')\n    q2 = Decimal('0.01')\n    total = Decimal('0')\n\n    def parse_number(text: str) -> Decimal:\n        normalized = unicodedata.normalize('NFKC', text)\n        cleaned = normalized.replace(chr(8203), '').replace(',', '')\n        return Decimal(cleaned)\n\n    for quantity_text, price_text in records:\n        quantity = parse_number(quantity_text)\n        price = parse_number(price_text)\n        line = (quantity * price).quantize(q4, rounding=ROUND_HALF_UP)\n        total += line\n\n    return format(total.quantize(q2, rounding=ROUND_HALF_UP), '.2f')\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "records": [
+          [
+            "１２．３４５",
+            "２．００００"
+          ],
+          [
+            "1,000.005",
+            "0.10"
+          ]
+        ]
+      },
+      "expected": "124.69"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "records": [
+          [
+            "－１０．００００",
+            "２．５"
+          ],
+          [
+            "３",
+            "－0.33335"
+          ]
+        ]
+      },
+      "expected": "-26.00"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "records": []
+      },
+      "expected": "0.00"
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "records": [
+          [
+            "－１",
+            "－２．００５"
+          ],
+          [
+            "３",
+            "0.33334"
+          ]
+        ]
+      },
+      "expected": "3.01"
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "records": [
+          [
+            "－1,234.50",
+            "２"
+          ],
+          [
+            "0.0001",
+            "1"
+          ]
+        ]
+      },
+      "expected": "-2469.00"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "records": [
+          [
+            "１．２３４５６",
+            "１"
+          ],
+          [
+            "1.23454",
+            "1"
+          ]
+        ]
+      },
+      "expected": "2.47"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "records": [
+          [
+            "１２​３．４５",
+            "0.10"
+          ],
+          [
+            "＋１,０００",
+            "－0.005"
+          ]
+        ]
+      },
+      "expected": "7.35"
+    }
+  ]
+}

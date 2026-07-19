@@ -1,0 +1,93 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config: &id001
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 0
+    timeoutMs: 70000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config: *id001
+- id: openai:chat:qwen-coder-turbo
+  label: qwen-coder-turbo
+  config: *id001
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config: *id001
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config: *id001
+tests:
+- description: stable_signed_numeric_token_sort
+  vars:
+    statement: |
+      给定一个 token 列表，每个 token 都是一个短小数字标识符，格式为：可选的一个 ASCII 字符 '+' 或 '-'，后面跟至少一个 ASCII 数字 '0' 到 '9'。数字部分允许有任意数量的前导零。需要先按规则理解每个 token 的规范化数值：去掉数字部分的前导零；如果去掉后为空，则该 token 的数值为 0，且 0 没有正负号，'-0'、'+0'、'000' 都表示同一个数值 0；非零数保留其符号，未写符号或写 '+' 都表示正数，写 '-' 表示负数。返回原 token 按其规范化后的数值从小到大排序后的列表。数值相等时，必须保持它们在原输入中的相对顺序。注意排序必须按整数数值意义进行，不能按字符串字典序排序；输入中可能出现远超常规 64 位整数范围的长数字。输入列表可以为空。函数不得修改输入列表本身。
+    input_desc: 'tokens: list[str]，待排序的 token 列表。每个元素均满足题面给出的格式，数字部分只含 ASCII 数字且长度至少为 1。'
+    output_desc: 返回 list[str]，为按规范化数值升序稳定排序后的原 token 列表，元素内容必须保持为输入中的原始字符串。
+    public_examples: |
+      输入：{"tokens":["10","2","001","-3","+2"]}
+      输出：["-3","001","2","+2","10"]
+
+      输入：{"tokens":["-0","+0","000","-0001","1"]}
+      输出：["-0001","-0","+0","000","1"]
+    signature: 'def stable_signed_numeric_token_sort(tokens: list[str]) -> list[str]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/autonomous_round_001/candidates/stable_signed_numeric_token_sort.json
+      timeout: 2
+      wallTimeout: 10
+- description: time_batch_last_write_summary
+  vars:
+    statement: |
+      给定一个事件列表 events，每个事件都是长度为 3 的列表 [time, key, value]。time 是整数，key 是非空字符串，value 是整数。输入事件的整体顺序可能不是按 time 排序的。
+
+      请按 time 升序处理事件。对于同一个 time 内的事件，必须按照它们在原输入列表中的先后顺序判断“最后一次出现”：如果同一 time 内同一个 key 出现多次，只保留原输入中最后一次出现的那个 value。注意，这里的“最后一次”只看原输入顺序，不能因为排序而改变同刻事件的先后。
+
+      返回每个不同 time 的一个批次汇总。每个批次是字典 {"time": time, "changes": changes}，其中 changes 是该 time 保留下来的 key/value 列表，格式为 [[key, value], ...]，并且必须按 key 的字典序升序排列。
+
+      跨 time 的同一个 key 互不合并：如果 key 在多个 time 出现，每个 time 都按该 time 自己的规则输出。即使某个 time 的最终 value 与更早 time 相同，只要该 time 有保留下来的事件，也要在该 time 的 changes 中输出。若 events 为空，返回空列表。
+    input_desc: 'events: 事件列表，每个事件为 [time, key, value]。time 为整数，key 为非空字符串，value 为整数。'
+    output_desc: '按 time 升序排列的批次汇总列表。每个元素为 {"time": time, "changes": [[key, value], ...]}，changes 内按 key 字典序升序排列。'
+    public_examples: |
+      输入：{"events":[[2,"b",20],[1,"a",10],[2,"a",30],[1,"a",11],[2,"aa",40]]}
+      输出：[{"time":1,"changes":[["a",11]]},{"time":2,"changes":[["a",30],["aa",40],["b",20]]}]
+
+      输入：{"events":[]}
+      输出：[]
+    signature: 'def summarize_time_batches(events: list[list[object]]) -> list[dict[str, object]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/autonomous_round_001/candidates/time_batch_last_write_summary.json
+      timeout: 2
+      wallTimeout: 10
+- description: top_level_pipe_fields_depth
+  vars:
+    statement: |
+      给定字符串 s，只包含小写英文字母、'('、')'、'|'，并且括号保证配对合法。请按从左到右顺序解析字段：只有在当前括号深度为 0 时遇到的 '|' 才作为字段分隔符；括号内部的 '|' 是字段文本的一部分。括号字符 '(' 和 ')' 本身不保留到字段文本中。需要保留空字段，例如空字符串表示一个空字段，'||' 表示三个空字段。对每个字段，还要返回该字段在原始输入中出现过的最大括号嵌套深度；顶层文本深度为 0，进入一层括号后深度为 1，依此类推。字段的最大嵌套深度只统计该字段内的字符扫描过程，不受前后字段影响。输出顺序必须与字段在输入中的出现顺序完全一致，不进行排序。
+    input_desc: 's: 待解析字符串，只包含小写字母、''(''、'')''、''|''，括号合法配对。'
+    output_desc: 返回一个列表，每个元素为长度为 2 的列表 [field_text, max_depth]，分别表示去掉括号后的字段文本和该字段的最大括号嵌套深度。
+    public_examples: |
+      输入：{"s":"ab|c"}
+      输出：[["ab",0],["c",0]]
+
+      输入：{"s":""}
+      输出：[["",0]]
+    signature: 'def parse_top_level_fields(s: str) -> list[list[object]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/autonomous_round_001/candidates/top_level_pipe_fields_depth.json
+      timeout: 2
+      wallTimeout: 10

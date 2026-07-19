@@ -1,0 +1,12 @@
+{
+  "completed_valid_ideas": [
+    "bounded_nested_groups",
+    "last_write_priority",
+    "signed_prefix_canonical"
+  ],
+  "attempted": {
+    "bounded_nested_groups": 1,
+    "last_write_priority": 1,
+    "signed_prefix_canonical": 1
+  }
+}

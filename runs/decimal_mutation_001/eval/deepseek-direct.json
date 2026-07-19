@@ -1,0 +1,178 @@
+{
+  "schema_version": "platform-compatible-eval.v1",
+  "results": [
+    {
+      "problem_id": "nfkc_micro_settlement",
+      "problem_path": "candidates\\nfkc_micro_settlement.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 26.837,
+      "response_usage": {
+        "prompt_tokens": 495,
+        "total_tokens": 3410,
+        "completion_tokens": 2915,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2616
+        }
+      },
+      "finish_reason": "stop",
+      "output": "```python\ndef settle_micro_amount(records: list[list[str]]) -> str:\n    from decimal import Decimal, ROUND_HALF_UP\n    import unicodedata\n\n    total = Decimal('0')\n    for qty, price in records:\n        # 1. NFKC 规范化\n        qty = unicodedata.normalize('NFKC', qty)\n        price = unicodedata.normalize('NFKC', price)\n        # 2. 删除零宽空格和 ASCII 逗号\n        qty = qty.replace('\\u200b', '').replace(',', '')\n        price = price.replace('\\u200b', '').replace(',', '')\n        # 3. 解析为 Decimal\n        d_qty = Decimal(qty)\n        d_price = Decimal(price)\n        # 4. 计算乘积并四舍五入到 4 位小数\n        product = d_qty * d_price\n        product_rounded = product.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += product_rounded\n    # 5. 总和四舍五入到 2 位小数\n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return format(total_rounded, '.2f')\n```",
+      "judge": {
+        "problem_id": "nfkc_micro_settlement",
+        "function_name": "settle_micro_amount",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": true,
+        "summary": {
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "errors": 0,
+          "duration_sec": 1.1133
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "records": [
+                [
+                  "１２．３４５",
+                  "２．００００"
+                ],
+                [
+                  "1,000.005",
+                  "0.10"
+                ]
+              ]
+            },
+            "expected": "124.69",
+            "actual": "124.69",
+            "result": "passed"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "records": [
+                [
+                  "－１０．００００",
+                  "２．５"
+                ],
+                [
+                  "３",
+                  "－0.33335"
+                ]
+              ]
+            },
+            "expected": "-26.00",
+            "actual": "-26.00",
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "records": []
+            },
+            "expected": "0.00",
+            "actual": "0.00",
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "－１",
+                  "－２．００５"
+                ],
+                [
+                  "３",
+                  "0.33334"
+                ]
+              ]
+            },
+            "expected": "3.01",
+            "actual": "3.01",
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "－1,234.50",
+                  "２"
+                ],
+                [
+                  "0.0001",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "-2469.00",
+            "actual": "-2469.00",
+            "result": "passed"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "１．２３４５６",
+                  "１"
+                ],
+                [
+                  "1.23454",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2.47",
+            "actual": "2.47",
+            "result": "passed"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "１２​３．４５",
+                  "0.10"
+                ],
+                [
+                  "＋１,０００",
+                  "－0.005"
+                ]
+              ]
+            },
+            "expected": "7.35",
+            "actual": "7.35",
+            "result": "passed"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "",
+        "failure_shape": "",
+        "failed_case_ids": []
+      }
+    }
+  ]
+}

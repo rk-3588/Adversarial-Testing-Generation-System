@@ -1,0 +1,41 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config: &id001
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 0
+    timeoutMs: 70000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config: *id001
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config: *id001
+tests:
+- description: classify_scalar_tokens_bool_before_int
+  vars:
+    statement: |
+      实现函数 classify_scalar_tokens(values)。values 是一个列表，列表中的每个元素只可能是 Python 的 bool、int 或 str。函数必须按输入原顺序为每个元素生成一个字符串 token，并返回这些 token 组成的列表；不得排序、不得去重、不得合并相邻元素。分类规则如下：1）bool 类型输出 B:true 或 B:false，其中 True 对应 B:true，False 对应 B:false；2）int 类型输出 I:<十进制整数>，例如 -12 输出 I:-12，0 输出 I:0；但注意 Python 中 bool 是 int 的子类，因此必须优先识别 bool，True 和 False 不能被当作整数 1 和 0；3）str 类型输出 S:<原字符串>，原字符串内容必须原样保留；如果字符串为空串，也要输出 S:。输入长度可以为 0，返回空列表。所有结果必须完全确定。
+    input_desc: values：list[object]，每个元素只可能是 bool、int 或 str。
+    output_desc: list[str]，与 values 等长，按输入顺序给出每个元素的分类 token。
+    public_examples: |
+      输入：{"values":[0,1,-2,42]}
+      输出：["I:0","I:1","I:-2","I:42"]
+
+      输入：{"values":[0,true,-2,42]}
+      输出：["I:0","B:true","I:-2","I:42"]
+    signature: 'def classify_scalar_tokens(values: list[object]) -> list[str]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: candidates/classify_scalar_tokens_bool_before_int.json
+      timeout: 2
+      wallTimeout: 10

@@ -1,0 +1,405 @@
+{
+  "evalId": "eval-6iB-2026-07-18T09:26:15",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-07-18T09:26:15.468Z",
+    "prompts": [
+      {
+        "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "label": "prompts\\solve_problem_platform.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "id": "4ae067d231093dd60b875ab4d6937bea55df3559c4edfc12b96fcc38f2d887a2",
+        "provider": "deepseek-v4-flash",
+        "metrics": {
+          "score": 0,
+          "testPassCount": 0,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "assertPassCount": 2,
+          "assertFailCount": 3,
+          "totalLatencyMs": 10494,
+          "tokenUsage": {
+            "prompt": 495,
+            "completion": 1025,
+            "cached": 0,
+            "total": 1520,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 1024,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "failed 0/7. p-0: extraction_error could not extract function settle_micro_amount; p-1: extraction_error could not extract function settle_micro_amount; a-0: extraction_error could not extract function settle_micro_amount; a-1: extraction_error could not extract function settle_micro_amount [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function settle_micro_amount; p-1: extraction_error could not extract function settle_micro_amount; a-0: extraction_error could not extract function settle_micro_amount; a-1: extraction_error could not extract function settle_micro_amount [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "failed 0/7. p-0: extraction_error could not extract function settle_micro_amount; p-1: extraction_error could not extract function settle_micro_amount; a-0: extraction_error could not extract function settle_micro_amount; a-1: extraction_error could not extract function settle_micro_amount [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+              "componentResults": [
+                {
+                  "pass": false,
+                  "score": 0,
+                  "reason": "could not extract function settle_micro_amount"
+                },
+                {
+                  "pass": true,
+                  "score": 1,
+                  "reason": "completed within 10s"
+                },
+                {
+                  "pass": true,
+                  "score": 1,
+                  "reason": "no forbidden patterns"
+                },
+                {
+                  "pass": false,
+                  "score": 0,
+                  "reason": "test cases passed 0/7"
+                }
+              ],
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../../assertions/judge_code.js",
+                "config": {
+                  "problemPath": "candidates/nfkc_micro_settlement.json",
+                  "timeout": 2,
+                  "wallTimeout": 10
+                }
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "could not extract function settle_micro_amount",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../../assertions/judge_code.js",
+                "config": {
+                  "problemPath": "candidates/nfkc_micro_settlement.json",
+                  "timeout": 2,
+                  "wallTimeout": 10
+                }
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "completed within 10s",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../../assertions/judge_code.js",
+                "config": {
+                  "problemPath": "candidates/nfkc_micro_settlement.json",
+                  "timeout": 2,
+                  "wallTimeout": 10
+                }
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "no forbidden patterns",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../../assertions/judge_code.js",
+                "config": {
+                  "problemPath": "candidates/nfkc_micro_settlement.json",
+                  "timeout": 2,
+                  "wallTimeout": 10
+                }
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "test cases passed 0/7",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://../../../assertions/judge_code.js",
+                "config": {
+                  "problemPath": "candidates/nfkc_micro_settlement.json",
+                  "timeout": 2,
+                  "wallTimeout": 10
+                }
+              }
+            }
+          ]
+        },
+        "id": "d51ad871-00a9-4af6-9eeb-576b09c7ae19",
+        "latencyMs": 10494,
+        "namedScores": {},
+        "prompt": {
+          "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n实现一个小规模结算函数。输入为最多 10 条记录，每条记录包含两个数值字符串，分别表示数量和单价。每个数值字符串只会包含以下有限脏格式：全角数字、全角正号、全角负号、全角小数点、ASCII 千位分隔符逗号以及 U+200B 零宽空格；除此之外均为普通十进制数字形式。处理每个数值字符串时，必须先做 Unicode NFKC 规范化，再删除所有 U+200B 和 ASCII 逗号，然后按精确十进制数解析。全角负号在 NFKC 后应作为负号保留，不能丢弃。对每条记录，先计算 数量 * 单价，并使用 ROUND_HALF_UP 规则保留 4 位小数；再将所有记录的四位小数结果累加，最后使用 ROUND_HALF_UP 规则保留 2 位小数。返回值必须是字符串，且始终包含恰好 2 位小数，包括负数和零。空输入的结果为 \"0.00\"。输入顺序就是累加顺序；由于使用 Decimal 精确计算，不允许使用二进制浮点数造成非确定性结果。\n\n输入：records 是一个列表，长度为 0 到 10。每个元素是长度为 2 的列表 [quantity, unit_price]，两者都是需要按题面规则清洗和解析的数值字符串。\n输出：返回结算总额字符串，按每条乘积先四舍五入到 4 位、总和再四舍五入到 2 位，始终保留恰好 2 位小数。\n\n公开示例：\n输入：{\"records\":[[\"１２．３４５\",\"２．００００\"],[\"1,000.005\",\"0.10\"]]}；输出：\"124.69\"。\n输入：{\"records\":[[\"－１０．００００\",\"２．５\"],[\"３\",\"－0.33335\"]]}；输出：\"-26.00\"。\n\n函数签名：\ndef settle_micro_amount(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "label": "prompts\\solve_problem_platform.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "config": {}
+        },
+        "promptId": "4ae067d231093dd60b875ab4d6937bea55df3559c4edfc12b96fcc38f2d887a2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:chat:deepseek-v4-flash",
+          "label": "deepseek-v4-flash"
+        },
+        "response": {
+          "output": "Thinking: 我们被要求实现一个函数 settle_micro_amount，接受一个 records 列表，每个元素是 [quantity, unit_price] 字符串列表。需要处理脏格式，使用 NFKC 规范化，然后删除 U+200B 和 ASCII 逗号，然后解析为 Decimal。然后对于每条记录，计算 quantity * unit_price，使用 ROUND_HALF_UP 保留4位小数，然后累加所有结果，最后再使用 ROUND_HALF_UP 保留2位小数。返回字符串，始终有两位小数（包括负数和零）。空输入返回 \"0.00\"。\n\n注意：全角负号在 NFKC 后应作为负号保留。全角数字、正号、负号、小数点等都会在 NFKC 后变成 ASCII 对应字符。具体来说，全角数字（０-９）变成半角数字，全角正号（＋）变成半角加号，全角负号（－）变成半角减号，全角小数点（．）变成半角小数点。另外还有 ASCII 千位分隔符逗号以及 U+200B 零宽空格。先做 NFKC 规范化，然后删除所有 U+200B 和 ASCII 逗号。然后解析为 Decimal。\n\n注意：ROUND_HALF_UP 是 Python Decimal 的 ROUND_HALF_UP 模式。需要导入 Decimal，设置上下文。由于是精确计算，应使用 Decimal 进行计算。\n\n实现步骤：\n1. 导入 decimal 模块，设置 context 的 rounding 为 ROUND_HALF_UP，精度可以设大一些，比如 28 或更高，但注意乘积保留4位小数时也需要四舍五入。我们可以在每次计算时使用 quantize 方法指定舍入。\n2. 函数定义：def settle_micro_amount(records: list[list[str]]) -> str:\n3. 如果 records 为空，返回 \"0.00\"。\n4. 初始化 total = Decimal('0')。\n5. 循环每个记录：\n   - 对于每个字符串，先进行 NFKC 规范化：用 unicodedata.normalize('NFKC', s)。\n   - 然后删除所有 U+200B 和 ASCII 逗号：可以用 replace 或列表推导式。注意 U+200B 是零宽空格，字符 '\\u200b'。ASCII 逗号是 ','。删除后得到干净的字符串。\n   - 解析为 Decimal: Decimal(cleaned_str)。注意：可能会包含负号、小数点、数字。注意：如果字符串是空？但题目说每个数值字符串只包含那些格式，所以应该能解析。\n   - 然后计算 product = quantity_dec * unit_price_dec。\n   - 将 product 四舍五入到4位小数：使用 product.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)。注意：quantize 返回 Decimal 对象。\n   - 累加到 total: total += rounded_product。\n6. 最后 total 四舍五入到2位小数：total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)。\n7. 返回格式化为字符串：使用 str(total) 会得到例如 '124.69'，但注意对于负数，如 '-26.00'，str 会显示 '-26.00'。对于整数，如 0，str(Decimal('0.00')) 是 '0.00'。但需要确保始终有两位小数。quantize 已经保证了两位小数，所以 str 直接返回即可。但注意：如果结果是 -0.00？可能 Decimal 的 -0.00 会显示为 '-0.00'，但题目要求负数和零，可能允许负零？但应该不会出现。不过 safe。\n\n注意：输入示例中，全角负号是 \"－\"（U+FF0D），NFKC 后变成 \"-\"（U+002D）。另外全角正号 \"+\" 变成半角，但正号通常可以省略，但如果有也是允许的。注意：在解析时，如果字符串包含正号，如 \"+1.0\"，Decimal 可以解析吗？可以，Decimal 接受正号。所以没问题。\n\n另外注意：记录中的数量或单价可能包含千位分隔符逗号，如 \"1,000.005\"，NFKC 后逗号不变，然后我们删除逗号，得到 \"1000.005\"。注意：NFKC 不会改变逗号，因为逗号是 ASCII，全角逗号不存在于题目中（题目说只包含全角数字、正负号、小数点，以及 ASCII 逗号，所以逗号就是半角，不需要 NFKC 处理）。所以直接删除即可。\n\n还有 U+200B 零宽空格，\n\n",
+          "tokenUsage": {
+            "total": 1520,
+            "prompt": 495,
+            "completion": 1025,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 1024
+            }
+          },
+          "cached": false,
+          "latencyMs": 10494,
+          "finishReason": "length",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "content-type": "application/json; charset=utf-8",
+                "date": "Sat, 18 Jul 2026 09:27:15 GMT",
+                "grpc-accept-encoding": "gzip",
+                "grpc-encoding": "identity",
+                "req-arrive-time": "1784366825626",
+                "req-cost-time": "10225",
+                "resp-start-time": "1784366835851",
+                "server": "istio-envoy",
+                "transfer-encoding": "chunked",
+                "vary": "Accept-Encoding",
+                "x-envoy-upstream-service-time": "10225",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "nfkc_micro_settlement",
+          "vars": {
+            "statement": "实现一个小规模结算函数。输入为最多 10 条记录，每条记录包含两个数值字符串，分别表示数量和单价。每个数值字符串只会包含以下有限脏格式：全角数字、全角正号、全角负号、全角小数点、ASCII 千位分隔符逗号以及 U+200B 零宽空格；除此之外均为普通十进制数字形式。处理每个数值字符串时，必须先做 Unicode NFKC 规范化，再删除所有 U+200B 和 ASCII 逗号，然后按精确十进制数解析。全角负号在 NFKC 后应作为负号保留，不能丢弃。对每条记录，先计算 数量 * 单价，并使用 ROUND_HALF_UP 规则保留 4 位小数；再将所有记录的四位小数结果累加，最后使用 ROUND_HALF_UP 规则保留 2 位小数。返回值必须是字符串，且始终包含恰好 2 位小数，包括负数和零。空输入的结果为 \"0.00\"。输入顺序就是累加顺序；由于使用 Decimal 精确计算，不允许使用二进制浮点数造成非确定性结果。\n\n输入：records 是一个列表，长度为 0 到 10。每个元素是长度为 2 的列表 [quantity, unit_price]，两者都是需要按题面规则清洗和解析的数值字符串。\n输出：返回结算总额字符串，按每条乘积先四舍五入到 4 位、总和再四舍五入到 2 位，始终保留恰好 2 位小数。",
+            "public_examples": "输入：{\"records\":[[\"１２．３４５\",\"２．００００\"],[\"1,000.005\",\"0.10\"]]}；输出：\"124.69\"。\n输入：{\"records\":[[\"－１０．００００\",\"２．５\"],[\"３\",\"－0.33335\"]]}；输出：\"-26.00\"。",
+            "signature": "[REDACTED]"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://../../../assertions/judge_code.js",
+              "config": {
+                "problemPath": "candidates/nfkc_micro_settlement.json",
+                "timeout": 2,
+                "wallTimeout": 10
+              }
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 495,
+          "completion": 1025,
+          "cached": 0,
+          "total": 1520,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 1024,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "statement": "实现一个小规模结算函数。输入为最多 10 条记录，每条记录包含两个数值字符串，分别表示数量和单价。每个数值字符串只会包含以下有限脏格式：全角数字、全角正号、全角负号、全角小数点、ASCII 千位分隔符逗号以及 U+200B 零宽空格；除此之外均为普通十进制数字形式。处理每个数值字符串时，必须先做 Unicode NFKC 规范化，再删除所有 U+200B 和 ASCII 逗号，然后按精确十进制数解析。全角负号在 NFKC 后应作为负号保留，不能丢弃。对每条记录，先计算 数量 * 单价，并使用 ROUND_HALF_UP 规则保留 4 位小数；再将所有记录的四位小数结果累加，最后使用 ROUND_HALF_UP 规则保留 2 位小数。返回值必须是字符串，且始终包含恰好 2 位小数，包括负数和零。空输入的结果为 \"0.00\"。输入顺序就是累加顺序；由于使用 Decimal 精确计算，不允许使用二进制浮点数造成非确定性结果。\n\n输入：records 是一个列表，长度为 0 到 10。每个元素是长度为 2 的列表 [quantity, unit_price]，两者都是需要按题面规则清洗和解析的数值字符串。\n输出：返回结算总额字符串，按每条乘积先四舍五入到 4 位、总和再四舍五入到 2 位，始终保留恰好 2 位小数。",
+          "public_examples": "输入：{\"records\":[[\"１２．３４５\",\"２．００００\"],[\"1,000.005\",\"0.10\"]]}；输出：\"124.69\"。\n输入：{\"records\":[[\"－１０．００００\",\"２．５\"],[\"３\",\"－0.33335\"]]}；输出：\"-26.00\"。",
+          "signature": "[REDACTED]"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json; charset=utf-8",
+              "date": "Sat, 18 Jul 2026 09:27:15 GMT",
+              "grpc-accept-encoding": "gzip",
+              "grpc-encoding": "identity",
+              "req-arrive-time": "1784366825626",
+              "req-cost-time": "10225",
+              "resp-start-time": "1784366835851",
+              "server": "istio-envoy",
+              "transfer-encoding": "chunked",
+              "vary": "Accept-Encoding",
+              "x-envoy-upstream-service-time": "10225",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 1,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 495,
+        "completion": 1025,
+        "cached": 0,
+        "total": 1520,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 1024,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 10786,
+      "evaluationDurationMs": 10786
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Generated candidate evaluation (platform-compatible)",
+    "prompts": [
+      "file://F:\\.program\\llm-problem-lab\\prompts\\solve_problem_platform.txt"
+    ],
+    "providers": [
+      {
+        "id": "openai:chat:deepseek-v4-flash",
+        "label": "deepseek-v4-flash",
+        "config": {
+          "apiBaseUrl": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "apiKeyEnvar": "[REDACTED]",
+          "temperature": 0,
+          "top_p": 1,
+          "maxRetries": 0,
+          "timeoutMs": 70000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "nfkc_micro_settlement",
+        "vars": {
+          "statement": "实现一个小规模结算函数。输入为最多 10 条记录，每条记录包含两个数值字符串，分别表示数量和单价。每个数值字符串只会包含以下有限脏格式：全角数字、全角正号、全角负号、全角小数点、ASCII 千位分隔符逗号以及 U+200B 零宽空格；除此之外均为普通十进制数字形式。处理每个数值字符串时，必须先做 Unicode NFKC 规范化，再删除所有 U+200B 和 ASCII 逗号，然后按精确十进制数解析。全角负号在 NFKC 后应作为负号保留，不能丢弃。对每条记录，先计算 数量 * 单价，并使用 ROUND_HALF_UP 规则保留 4 位小数；再将所有记录的四位小数结果累加，最后使用 ROUND_HALF_UP 规则保留 2 位小数。返回值必须是字符串，且始终包含恰好 2 位小数，包括负数和零。空输入的结果为 \"0.00\"。输入顺序就是累加顺序；由于使用 Decimal 精确计算，不允许使用二进制浮点数造成非确定性结果。\n\n输入：records 是一个列表，长度为 0 到 10。每个元素是长度为 2 的列表 [quantity, unit_price]，两者都是需要按题面规则清洗和解析的数值字符串。\n输出：返回结算总额字符串，按每条乘积先四舍五入到 4 位、总和再四舍五入到 2 位，始终保留恰好 2 位小数。",
+          "public_examples": "输入：{\"records\":[[\"１２．３４５\",\"２．００００\"],[\"1,000.005\",\"0.10\"]]}；输出：\"124.69\"。\n输入：{\"records\":[[\"－１０．００００\",\"２．５\"],[\"３\",\"－0.33335\"]]}；输出：\"-26.00\"。",
+          "signature": "[REDACTED]"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://../../../assertions/judge_code.js",
+            "config": {
+              "problemPath": "candidates/nfkc_micro_settlement.json",
+              "timeout": 2,
+              "wallTimeout": 10
+            }
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "runs/decimal_mutation_001/eval/deepseek.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {}
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.121.17",
+    "nodeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-07-18T09:26:26.580Z",
+    "evaluationCreatedAt": "2026-07-18T09:26:15.468Z"
+  },
+  "vars": [
+    "statement",
+    "public_examples",
+    "signature"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 1,
+    "cache": false
+  }
+}

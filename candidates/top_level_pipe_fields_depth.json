@@ -1,0 +1,146 @@
+{
+  "id": "top_level_pipe_fields_depth",
+  "title": "顶层竖线字段解析",
+  "statement": "给定字符串 s，只包含小写英文字母、'('、')'、'|'，并且括号保证配对合法。请按从左到右顺序解析字段：只有在当前括号深度为 0 时遇到的 '|' 才作为字段分隔符；括号内部的 '|' 是字段文本的一部分。括号字符 '(' 和 ')' 本身不保留到字段文本中。需要保留空字段，例如空字符串表示一个空字段，'||' 表示三个空字段。对每个字段，还要返回该字段在原始输入中出现过的最大括号嵌套深度；顶层文本深度为 0，进入一层括号后深度为 1，依此类推。字段的最大嵌套深度只统计该字段内的字符扫描过程，不受前后字段影响。输出顺序必须与字段在输入中的出现顺序完全一致，不进行排序。",
+  "input_desc": "s: 待解析字符串，只包含小写字母、'('、')'、'|'，括号合法配对。",
+  "output_desc": "返回一个列表，每个元素为长度为 2 的列表 [field_text, max_depth]，分别表示去掉括号后的字段文本和该字段的最大括号嵌套深度。",
+  "signature": "def parse_top_level_fields(s: str) -> list[list[object]]:",
+  "forbidden": [
+    ".split("
+  ],
+  "target_weaknesses": [
+    "top_level_separator",
+    "nested_depth_tracking",
+    "empty_field_preservation",
+    "state_reset_between_fields"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "consecutive_separators",
+    "nested_pipe",
+    "depth_decrement",
+    "trailing_empty",
+    "control_no_parentheses"
+  ],
+  "reference_solution": "def parse_top_level_fields(s: str) -> list[list[object]]:\n    result = []\n    chars = []\n    depth = 0\n    max_depth = 0\n\n    for ch in s:\n        if ch == '(':\n            depth += 1\n            if depth > max_depth:\n                max_depth = depth\n        elif ch == ')':\n            depth -= 1\n        elif ch == '|' and depth == 0:\n            result.append([''.join(chars), max_depth])\n            chars = []\n            max_depth = 0\n        else:\n            chars.append(ch)\n\n    result.append([''.join(chars), max_depth])\n    return result",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "s": "ab|c"
+      },
+      "expected": [
+        [
+          "ab",
+          0
+        ],
+        [
+          "c",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "s": "a(b|c)d|e"
+      },
+      "expected": [
+        [
+          "ab|cd",
+          1
+        ],
+        [
+          "e",
+          0
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "s": ""
+      },
+      "expected": [
+        [
+          "",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "s": "||"
+      },
+      "expected": [
+        [
+          "",
+          0
+        ],
+        [
+          "",
+          0
+        ],
+        [
+          "",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "s": "(a|(b|c))|d"
+      },
+      "expected": [
+        [
+          "a|b|c",
+          2
+        ],
+        [
+          "d",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "s": "a(b(c)d)e|f(g)h"
+      },
+      "expected": [
+        [
+          "abcde",
+          2
+        ],
+        [
+          "fgh",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "s": "((a)|)|(|b)|"
+      },
+      "expected": [
+        [
+          "a|",
+          2
+        ],
+        [
+          "|b",
+          1
+        ],
+        [
+          "",
+          0
+        ]
+      ]
+    }
+  ]
+}

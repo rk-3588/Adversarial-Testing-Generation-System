@@ -1,0 +1,389 @@
+{
+  "id": "stable_casefold_empty_fields_sort",
+  "title": "稳定排序带空字段",
+  "statement": "给定一个二维字符串列表 rows，表示若干行记录。请返回一个新的列表，包含 rows 中所有原始行，按以下规则稳定排序：\n\n1. 只使用每行的第 0 列和第 1 列作为排序键，其他列必须原样保留但不参与排序。\n2. 如果某行缺少第 0 列或第 1 列，该字段按空字符串 \"\" 处理。\n3. 对每个参与排序的字段，空字符串总是排在所有非空字符串之后。\n4. 非空字符串比较时使用 Python 的 casefold() 结果按字典序升序比较，因此大小写不同但 casefold() 相同的字段视为相等。\n5. 先比较第 0 列；第 0 列按上述规则相等时，再比较第 1 列。\n6. 如果两行的第 0 列和第 1 列排序键都相等，必须保持它们在输入中的相对顺序。\n7. 返回值必须是排序后的新列表，不要求深拷贝行对象；不得丢失、修改或补全任何字段。\n\n输入规模很小：0 <= len(rows) <= 50，每行长度 0 <= len(row) <= 5，每个字符串长度 0 <= len(s) <= 20。结果必须完全确定。",
+  "input_desc": "rows: list[list[str]]，待排序的记录列表；每一行是字符串列表，可能为空或缺少参与排序的字段。",
+  "output_desc": "返回按题面规则稳定排序后的 list[list[str]]，行内容保持原样。",
+  "signature": "def stable_casefold_empty_fields_sort(rows: list[list[str]]) -> list[list[str]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "stable_sort_tie_preservation",
+    "casefold_key_without_case_tiebreak",
+    "empty_field_last",
+    "missing_field_as_empty",
+    "preserve_extra_columns"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "missing_columns",
+    "empty_field_last",
+    "case_tie_stability",
+    "duplicate_key",
+    "extra_columns_preserved",
+    "second_column_sort"
+  ],
+  "reference_solution": "def stable_casefold_empty_fields_sort(rows: list[list[str]]) -> list[list[str]]:\n    def field(row: list[str], index: int) -> str:\n        return row[index] if index < len(row) else \"\"\n\n    def part(value: str) -> tuple[int, str]:\n        if value == \"\":\n            return (1, \"\")\n        return (0, value.casefold())\n\n    return sorted(rows, key=lambda row: (part(field(row, 0)), part(field(row, 1))))\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "rows": [
+          [
+            "bob",
+            "x"
+          ],
+          [
+            "Alice",
+            "z"
+          ],
+          [
+            "alice",
+            "a"
+          ],
+          [
+            "",
+            "m"
+          ],
+          [
+            "Bob",
+            "a"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "alice",
+          "a"
+        ],
+        [
+          "Alice",
+          "z"
+        ],
+        [
+          "Bob",
+          "a"
+        ],
+        [
+          "bob",
+          "x"
+        ],
+        [
+          "",
+          "m"
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "rows": [
+          [
+            "Ann",
+            "b",
+            "keep"
+          ],
+          [
+            "ann",
+            "B",
+            "later"
+          ],
+          [
+            "Ann",
+            "",
+            "empty-second"
+          ],
+          [
+            "ann",
+            "a"
+          ],
+          [
+            "Ann",
+            "A",
+            "tie"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "ann",
+          "a"
+        ],
+        [
+          "Ann",
+          "A",
+          "tie"
+        ],
+        [
+          "Ann",
+          "b",
+          "keep"
+        ],
+        [
+          "ann",
+          "B",
+          "later"
+        ],
+        [
+          "Ann",
+          "",
+          "empty-second"
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "rows": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "rows": [
+          [],
+          [
+            "",
+            "a"
+          ],
+          [
+            "z"
+          ],
+          [
+            "A"
+          ],
+          [
+            "a",
+            ""
+          ],
+          [
+            "A",
+            "b"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "A",
+          "b"
+        ],
+        [
+          "A"
+        ],
+        [
+          "a",
+          ""
+        ],
+        [
+          "z"
+        ],
+        [
+          "",
+          "a"
+        ],
+        []
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "rows": [
+          [
+            "key",
+            "Same",
+            "1"
+          ],
+          [
+            "KEY",
+            "same",
+            "2"
+          ],
+          [
+            "Key",
+            "SAME",
+            "3"
+          ],
+          [
+            "key",
+            "same",
+            "4"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "key",
+          "Same",
+          "1"
+        ],
+        [
+          "KEY",
+          "same",
+          "2"
+        ],
+        [
+          "Key",
+          "SAME",
+          "3"
+        ],
+        [
+          "key",
+          "same",
+          "4"
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "rows": [
+          [
+            "b",
+            ""
+          ],
+          [
+            "B",
+            "a"
+          ],
+          [
+            "a",
+            "z"
+          ],
+          [
+            "A",
+            ""
+          ],
+          [
+            "a",
+            "Y"
+          ],
+          [
+            "",
+            "a"
+          ],
+          [
+            "c",
+            "a"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          "Y"
+        ],
+        [
+          "a",
+          "z"
+        ],
+        [
+          "A",
+          ""
+        ],
+        [
+          "B",
+          "a"
+        ],
+        [
+          "b",
+          ""
+        ],
+        [
+          "c",
+          "a"
+        ],
+        [
+          "",
+          "a"
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "rows": [
+          [
+            "Zoo",
+            "alpha",
+            "1",
+            "x"
+          ],
+          [
+            "apple",
+            "Beta"
+          ],
+          [
+            "Apple",
+            "alpha",
+            "kept"
+          ],
+          [
+            "apple",
+            "ALPHA",
+            "later"
+          ],
+          [
+            "banana",
+            "",
+            "tail"
+          ],
+          [
+            "Banana",
+            "aardvark"
+          ],
+          [
+            "",
+            "nonempty"
+          ],
+          [
+            "APPLE",
+            "beta",
+            "case"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "Apple",
+          "alpha",
+          "kept"
+        ],
+        [
+          "apple",
+          "ALPHA",
+          "later"
+        ],
+        [
+          "apple",
+          "Beta"
+        ],
+        [
+          "APPLE",
+          "beta",
+          "case"
+        ],
+        [
+          "Banana",
+          "aardvark"
+        ],
+        [
+          "banana",
+          "",
+          "tail"
+        ],
+        [
+          "Zoo",
+          "alpha",
+          "1",
+          "x"
+        ],
+        [
+          "",
+          "nonempty"
+        ]
+      ]
+    }
+  ]
+}

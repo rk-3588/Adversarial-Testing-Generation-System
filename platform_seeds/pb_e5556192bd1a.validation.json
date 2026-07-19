@@ -1,0 +1,110 @@
+{
+  "problem_id": "pb_e5556192bd1a",
+  "valid": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "public_tests": 2,
+    "hidden_tests": 5,
+    "reference_passed": true
+  },
+  "issues": [],
+  "reference_report": {
+    "problem_id": "pb_e5556192bd1a",
+    "function_name": "count_necklace_colorings",
+    "valid_extraction": true,
+    "extraction_error": null,
+    "uses_forbidden": [],
+    "passed": true,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "duration_sec": 1.4026
+    },
+    "cases": [
+      {
+        "id": "p-0",
+        "group": "public",
+        "kwargs": {
+          "n": 3,
+          "m": 3
+        },
+        "expected": 1,
+        "actual": 1,
+        "result": "passed"
+      },
+      {
+        "id": "p-1",
+        "group": "public",
+        "kwargs": {
+          "n": 4,
+          "m": 2
+        },
+        "expected": 1,
+        "actual": 1,
+        "result": "passed"
+      },
+      {
+        "id": "a-0",
+        "group": "hidden",
+        "kwargs": {
+          "n": 3,
+          "m": 1
+        },
+        "expected": 0,
+        "actual": 0,
+        "result": "passed"
+      },
+      {
+        "id": "a-1",
+        "group": "hidden",
+        "kwargs": {
+          "n": 5,
+          "m": 2
+        },
+        "expected": 0,
+        "actual": 0,
+        "result": "passed"
+      },
+      {
+        "id": "a-2",
+        "group": "hidden",
+        "kwargs": {
+          "n": 6,
+          "m": 3
+        },
+        "expected": 13,
+        "actual": 13,
+        "result": "passed"
+      },
+      {
+        "id": "a-3",
+        "group": "hidden",
+        "kwargs": {
+          "n": 10,
+          "m": 3
+        },
+        "expected": 78,
+        "actual": 78,
+        "result": "passed"
+      },
+      {
+        "id": "a-4",
+        "group": "hidden",
+        "kwargs": {
+          "n": 7,
+          "m": 4
+        },
+        "expected": 156,
+        "actual": 156,
+        "result": "passed"
+      }
+    ],
+    "wall_timeout_hit": false,
+    "failure_signature": "",
+    "failure_shape": "",
+    "failed_case_ids": []
+  }
+}

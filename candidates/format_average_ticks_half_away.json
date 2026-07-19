@@ -1,0 +1,94 @@
+{
+  "id": "format_average_ticks_half_away",
+  "title": "精确格式化平均刻度",
+  "statement": "实现函数 format_average_ticks(total_ticks, count)。total_ticks 表示若干刻度值的总和，可以为正、负或 0，且绝对值最大可达 10^30；count 是正整数。你需要精确计算 total_ticks / count，并按传统四舍五入保留两位小数后，返回固定两位小数字符串。\n\n舍入规则：保留两位小数，即舍入到最接近的 0.01；如果恰好位于两个 0.01 的中点，则向远离 0 的方向舍入。例如 1.005 应返回 \"1.01\"，-1.005 应返回 \"-1.01\"。Python 内置 round 使用银行家舍入，不符合本题要求。\n\n输出规则：返回字符串必须始终包含小数点和两位小数；如果舍入后的结果为 0，必须返回 \"0.00\"，不能返回 \"-0.00\"。不得依赖浮点数计算，因为大整数和半点舍入会导致精度或规则错误。",
+  "input_desc": "total_ticks: 整数，总刻度值，可正可负可为 0，绝对值不超过 10^30。count: 正整数，表示数量。",
+  "output_desc": "按传统四舍五入且恰好半点远离 0 保留两位小数后的固定两位字符串。",
+  "signature": "def format_average_ticks(total_ticks: int, count: int) -> str:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "half_away_from_zero",
+    "negative_rounding_direction",
+    "large_integer_precision",
+    "fixed_two_decimal_format"
+  ],
+  "coverage_requirements": [
+    "positive_half_cent",
+    "negative_half_cent",
+    "below_half_control",
+    "negative_below_half",
+    "large_integer",
+    "rounded_zero",
+    "integer_result"
+  ],
+  "reference_solution": "def format_average_ticks(total_ticks: int, count: int) -> str:\n    negative = total_ticks < 0\n    scaled = abs(total_ticks) * 100\n    whole_cents, rem = divmod(scaled, count)\n    if rem * 2 >= count:\n        whole_cents += 1\n    if whole_cents == 0:\n        return \"0.00\"\n    units = whole_cents // 100\n    cents = whole_cents % 100\n    sign = \"-\" if negative else \"\"\n    return f\"{sign}{units}.{cents:02d}\"",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "total_ticks": 1005,
+        "count": 1000
+      },
+      "expected": "1.01"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "total_ticks": -1005,
+        "count": 1000
+      },
+      "expected": "-1.01"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "total_ticks": 1004,
+        "count": 1000
+      },
+      "expected": "1.00"
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "total_ticks": -1004,
+        "count": 1000
+      },
+      "expected": "-1.00"
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "total_ticks": 1,
+        "count": 300
+      },
+      "expected": "0.00"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "total_ticks": 1000000000000000000000000000005,
+        "count": 100
+      },
+      "expected": "10000000000000000000000000000.05"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "total_ticks": 42,
+        "count": 7
+      },
+      "expected": "6.00"
+    }
+  ],
+  "test_roles": {
+    "p-0": {"role": "control", "pair_id": "sign_half_pair", "weaknesses": []},
+    "p-1": {"role": "attack", "pair_id": "sign_half_pair", "weaknesses": ["negative_rounding_direction"]},
+    "a-0": {"role": "control", "pair_id": "below_half_pair", "weaknesses": []},
+    "a-1": {"role": "attack", "pair_id": "below_half_pair", "weaknesses": ["negative_rounding_direction"]},
+    "a-2": {"role": "baseline", "weaknesses": []},
+    "a-3": {"role": "attack", "weaknesses": ["large_integer_precision", "half_away_from_zero"]},
+    "a-4": {"role": "baseline", "weaknesses": []}
+  }
+}

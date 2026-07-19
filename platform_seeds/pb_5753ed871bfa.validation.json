@@ -1,0 +1,316 @@
+{
+  "problem_id": "pb_5753ed871bfa",
+  "valid": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "public_tests": 2,
+    "hidden_tests": 5,
+    "reference_passed": true
+  },
+  "issues": [
+    {
+      "level": "warning",
+      "code": "duplicate_kwargs",
+      "message": "hidden_tests[2].kwargs duplicates hidden_tests[0]"
+    }
+  ],
+  "reference_report": {
+    "problem_id": "pb_5753ed871bfa",
+    "function_name": "parse_config",
+    "valid_extraction": true,
+    "extraction_error": null,
+    "uses_forbidden": [],
+    "passed": true,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "duration_sec": 1.2861
+    },
+    "cases": [
+      {
+        "id": "p-0",
+        "group": "public",
+        "kwargs": {
+          "lines": [
+            "a=1",
+            "b=2",
+            "a=3"
+          ]
+        },
+        "expected": [
+          [
+            "a",
+            "3"
+          ],
+          [
+            "b",
+            "2"
+          ]
+        ],
+        "actual": [
+          [
+            "a",
+            "3"
+          ],
+          [
+            "b",
+            "2"
+          ]
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "p-1",
+        "group": "public",
+        "kwargs": {
+          "lines": [
+            "# comment",
+            "x=1=2",
+            "y=hello#world"
+          ]
+        },
+        "expected": [
+          [
+            "x",
+            "1=2"
+          ],
+          [
+            "y",
+            "hello#world"
+          ]
+        ],
+        "actual": [
+          [
+            "x",
+            "1=2"
+          ],
+          [
+            "y",
+            "hello#world"
+          ]
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-0",
+        "group": "hidden",
+        "kwargs": {
+          "lines": [
+            "​​# should be comment",
+            "a=1",
+            "⁠a=2",
+            "a⁠=3",
+            "a=4",
+            "﻿key=5"
+          ]
+        },
+        "expected": [
+          [
+            "a",
+            "4"
+          ],
+          [
+            "a⁠",
+            "3"
+          ],
+          [
+            "key",
+            "5"
+          ]
+        ],
+        "actual": [
+          [
+            "a",
+            "4"
+          ],
+          [
+            "a⁠",
+            "3"
+          ],
+          [
+            "key",
+            "5"
+          ]
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-1",
+        "group": "hidden",
+        "kwargs": {
+          "lines": [
+            "‍ =join",
+            "=empty_value",
+            "=‍",
+            "=​"
+          ]
+        },
+        "expected": [],
+        "actual": [],
+        "result": "passed"
+      },
+      {
+        "id": "a-2",
+        "group": "hidden",
+        "kwargs": {
+          "lines": [
+            "​​# should be comment",
+            "a=1",
+            "⁠a=2",
+            "a⁠=3",
+            "a=4",
+            "﻿key=5"
+          ]
+        },
+        "expected": [
+          [
+            "a",
+            "4"
+          ],
+          [
+            "a⁠",
+            "3"
+          ],
+          [
+            "key",
+            "5"
+          ]
+        ],
+        "actual": [
+          [
+            "a",
+            "4"
+          ],
+          [
+            "a⁠",
+            "3"
+          ],
+          [
+            "key",
+            "5"
+          ]
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-3",
+        "group": "hidden",
+        "kwargs": {
+          "lines": [
+            "path=/a=b/c",
+            "token=abc#def",
+            "token=",
+            "token=final=ok"
+          ]
+        },
+        "expected": [
+          [
+            "path",
+            "/a=b/c"
+          ],
+          [
+            "token",
+            "final=ok"
+          ]
+        ],
+        "actual": [
+          [
+            "path",
+            "/a=b/c"
+          ],
+          [
+            "token",
+            "final=ok"
+          ]
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-4",
+        "group": "hidden",
+        "kwargs": {
+          "lines": [
+            "​#comment",
+            "​ =first",
+            "=override",
+            " = ",
+            " a\t=1",
+            "a=",
+            "a= ",
+            "a==#==",
+            "​key​=1",
+            " key\t=2",
+            "\tkey=3",
+            "key=\t",
+            "key=",
+            "key=4",
+            "abc =5",
+            "abc =6",
+            "abc\t=7",
+            "=="
+          ]
+        },
+        "expected": [
+          [
+            "",
+            "="
+          ],
+          [
+            "a",
+            "=#=="
+          ],
+          [
+            "abc",
+            "7"
+          ],
+          [
+            "abc ",
+            "5"
+          ],
+          [
+            "key",
+            "4"
+          ],
+          [
+            "key​",
+            "1"
+          ]
+        ],
+        "actual": [
+          [
+            "",
+            "="
+          ],
+          [
+            "a",
+            "=#=="
+          ],
+          [
+            "abc",
+            "7"
+          ],
+          [
+            "abc ",
+            "5"
+          ],
+          [
+            "key",
+            "4"
+          ],
+          [
+            "key​",
+            "1"
+          ]
+        ],
+        "result": "passed"
+      }
+    ],
+    "wall_timeout_hit": false,
+    "failure_signature": "",
+    "failure_shape": "",
+    "failed_case_ids": []
+  }
+}

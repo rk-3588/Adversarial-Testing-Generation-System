@@ -1,0 +1,1786 @@
+{
+  "schema_version": "platform-compatible-eval.v1",
+  "results": [
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "problem_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 50.923,
+      "response_usage": {
+        "prompt_tokens": 477,
+        "total_tokens": 5302,
+        "completion_tokens": 4825,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4491
+        }
+      },
+      "finish_reason": "stop",
+      "output": "```python\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    import unicodedata\n\n    def unicode_trim(s: str) -> str:\n        # 鍒犻櫎棣栧熬鎵€鏈?Unicode 绌虹櫧瀛楃 (Zs, Zl, Zp) 鍜屾牸寮忔帶鍒跺瓧绗?(Cf)\n        left = 0\n        while left < len(s):\n            cat = unicodedata.category(s[left])\n            if cat in ('Zs', 'Zl', 'Zp') or cat == 'Cf':\n                left += 1\n            else:\n                break\n        right = len(s) - 1\n        while right >= left:\n            cat = unicodedata.category(s[right])\n            if cat in ('Zs', 'Zl', 'Zp') or cat == 'Cf':\n                right -= 1\n            else:\n                break\n        return s[left:right+1]\n\n    config = {}\n    for line in lines:\n        line = unicode_trim(line)\n        if not line:\n            continue\n        if line[0] == '#':\n            continue\n        eq_idx = line.find('=')\n        if eq_idx == -1:\n            continue\n        key_part = line[:eq_idx]\n        value = line[eq_idx+1:]\n        key = key_part.strip(' \\t')\n        if value == '':\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n\n    sorted_items = sorted(config.items(), key=lambda x: x[0])\n    return [[k, v] for k, v in sorted_items]\n```",
+      "judge": {
+        "problem_id": "pb_5753ed871bfa",
+        "function_name": "parse_config",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": true,
+        "summary": {
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "errors": 0,
+          "duration_sec": 1.3135
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "lines": [
+                "a=1",
+                "b=2",
+                "a=3"
+              ]
+            },
+            "expected": [
+              [
+                "a",
+                "3"
+              ],
+              [
+                "b",
+                "2"
+              ]
+            ],
+            "actual": [
+              [
+                "a",
+                "3"
+              ],
+              [
+                "b",
+                "2"
+              ]
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "lines": [
+                "# comment",
+                "x=1=2",
+                "y=hello#world"
+              ]
+            },
+            "expected": [
+              [
+                "x",
+                "1=2"
+              ],
+              [
+                "y",
+                "hello#world"
+              ]
+            ],
+            "actual": [
+              [
+                "x",
+                "1=2"
+              ],
+              [
+                "y",
+                "hello#world"
+              ]
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥嬧€? should be comment",
+                "a=1",
+                "鈦燼=2",
+                "a鈦?3",
+                "a=4",
+                "锘縦ey=5"
+              ]
+            },
+            "expected": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "a鈦?,
+                "3"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "actual": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "a鈦?,
+                "3"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥?=join",
+                "=empty_value",
+                "=鈥?,
+                "=鈥?
+              ]
+            },
+            "expected": [],
+            "actual": [],
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥嬧€? should be comment",
+                "a=1",
+                "鈦燼=2",
+                "a鈦?3",
+                "a=4",
+                "锘縦ey=5"
+              ]
+            },
+            "expected": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "a鈦?,
+                "3"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "actual": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "a鈦?,
+                "3"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "path=/a=b/c",
+                "token=abc#def",
+                "token=",
+                "token=final=ok"
+              ]
+            },
+            "expected": [
+              [
+                "path",
+                "/a=b/c"
+              ],
+              [
+                "token",
+                "final=ok"
+              ]
+            ],
+            "actual": [
+              [
+                "path",
+                "/a=b/c"
+              ],
+              [
+                "token",
+                "final=ok"
+              ]
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥?comment",
+                "鈥?=first",
+                "=override",
+                "聽=聽",
+                " a\t=1",
+                "a=",
+                "a= ",
+                "a==#==",
+                "鈥媖ey鈥?1",
+                " key\t=2",
+                "\tkey=3",
+                "key=\t",
+                "key=",
+                "key=4",
+                "abc聽=5",
+                "abc =6",
+                "abc\t=7",
+                "=="
+              ]
+            },
+            "expected": [
+              [
+                "",
+                "="
+              ],
+              [
+                "a",
+                "=#=="
+              ],
+              [
+                "abc",
+                "7"
+              ],
+              [
+                "abc聽",
+                "5"
+              ],
+              [
+                "key",
+                "4"
+              ],
+              [
+                "key鈥?,
+                "1"
+              ]
+            ],
+            "actual": [
+              [
+                "",
+                "="
+              ],
+              [
+                "a",
+                "=#=="
+              ],
+              [
+                "abc",
+                "7"
+              ],
+              [
+                "abc聽",
+                "5"
+              ],
+              [
+                "key",
+                "4"
+              ],
+              [
+                "key鈥?,
+                "1"
+              ]
+            ],
+            "result": "passed"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "",
+        "failure_shape": "",
+        "failed_case_ids": []
+      }
+    },
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "problem_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "model": "qwen3.7-plus",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "problem_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "model": "qwen-coder-turbo",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 4.699,
+      "response_usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 144,
+        "total_tokens": 657
+      },
+      "finish_reason": "stop",
+      "output": "```python\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    import unicodedata\n\n    config = {}\n\n    for line in lines:\n        trimmed_line = ''.join(c for c in line if not unicodedata.category(c).startswith('Z') and unicodedata.category(c) != 'Cf')\n        \n        if not trimmed_line or trimmed_line.startswith('#') or '=' not in trimmed_line:\n            continue\n        \n        key_part, value = trimmed_line.split('=', 1)\n        key = key_part.strip()\n        \n        if value == '':\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n    \n    return sorted(config.items())\n```",
+      "judge": {
+        "problem_id": "pb_5753ed871bfa",
+        "function_name": "parse_config",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": false,
+        "summary": {
+          "total": 7,
+          "passed": 1,
+          "failed": 6,
+          "errors": 0,
+          "duration_sec": 1.7299
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "lines": [
+                "a=1",
+                "b=2",
+                "a=3"
+              ]
+            },
+            "expected": [
+              [
+                "a",
+                "3"
+              ],
+              [
+                "b",
+                "2"
+              ]
+            ],
+            "actual": [
+              [
+                "a",
+                "3"
+              ],
+              [
+                "b",
+                "2"
+              ]
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "lines": [
+                "# comment",
+                "x=1=2",
+                "y=hello#world"
+              ]
+            },
+            "expected": [
+              [
+                "x",
+                "1=2"
+              ],
+              [
+                "y",
+                "hello#world"
+              ]
+            ],
+            "actual": [
+              [
+                "x",
+                "1=2"
+              ],
+              [
+                "y",
+                "hello#world"
+              ]
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥嬧€? should be comment",
+                "a=1",
+                "鈦燼=2",
+                "a鈦?3",
+                "a=4",
+                "锘縦ey=5"
+              ]
+            },
+            "expected": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "a鈦?,
+                "3"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "actual": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥?=join",
+                "=empty_value",
+                "=鈥?,
+                "=鈥?
+              ]
+            },
+            "expected": [],
+            "actual": [],
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥嬧€? should be comment",
+                "a=1",
+                "鈦燼=2",
+                "a鈦?3",
+                "a=4",
+                "锘縦ey=5"
+              ]
+            },
+            "expected": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "a鈦?,
+                "3"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "actual": [
+              [
+                "a",
+                "4"
+              ],
+              [
+                "key",
+                "5"
+              ]
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "path=/a=b/c",
+                "token=abc#def",
+                "token=",
+                "token=final=ok"
+              ]
+            },
+            "expected": [
+              [
+                "path",
+                "/a=b/c"
+              ],
+              [
+                "token",
+                "final=ok"
+              ]
+            ],
+            "actual": [
+              [
+                "path",
+                "/a=b/c"
+              ],
+              [
+                "token",
+                "final=ok"
+              ]
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "lines": [
+                "鈥?comment",
+                "鈥?=first",
+                "=override",
+                "聽=聽",
+                " a\t=1",
+                "a=",
+                "a= ",
+                "a==#==",
+                "鈥媖ey鈥?1",
+                " key\t=2",
+                "\tkey=3",
+                "key=\t",
+                "key=",
+                "key=4",
+                "abc聽=5",
+                "abc =6",
+                "abc\t=7",
+                "=="
+              ]
+            },
+            "expected": [
+              [
+                "",
+                "="
+              ],
+              [
+                "a",
+                "=#=="
+              ],
+              [
+                "abc",
+                "7"
+              ],
+              [
+                "abc聽",
+                "5"
+              ],
+              [
+                "key",
+                "4"
+              ],
+              [
+                "key鈥?,
+                "1"
+              ]
+            ],
+            "actual": [
+              [
+                "",
+                "="
+              ],
+              [
+                "a",
+                "=#=="
+              ],
+              [
+                "abc",
+                "7"
+              ],
+              [
+                "key",
+                "4"
+              ]
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "a-0:wrong_output:ef4ef48c44d9|a-2:wrong_output:ef4ef48c44d9|a-3:wrong_output:8b653553bdbe|a-4:wrong_output:e9be1fa22782|p-0:wrong_output:ff5868eaafc6|p-1:wrong_output:cebf6244d7f6",
+        "failure_shape": "a-0:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output",
+        "failed_case_ids": [
+          "a-0",
+          "a-2",
+          "a-3",
+          "a-4",
+          "p-0",
+          "p-1"
+        ]
+      }
+    },
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "problem_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "model": "glm-5.2",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "problem_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "model": "kimi-k2.7-code",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "problem_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "problem_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "model": "qwen3.7-plus",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "problem_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "model": "qwen-coder-turbo",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 13.569,
+      "response_usage": {
+        "prompt_tokens": 472,
+        "completion_tokens": 613,
+        "total_tokens": 1085
+      },
+      "finish_reason": "stop",
+      "output": "```python\ndef count_necklace_colorings(n: int, m: int) -> int:\n    MOD = 998244353\n    \n    if m == 1:\n        return 0\n    \n    if n % 2 == 1 and m == 2:\n        return 0\n    \n    def pow_mod(a, b):\n        result = 1\n        while b > 0:\n            if b % 2 == 1:\n                result = (result * a) % MOD\n            a = (a * a) % MOD\n            b //= 2\n        return result\n    \n    def catalan_number(k):\n        C = [0] * (k + 1)\n        C[0], C[1] = 1, 1\n        for i in range(2, k + 1):\n            C[i] = ((2 * (2 * i - 1) * C[i - 1]) // i) % MOD\n        return C\n    \n    def chromatic_polynomial_cyclic(n, m):\n        C = catalan_number(n)\n        sum_poly = 0\n        for k in range(n):\n            coeff = pow_mod(m, n - k - 1)\n            sum_poly += (-1) ** k * coeff * C[k]\n        return (sum_poly * pow_mod(n, MOD - 2)) % MOD\n    \n    def chromatic_polynomial_dihedral(n, m):\n        if n % 2 == 0:\n            return (pow_mod(m, n) + pow_mod(m - 1, n)) * pow_mod(2, MOD - 2) // 2 % MOD\n        else:\n            odd_sum = 0\n            even_sum = 0\n            for k in range((n + 1) // 2):\n                coeff = pow_mod(m, n - 2 * k - 1)\n                odd_sum += (-1) ** k * coeff\n            for k in range(n // 2):\n                coeff = pow_mod(m - 1, n - 2 * k - 2) * pow_mod(m, n - 2 * k - 1)\n                even_sum += (-1) ** k * coeff\n            return (odd_sum * pow_mod(n, MOD - 2) + even_sum * pow_mod(n // 2, MOD - 2)) % MOD\n    \n    if n == 1:\n        return m\n    elif n == 2:\n        return m * (m - 1)\n    \n    cyclic_poly = chromatic_polynomial_cyclic(n, m)\n    dihedral_poly = chromatic_polynomial_dihedral(n, m)\n    \n    total_poly = (cyclic_poly + dihedral_poly) % MOD\n    \n    distinct_colorings = (total_poly * pow_mod(2 * n, MOD - 2)) % MOD\n    \n    return distinct_colorings\n```",
+      "judge": {
+        "problem_id": "pb_e5556192bd1a",
+        "function_name": "count_necklace_colorings",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": false,
+        "summary": {
+          "total": 7,
+          "passed": 2,
+          "failed": 5,
+          "errors": 0,
+          "duration_sec": 1.4705
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "n": 3,
+              "m": 3
+            },
+            "expected": 1,
+            "actual": 277290102,
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "n": 4,
+              "m": 2
+            },
+            "expected": 1,
+            "actual": 530317313,
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "n": 3,
+              "m": 1
+            },
+            "expected": 0,
+            "actual": 0,
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "n": 5,
+              "m": 2
+            },
+            "expected": 0,
+            "actual": 0,
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "n": 6,
+              "m": 3
+            },
+            "expected": 13,
+            "actual": 686293011,
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "n": 10,
+              "m": 3
+            },
+            "expected": 78,
+            "actual": 965802176,
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "n": 7,
+              "m": 4
+            },
+            "expected": 156,
+            "actual": 10209779,
+            "result": "failed",
+            "reason": "wrong_output"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "a-2:wrong_output:29e1ee2ff5dc|a-3:wrong_output:91657c43b3a3|a-4:wrong_output:f71545f506ec|p-0:wrong_output:35563cde2a94|p-1:wrong_output:7bf1607f6fbe",
+        "failure_shape": "a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-0:wrong_output|p-1:wrong_output",
+        "failed_case_ids": [
+          "a-2",
+          "a-3",
+          "a-4",
+          "p-0",
+          "p-1"
+        ]
+      }
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "problem_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "model": "glm-5.2",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "problem_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "model": "kimi-k2.7-code",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "problem_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 63.738,
+      "response_usage": {
+        "prompt_tokens": 435,
+        "total_tokens": 7260,
+        "completion_tokens": 6825,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6408
+        }
+      },
+      "finish_reason": "stop",
+      "output": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\nimport re\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    # 娓呮礂鍑芥暟锛氬皢瀛楃涓茶浆鎹负绾噣鐨勬暟瀛楀瓧绗︿覆\n    def clean(s: str) -> str:\n        # 鍘婚櫎鎵€鏈?Unicode 绌虹櫧瀛楃浠ュ強闆跺绌烘牸绛変笉鍙瀛楃\n        s = re.sub(r'[\\s\\u200b\\u200c\\u200d\\ufeff]+', '', s)\n        # 鍏ㄨ瀛楃鏄犲皠锛氭暟瀛椼€佹璐熷彿銆佸皬鏁扮偣銆侀€楀彿\n        fullwidth_table = str.maketrans(\n            '锛愶紤锛掞紦锛旓紩锛栵紬锛橈紮锛庯紝锛嬶紞',\n            '0123456789.,+-'\n        )\n        s = s.translate(fullwidth_table)\n        # 绉婚櫎鍗冧綅鍒嗛殧绗︼細鍗婅閫楀彿銆佷笅鍒掔嚎銆佸崟寮曞彿\n        s = s.replace(',', '').replace('_', '').replace(\"'\", '')\n        # 鑻ユ竻娲楀悗涓虹┖锛岃繑鍥?'0' 闃叉 Decimal 鏋勯€犲け璐n        return s if s else '0'\n\n    total = Decimal('0')\n    for amount_str, factor_str in records:\n        amount = Decimal(clean(amount_str))\n        factor = Decimal(clean(factor_str))\n        contribution = amount * factor\n        # 浼犵粺鍥涜垗浜斿叆淇濈暀 4 浣嶅皬鏁癨n        rounded = contribution.quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += rounded\n\n    # 瀵?total 浼犵粺鍥涜垗浜斿叆淇濈暀 2 浣嶅皬鏁癨n    total_rounded = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    # 澶勭悊璐熼浂锛?0.00锛夋樉绀轰负 \"0.00\"\n    if total_rounded == 0:\n        return \"0.00\"\n    return str(total_rounded)\n```",
+      "judge": {
+        "problem_id": "pb_bd01c1d2de48",
+        "function_name": "settle_decimal",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": true,
+        "summary": {
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "errors": 0,
+          "duration_sec": 1.5319
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "records": [
+                [
+                  "2.675",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2.68",
+            "actual": "2.68",
+            "result": "passed"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "records": [
+                [
+                  "0.00166",
+                  "1"
+                ],
+                [
+                  "0.00166",
+                  "1"
+                ],
+                [
+                  "0.00166",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "0.01",
+            "actual": "0.01",
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "1聽234.56鈥?,
+                  "2"
+                ],
+                [
+                  "0.5",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2469.62",
+            "actual": "2469.62",
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "+0001.000e+20",
+                  "1"
+                ],
+                [
+                  "-1E20",
+                  "1"
+                ],
+                [
+                  "+002.6750e+0",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2.68",
+            "actual": "2.68",
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "鈥媆t锛嬶紤锛岋紥锛擄紨_锛曪紪锛?锛橈紮锛愶紟锛戯紥锛擄紨锛曪紣锛恊-3聽",
+                  "锛嶏紥锛庯紣e+0"
+                ],
+                [
+                  "0.00005",
+                  "1"
+                ],
+                [
+                  "-0.00005",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "-2469135.78",
+            "actual": "-2469135.78",
+            "result": "passed"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "锛嬶紤锛掞紦锛庯紨锛?,
+                  "锛?
+                ],
+                [
+                  "-0.00005",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "246.90",
+            "actual": "246.90",
+            "result": "passed"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "\t 2.005e1\t",
+                  "1'000"
+                ],
+                [
+                  "1.0",
+                  " 1.0"
+                ]
+              ]
+            },
+            "expected": "20051.00",
+            "actual": "20051.00",
+            "result": "passed"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "",
+        "failure_shape": "",
+        "failed_case_ids": []
+      }
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "problem_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "model": "qwen3.7-plus",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "problem_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "model": "qwen-coder-turbo",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 4.827,
+      "response_usage": {
+        "prompt_tokens": 487,
+        "completion_tokens": 178,
+        "total_tokens": 665
+      },
+      "finish_reason": "stop",
+      "output": "```python\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    def clean_number(num_str: str) -> str:\n        num_str = num_str.replace(' ', '').replace(',', '').replace('_', '').replace(\"'\", '')\n        if '銆€' in num_str:  # 鍏ㄨ绌烘牸\n            num_str = num_str.replace('銆€', '')\n        return num_str\n    \n    total = Decimal(0)\n    for record in records:\n        amount = Decimal(clean_number(record[0]))\n        factor = Decimal(clean_number(record[1]))\n        contribution = (amount * factor).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP)\n        total += contribution\n    \n    return f\"{total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):.2f}\"\n```",
+      "judge": {
+        "problem_id": "pb_bd01c1d2de48",
+        "function_name": "settle_decimal",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": false,
+        "summary": {
+          "total": 7,
+          "passed": 4,
+          "failed": 0,
+          "errors": 3,
+          "duration_sec": 1.615
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "records": [
+                [
+                  "2.675",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2.68",
+            "actual": "2.68",
+            "result": "passed"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "records": [
+                [
+                  "0.00166",
+                  "1"
+                ],
+                [
+                  "0.00166",
+                  "1"
+                ],
+                [
+                  "0.00166",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "0.01",
+            "actual": "0.01",
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "1聽234.56鈥?,
+                  "2"
+                ],
+                [
+                  "0.5",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2469.62",
+            "result": "error",
+            "error_type": "InvalidOperation",
+            "error": "InvalidOperation([<class 'decimal.ConversionSyntax'>])",
+            "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 73, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 12, in settle_decimal\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "+0001.000e+20",
+                  "1"
+                ],
+                [
+                  "-1E20",
+                  "1"
+                ],
+                [
+                  "+002.6750e+0",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "2.68",
+            "actual": "2.68",
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "鈥媆t锛嬶紤锛岋紥锛擄紨_锛曪紪锛?锛橈紮锛愶紟锛戯紥锛擄紨锛曪紣锛恊-3聽",
+                  "锛嶏紥锛庯紣e+0"
+                ],
+                [
+                  "0.00005",
+                  "1"
+                ],
+                [
+                  "-0.00005",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "-2469135.78",
+            "result": "error",
+            "error_type": "InvalidOperation",
+            "error": "InvalidOperation([<class 'decimal.ConversionSyntax'>])",
+            "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 73, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 12, in settle_decimal\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "锛嬶紤锛掞紦锛庯紨锛?,
+                  "锛?
+                ],
+                [
+                  "-0.00005",
+                  "1"
+                ]
+              ]
+            },
+            "expected": "246.90",
+            "result": "error",
+            "error_type": "InvalidOperation",
+            "error": "InvalidOperation([<class 'decimal.ConversionSyntax'>])",
+            "traceback": "Traceback (most recent call last):\n  File \"F:\\.program\\llm-problem-lab\\tools\\judge_problem.py\", line 73, in _worker\n    value = func(**kwargs)\n  File \"<string>\", line 12, in settle_decimal\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "records": [
+                [
+                  "\t 2.005e1\t",
+                  "1'000"
+                ],
+                [
+                  "1.0",
+                  " 1.0"
+                ]
+              ]
+            },
+            "expected": "20051.00",
+            "actual": "20051.00",
+            "result": "passed"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "a-0:InvalidOperation|a-2:InvalidOperation|a-3:InvalidOperation",
+        "failure_shape": "a-0:InvalidOperation|a-2:InvalidOperation|a-3:InvalidOperation",
+        "failed_case_ids": [
+          "a-0",
+          "a-2",
+          "a-3"
+        ]
+      }
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "problem_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "model": "glm-5.2",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "problem_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "model": "kimi-k2.7-code",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "problem_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "problem_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "model": "qwen3.7-plus",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "problem_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "model": "qwen-coder-turbo",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 7.501,
+      "response_usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 305,
+        "total_tokens": 759
+      },
+      "finish_reason": "stop",
+      "output": "```python\ndef compare_versions(a: str, b: str) -> int:\n    def parse_version(version):\n        parts = version.split('-')[0].split('.')\n        return [int(part) for part in parts]\n\n    def parse_pre_release(version):\n        if '-' not in version:\n            return []\n        return version.split('-')[1].split('.')\n\n    a_parts = parse_version(a)\n    b_parts = parse_version(b)\n\n    pre_a_parts = parse_pre_release(a)\n    pre_b_parts = parse_pre_release(b)\n\n    max_length = max(len(a_parts), len(b_parts))\n    for i in range(max_length):\n        if i >= len(a_parts):\n            return -1\n        elif i >= len(b_parts):\n            return 1\n        else:\n            if a_parts[i] != b_parts[i]:\n                return 1 if a_parts[i] > b_parts[i] else -1\n\n    if pre_a_parts and pre_b_parts:\n        if len(pre_a_parts) == len(pre_b_parts):\n            for j in range(len(pre_a_parts)):\n                if pre_a_parts[j] != pre_b_parts[j]:\n                    return 1 if pre_a_parts[j] > pre_b_parts[j] else -1\n        else:\n            return 1 if len(pre_a_parts) > len(pre_b_parts) else -1\n    elif pre_a_parts:\n        return -1\n    elif pre_b_parts:\n        return 1\n\n    return 0\n```",
+      "judge": {
+        "problem_id": "pb_aafed9337bf3",
+        "function_name": "compare_versions",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": false,
+        "summary": {
+          "total": 7,
+          "passed": 5,
+          "failed": 2,
+          "errors": 0,
+          "duration_sec": 1.6284
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "a": "1",
+              "b": "1.0"
+            },
+            "expected": -1,
+            "actual": -1,
+            "result": "passed"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "a": "1.0.0-alpha",
+              "b": "1.0.0"
+            },
+            "expected": -1,
+            "actual": -1,
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "a": "1.0.0-鏂?,
+              "b": "1.0.0-涓枃.1"
+            },
+            "expected": -1,
+            "actual": -1,
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "a": "1.0.0-2147483648",
+              "b": "1.0.0-2147483647"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "a": "01.0.0-aa.001",
+              "b": "1.00.0-b.1"
+            },
+            "expected": 1,
+            "actual": -1,
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "a": "001.0-a.000.gamma",
+              "b": "01.00-a.00.zzz"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "a": "001.00.0-alpha.0001.zz",
+              "b": "01.0.00-alpha.001.aaa"
+            },
+            "expected": 1,
+            "actual": -1,
+            "result": "failed",
+            "reason": "wrong_output"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "a-2:wrong_output:1bad6b8cf971|a-4:wrong_output:1bad6b8cf971",
+        "failure_shape": "a-2:wrong_output|a-4:wrong_output",
+        "failed_case_ids": [
+          "a-2",
+          "a-4"
+        ]
+      }
+    },
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "problem_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "model": "glm-5.2",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "problem_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "model": "kimi-k2.7-code",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "problem_path": "platform_seeds\\pb_5b5efd934389.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "problem_path": "platform_seeds\\pb_5b5efd934389.json",
+      "model": "qwen3.7-plus",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "problem_path": "platform_seeds\\pb_5b5efd934389.json",
+      "model": "qwen-coder-turbo",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 21.631,
+      "response_usage": {
+        "prompt_tokens": 1604,
+        "completion_tokens": 1048,
+        "total_tokens": 2652
+      },
+      "finish_reason": "stop",
+      "output": "```python\nclass ReferenceCell:\n    def __init__(self):\n        self.cells = {}\n        self.ref_counts = {}\n\n    def set_value(self, name, value):\n        if name in self.cells and isinstance(self.cells[name], str):\n            del self.ref_counts[self.cells[name]]\n        self.cells[name] = int(value)\n        self.ref_counts[name] = 0\n\n    def link_cell(self, name, target):\n        if name not in self.cells:\n            self.cells[name] = None\n            self.ref_counts[name] = 0\n        if target not in self.cells:\n            return False\n        if self.is_cyclic(name, target):\n            return False\n        if self.cells[target] is None:\n            return False\n        self.cells[name] = target\n        self.ref_counts[name] = 1\n        self.ref_counts[target] += 1\n        return True\n\n    def unlink_cell(self, name):\n        if name in self.cells and isinstance(self.cells[name], str):\n            self.ref_counts[self.cells[name]] -= 1\n            self.cells[name] = self.get_value(name)\n\n    def copy_cell(self, name, target):\n        if name not in self.cells:\n            self.cells[name] = None\n            self.ref_counts[name] = 0\n        if self.cells[target] is None:\n            return False\n        self.set_value(name, self.cells[target])\n\n    def swap_cells(self, name1, name2):\n        if name1 not in self.cells or name2 not in self.cells:\n            return False\n        if self.cells[name1] == name2 or self.cells[name2] == name1:\n            return False\n        if self.is_cyclic(name1, name2):\n            return False\n        value1 = self.cells[name1]\n        ref_count1 = self.ref_counts[name1]\n        ref_count2 = self.ref_counts[name2]\n        if isinstance(value1, str):\n            del self.ref_counts[value1]\n        if isinstance(self.cells[name2], str):\n            del self.ref_counts[self.cells[name2]]\n        self.cells[name1] = self.cells[name2]\n        self.ref_counts[name1] = ref_count2\n        self.cells[name2] = value1\n        self.ref_counts[name2] = ref_count1\n        if isinstance(value1, str):\n            self.ref_counts[value1] = ref_count2\n        if isinstance(self.cells[name2], str):\n            self.ref_counts[self.cells[name2]] = ref_count1\n\n    def set_if_null(self, name, value):\n        if name not in self.cells or self.cells[name] is None:\n            self.set_value(name, value)\n\n    def clear_cell(self, name):\n        if name in self.cells:\n            if isinstance(self.cells[name], str):\n                del self.ref_counts[self.cells[name]]\n            del self.cells[name]\n\n    def get_value(self, name):\n        current = name\n        while isinstance(current, str) and current in self.cells:\n            current = self.cells[current]\n        return str(current) if isinstance(current, int) else \"NULL\"\n\n    def count_refs(self, name):\n        return str(self.ref_counts.get(name, 0))\n\n    def is_cyclic(self, start, end, visited=None):\n        if visited is None:\n            visited = set()\n        if start in visited:\n            return True\n        if start != end and self.cells[start] is not None and self.cells[start] in visited:\n            return True\n        visited.add(start)\n        if start in self.cells and isinstance(self.cells[start], str):\n            return self.is_cyclic(self.cells[start], end, visited)\n        return False\n\ndef solution(operations: list[str]) -> list[str]:\n    rc_system = ReferenceCell()\n    results = []\n    for op in operations:\n        parts = op.split()\n        command = parts[0]\n        if command == \"SET\":\n            name, value = parts[1], int(parts[2])\n            rc_system.set_value(name, value)\n        elif command == \"LINK\":\n            name, target = parts[1], parts[2]\n            rc_system.link_cell(name, target)\n        elif command == \"UNLINK\":\n            name = parts[1]\n            rc_system.unlink_cell(name)\n        elif command == \"COPY\":\n            name, target = parts[1], parts[2]\n            rc_system.copy_cell(name, target)\n        elif command == \"SWAP\":\n            name1, name2 = parts[1], parts[2]\n            rc_system.swap_cells(name1, name2)\n        elif command == \"SET_IF_NULL\":\n            name, value = parts[1], int(parts[2])\n            rc_system.set_if_null(name, value)\n        elif command == \"CLEAR\":\n            name = parts[1]\n            rc_system.clear_cell(name)\n        elif command == \"GET\":\n            name = parts[1]\n            results.append(rc_system.get_value(name))\n        elif command == \"COUNT_REFS\":\n            name = parts[1]\n            results.append(rc_system.count_refs(name))\n    return results\n```",
+      "judge": {
+        "problem_id": "pb_5b5efd934389",
+        "function_name": "solution",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": false,
+        "summary": {
+          "total": 7,
+          "passed": 4,
+          "failed": 3,
+          "errors": 0,
+          "duration_sec": 1.7711
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "operations": [
+                "SET A 10",
+                "LINK B A",
+                "GET B",
+                "UNLINK B",
+                "SET A 20",
+                "GET B"
+              ]
+            },
+            "expected": [
+              "10",
+              "10"
+            ],
+            "actual": [
+              "10",
+              "NULL"
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "operations": [
+                "SET A 10",
+                "LINK B A",
+                "COPY C A",
+                "SET A 20",
+                "GET B",
+                "GET C"
+              ]
+            },
+            "expected": [
+              "20",
+              "10"
+            ],
+            "actual": [
+              "20",
+              "10"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "operations": [
+                "SET A 10",
+                "LINK B C",
+                "SWAP A B",
+                "GET A",
+                "GET B",
+                "LINK C A"
+              ]
+            },
+            "expected": [
+              "NULL",
+              "10"
+            ],
+            "actual": [
+              "NULL",
+              "10"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "operations": [
+                "LINK A B",
+                "SET_IF_NULL A 10",
+                "GET A",
+                "SET B 20",
+                "SET_IF_NULL A 30",
+                "GET A"
+              ]
+            },
+            "expected": [
+              "10",
+              "10"
+            ],
+            "actual": [
+              "10",
+              "10"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "operations": [
+                "SET A 10",
+                "LINK B A",
+                "LINK C A",
+                "COUNT_REFS A",
+                "CLEAR A",
+                "COUNT_REFS A",
+                "GET B"
+              ]
+            },
+            "expected": [
+              "2",
+              "2",
+              "NULL"
+            ],
+            "actual": [
+              "2",
+              "2",
+              "NULL"
+            ],
+            "result": "passed"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "operations": [
+                "SET A 10",
+                "LINK B A",
+                "COPY C A",
+                "GET B",
+                "GET C",
+                "UNLINK B",
+                "SET A 20",
+                "GET B",
+                "GET C",
+                "COUNT_REFS A"
+              ]
+            },
+            "expected": [
+              "10",
+              "10",
+              "10",
+              "10",
+              "0"
+            ],
+            "actual": [
+              "10",
+              "10",
+              "NULL",
+              "10",
+              "0"
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "operations": [
+                "LINK A B",
+                "LINK B C",
+                "LINK C D",
+                "SET D 100",
+                "GET A",
+                "CLEAR D",
+                "GET A",
+                "COUNT_REFS D"
+              ]
+            },
+            "expected": [
+              "100",
+              "NULL",
+              "1"
+            ],
+            "actual": [
+              "NULL",
+              "NULL",
+              "0"
+            ],
+            "result": "failed",
+            "reason": "wrong_output"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "a-3:wrong_output:0eda54fd91c6|a-4:wrong_output:a8240f778540|p-0:wrong_output:4a1b4d9be920",
+        "failure_shape": "a-3:wrong_output|a-4:wrong_output|p-0:wrong_output",
+        "failed_case_ids": [
+          "a-3",
+          "a-4",
+          "p-0"
+        ]
+      }
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "problem_path": "platform_seeds\\pb_5b5efd934389.json",
+      "model": "glm-5.2",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "problem_path": "platform_seeds\\pb_5b5efd934389.json",
+      "model": "kimi-k2.7-code",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    }
+  ]
+}

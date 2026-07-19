@@ -1,0 +1,223 @@
+{
+  "id": "local_grid_turn_conflicts",
+  "title": "小网格回合冲突演化",
+  "statement": "实现函数 evolve_patches。给定一个字符矩阵 grid 和操作列表 ops，模拟若干回合后返回摘要。\n\n网格字符只会是 .、#、X：. 表示空地，# 表示墙，X 表示活块。grid 可以为空；若非空，所有行长度相同，也可能长度为 0。坐标使用 0 基下标。\n\n每个操作是一个字典，包含整数 turn、r、c 和字符串 op。op 只会是 set、clear、flip 三者之一。所有出现过的 turn 按数值从小到大处理；同一 turn 内的操作视为同一批同步发生，不能按列表顺序逐条立即改网格。坐标越界的操作忽略；目标是墙 # 的操作忽略；但只要某个 turn 出现在 ops 中，即使该回合所有操作都被忽略，仍然要执行后续的局部演化。\n\n每个回合分两步：\n1. 批量应用操作意图。对同一个非墙单元格，同一回合可能有多个操作，按如下确定性规则合并：若至少有一个 clear，则该格在操作后变为 .；否则若 flip 的数量为奇数，则该格在操作后在 . 与 X 之间翻转；否则若至少有一个 set，则该格在操作后变为 X；否则保持不变。墙始终保持 #。\n2. 在操作后的中间网格上，所有单元格再同步执行一次局部演化。只看上下左右四邻居中的 X 数量，越界不算邻居，墙不是 X。墙保持 #。非墙活块 X 当且仅当它有 1 或 2 个活邻居时存活，否则变为 .；非墙空地 . 当且仅当它有恰好 2 个活邻居时变为 X，否则保持 .。这一步必须基于同一个中间网格快照同步计算，不能边算边改。\n\n处理完所有回合后返回字典：grid 为最终网格的字符串列表；live 为最终 X 的数量；perimeter 为所有 X 的暴露边总数。对每个 X，四个方向中越界或邻格不是 X 的方向各贡献 1，邻格是 X 的方向贡献 0。返回结果必须完全确定。",
+  "input_desc": "grid: 字符串列表表示初始矩阵；ops: 操作字典列表，每个字典含 turn、r、c、op。",
+  "output_desc": "返回字典 {\"grid\": 最终字符串列表, \"live\": 活块数量, \"perimeter\": 暴露边总数}。",
+  "signature": "def evolve_patches(grid: list[str], ops: list[dict]) -> dict:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "batch_state_snapshot",
+    "conflict_priority",
+    "duplicate_action_parity",
+    "turn_order_sorting",
+    "boundary_neighbor_count"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "no_turn_no_evolution",
+    "wall_cell",
+    "out_of_bounds_op",
+    "duplicate_action",
+    "clear_priority",
+    "turn_sort",
+    "synchronous_update"
+  ],
+  "reference_solution": "def evolve_patches(grid: list[str], ops: list[dict]) -> dict:\n    rows = len(grid)\n    cols = len(grid[0]) if rows else 0\n    board = [list(row) for row in grid]\n\n    by_turn = {}\n    for op in ops:\n        by_turn.setdefault(op[\"turn\"], []).append(op)\n\n    def in_bounds(r, c):\n        return 0 <= r < rows and 0 <= c < cols\n\n    for turn in sorted(by_turn):\n        intents = {}\n        for op in by_turn[turn]:\n            r = op[\"r\"]\n            c = op[\"c\"]\n            if not in_bounds(r, c):\n                continue\n            if board[r][c] == \"#\":\n                continue\n            key = (r, c)\n            if key not in intents:\n                intents[key] = {\"set\": 0, \"clear\": 0, \"flip\": 0}\n            intents[key][op[\"op\"]] += 1\n\n        mid = [row[:] for row in board]\n        for (r, c), cnt in intents.items():\n            if cnt[\"clear\"] > 0:\n                mid[r][c] = \".\"\n            elif cnt[\"flip\"] % 2 == 1:\n                mid[r][c] = \".\" if board[r][c] == \"X\" else \"X\"\n            elif cnt[\"set\"] > 0:\n                mid[r][c] = \"X\"\n\n        nxt = [row[:] for row in mid]\n        for r in range(rows):\n            for c in range(cols):\n                if mid[r][c] == \"#\":\n                    nxt[r][c] = \"#\"\n                    continue\n                live_neighbors = 0\n                for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):\n                    nr = r + dr\n                    nc = c + dc\n                    if in_bounds(nr, nc) and mid[nr][nc] == \"X\":\n                        live_neighbors += 1\n                if mid[r][c] == \"X\":\n                    nxt[r][c] = \"X\" if live_neighbors in (1, 2) else \".\"\n                else:\n                    nxt[r][c] = \"X\" if live_neighbors == 2 else \".\"\n        board = nxt\n\n    live = 0\n    perimeter = 0\n    for r in range(rows):\n        for c in range(cols):\n            if board[r][c] != \"X\":\n                continue\n            live += 1\n            for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):\n                nr = r + dr\n                nc = c + dc\n                if not in_bounds(nr, nc) or board[nr][nc] != \"X\":\n                    perimeter += 1\n\n    return {\"grid\": [\"\".join(row) for row in board], \"live\": live, \"perimeter\": perimeter}\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "grid": [
+          "X."
+        ],
+        "ops": []
+      },
+      "expected": {
+        "grid": [
+          "X."
+        ],
+        "live": 1,
+        "perimeter": 4
+      }
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "grid": [
+          "...",
+          ".X.",
+          "..."
+        ],
+        "ops": [
+          {
+            "turn": 0,
+            "r": 0,
+            "c": 1,
+            "op": "set"
+          },
+          {
+            "turn": 0,
+            "r": 1,
+            "c": 1,
+            "op": "flip"
+          },
+          {
+            "turn": 0,
+            "r": 1,
+            "c": 1,
+            "op": "clear"
+          },
+          {
+            "turn": 0,
+            "r": 2,
+            "c": 1,
+            "op": "flip"
+          }
+        ]
+      },
+      "expected": {
+        "grid": [
+          "...",
+          ".X.",
+          "..."
+        ],
+        "live": 1,
+        "perimeter": 4
+      }
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "grid": [],
+        "ops": []
+      },
+      "expected": {
+        "grid": [],
+        "live": 0,
+        "perimeter": 0
+      }
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "grid": [
+          "#X#",
+          "..."
+        ],
+        "ops": []
+      },
+      "expected": {
+        "grid": [
+          "#X#",
+          "..."
+        ],
+        "live": 1,
+        "perimeter": 4
+      }
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "grid": [
+          "XX."
+        ],
+        "ops": [
+          {
+            "turn": 2,
+            "r": 0,
+            "c": 1,
+            "op": "clear"
+          },
+          {
+            "turn": 1,
+            "r": 0,
+            "c": 2,
+            "op": "set"
+          }
+        ]
+      },
+      "expected": {
+        "grid": [
+          ".X."
+        ],
+        "live": 1,
+        "perimeter": 4
+      }
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "grid": [
+          ".X.",
+          "...",
+          ".X."
+        ],
+        "ops": [
+          {
+            "turn": 0,
+            "r": 1,
+            "c": 1,
+            "op": "set"
+          },
+          {
+            "turn": 0,
+            "r": 1,
+            "c": 1,
+            "op": "flip"
+          },
+          {
+            "turn": 0,
+            "r": 1,
+            "c": 1,
+            "op": "flip"
+          },
+          {
+            "turn": 0,
+            "r": 1,
+            "c": 1,
+            "op": "clear"
+          }
+        ]
+      },
+      "expected": {
+        "grid": [
+          "...",
+          ".X.",
+          "..."
+        ],
+        "live": 1,
+        "perimeter": 4
+      }
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "grid": [
+          "XX.",
+          "X..",
+          "..."
+        ],
+        "ops": [
+          {
+            "turn": 0,
+            "r": 9,
+            "c": 9,
+            "op": "set"
+          }
+        ]
+      },
+      "expected": {
+        "grid": [
+          "XX.",
+          "XX.",
+          "..."
+        ],
+        "live": 4,
+        "perimeter": 8
+      }
+    }
+  ]
+}

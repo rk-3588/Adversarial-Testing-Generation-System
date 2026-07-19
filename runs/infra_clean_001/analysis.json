@@ -1,0 +1,208 @@
+{
+  "eval_ids": [
+    "eval-OFf-2026-07-17T11:25:44"
+  ],
+  "total_problems": 1,
+  "submission_ready_count": 0,
+  "total_provider_labels": 5,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "qwen-coder-turbo",
+    "glm-5.2",
+    "kimi-k2.7-code"
+  ],
+  "strong_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "kimi-k2.7-code"
+  ],
+  "weakness_summary": [
+    {
+      "tag": "active_tie_recompute",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "half_open_interval_winner_summary"
+      ]
+    },
+    {
+      "tag": "compressed_segment_boundaries",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "half_open_interval_winner_summary"
+      ]
+    },
+    {
+      "tag": "event_order_end_before_start",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "half_open_interval_winner_summary"
+      ]
+    },
+    {
+      "tag": "lexicographic_tie_break",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "half_open_interval_winner_summary"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem": "half_open_interval_winner_summary",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\runs\\infra_clean_001\\candidates\\half_open_interval_winner_summary.json",
+      "target_weaknesses": [
+        "event_order_end_before_start",
+        "lexicographic_tie_break",
+        "active_tie_recompute",
+        "compressed_segment_boundaries"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "zero_length",
+        "unique_max_control",
+        "later_equal_smaller_label",
+        "label_only_attack",
+        "same_coordinate_touch",
+        "duplicate_label_index_tie"
+      ],
+      "coverage_notes": [
+        "public p-0 covers ordinary overlap with unique maximum winner and changing total weight.",
+        "public p-1 covers zero-length interval ignored plus adjacent same-label same-weight segments that must merge across a boundary.",
+        "pair_touch_order: a-0 control uses a one-coordinate gap between intervals, so no coordinate ever has an end and a start touching; a-1 changes only the second interval start from 4 to 3, creating a half-open touch where end events must be processed before start events.",
+        "pair_label_tie: a-2 control has a unique maximum weight at every covered coordinate; a-3 changes only the middle interval weight from 5 to 6, creating an equal-weight overlap where lexicographic label order makes the later smaller label win.",
+        "a-4 combines duplicate same-label intervals, same-coordinate end/start replacement, and unchanged winner/total across an internal boundary, stressing active multiset recomputation and segment compression."
+      ],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 0,
+      "unique_models": 5,
+      "pass_count": 0,
+      "fail_count": 0,
+      "fail_rate": 0.0,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 0,
+      "target_fail_count": 0,
+      "target_fail_rate": 0.0,
+      "target_wrong_output_count": 0,
+      "target_wrong_output_rate": 0.0,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 0,
+      "strong_fail_count": 0,
+      "strong_fail_rate": 0.0,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 0.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "infrastructure_error": 5
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-OFf-2026-07-17T11:25:44"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-OFf-2026-07-17T11:25:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-OFf-2026-07-17T11:25:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-OFf-2026-07-17T11:25:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-OFf-2026-07-17T11:25:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-OFf-2026-07-17T11:25:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    }
+  ]
+}

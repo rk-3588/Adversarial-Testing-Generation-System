@@ -1,0 +1,81 @@
+{
+  "id": "pb_e5556192bd1a",
+  "title": "有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m",
+  "statement": "有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def count_necklace_colorings(n: int, m: int) -> int:",
+  "reference_solution": "def count_necklace_colorings(n: int, m: int) -> int:\n    MOD = 998244353\n    if m == 1:\n        return 0\n\n    primes = []\n    temp = n\n    d = 2\n    while d * d <= temp:\n        if temp % d == 0:\n            primes.append(d)\n            while temp % d == 0:\n                temp //= d\n        d += 1 if d == 2 else 2\n    if temp > 1:\n        primes.append(temp)\n\n    divs = [1]\n    for p in primes:\n        new = []\n        for dv in divs:\n            v = dv * p\n            while n % v == 0:\n                new.append(v)\n                v *= p\n        divs.extend(new)\n    divs.sort()\n\n    def phi(x: int) -> int:\n        res = x\n        for p in primes:\n            if x % p == 0:\n                res = res // p * (p - 1)\n        return res % MOD\n\n    base = m - 1\n    rot = 0\n    for dv in divs:\n        p_d = pow(base, dv, MOD)\n        if dv & 1:\n            p_d = (p_d - base) % MOD\n        else:\n            p_d = (p_d + base) % MOD\n        rot = (rot + phi(n // dv) * p_d) % MOD\n\n    ref = 0\n    if n % 2 == 0:\n        ref = (n // 2) * m % MOD * pow(base, n // 2, MOD) % MOD\n\n    total = (rot + ref) % MOD\n    inv = pow(2 * n % MOD, MOD - 2, MOD)\n    return total * inv % MOD",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "n": 3,
+        "m": 3
+      },
+      "expected": 1
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "n": 4,
+        "m": 2
+      },
+      "expected": 1
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "n": 3,
+        "m": 1
+      },
+      "expected": 0
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "n": 5,
+        "m": 2
+      },
+      "expected": 0
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "n": 6,
+        "m": 3
+      },
+      "expected": 13
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "n": 10,
+        "m": 3
+      },
+      "expected": 78
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "n": 7,
+        "m": 4
+      },
+      "expected": 156
+    }
+  ],
+  "target_weaknesses": [
+    "boundary_degeneracy"
+  ],
+  "platform_seed": {
+    "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+    "platform_problem_id": "pb_e5556192bd1a",
+    "platform_content_hash": "70e05adefb80f60156e5df76deef5e2bba4fefa7a9509289a8dc617b570eef1a",
+    "platform_validation": "passed",
+    "platform_statement": "有 n 颗珠子排成一个圆环（下标 0 到 n-1，n-1 号珠子与 0 号珠子相邻），要用 m 种颜色（编号 0 到 m-1）给每颗珠子染色。\n\n要求：相邻珠子颜色不能相同（包括首尾相邻，即 n-1 号与 0 号也必须颜色不同）。\n\n此外，如果一种染色方案可以通过以下两种操作的任意组合变成另一种染色方案，则认为这两种方案本质相同：\n1. 旋转：将整个圆环绕圆心旋转若干个珠子的位置；\n2. 翻转：将整个圆环做镜像对称（即把珠子顺序反过来）。\n\n旋转和翻转共有 2n 种组合，两种染色方案只要能通过其中任意一种变换互相转化，就视为同一类。\n\n请计算本质不同的合法染色方案总数。\n\n输入含义：\n- n: int，珠子数量，3 ≤ n ≤ 10^9\n- m: int，颜色数量，1 ≤ m ≤ 10^9\n\n输出要求：\n返回一个整数，表示本质不同的合法染色方案数，对 998244353 取模。\n\n边界条件：\n- 当 m == 1 时，由于 n ≥ 3，任意染色都无法满足相邻不同，答案为 0；\n- 当 n 为奇数且 m == 2 时，奇环无法二染色，答案为 0。",
+    "notes": "1. 构造思路\n\n本题的核心对抗策略是“数学定理的缝合盲区”与“算法复杂度的降维打击”。\n\n1.1翻转对称与相邻互斥的逻辑冲突。 大模型在遇到“圆环旋转/翻转染色”时，会立刻肌肉记忆般地默写 Pólya 定理。但经典的 Pólya 定理允许相邻同色！当引入“相邻不同色”时，翻转操作（Reflection）会引发极易被忽视的逻辑矛盾：\n\n- 当翻转轴穿过某条“边”时，这条边两端的珠子在映射下必须颜色相同，但这直接违反了“相邻不同色”的约束！\n- 因此，对于奇数 $n$，所有翻转都会穿过边，导致合法的不变染色数直接为 0。模型通常想不通这一层，会胡乱套用 $m^{(n+1)/2}$ 之类的经典公式，导致全盘皆输。\n\n1.2时间复杂度陷阱（$O(N)$ vs $O(\\sqrt{N})$）： 珠子数量 $n$ 的上限高达 10^9。在处理旋转对称群时，必须遍历 $n$ 的所有约数，复杂度为 $O(\\sqrt{N})$。许多大模型会本能地写一个 `for i in range(n):` 去累加 $\\gcd(i, n)$，这在 10^9 的数据规模下会直接导致 Time Limit Exceeded (TLE)。\n\n1.3模运算的细节雪崩： 大模型在处理复杂的公式求和时，经常会忘记在中间步骤取模；或者在最后除以总对称群大小 $2n$ 时，直接使用浮点除法 `/ (2 * n)`，而不知道在模 998244353 域下必须使用费马小定理求逆元：`pow(2 * n, MOD - 2, MOD)`。\n\n 2. 来源声明\n\n组合数学经典难题，常用于 ACM/ICPC 区域赛的压轴题。 本题结合了图论中的“环图色多项式”（Chromatic Polynomial of a Cycle Graph）、群论中的 Burnside 引理以及数论中的欧拉函数（Euler's Totient Function），是一个极佳的“交叉学科”对抗题，专门用于检测大模型是否具备深度的数学推导与代码实现一致性。\n\n 3. 希望助教关注的点\n\n在评估时，助教可以直接通过检查代码中的几个关键特征：\n\n3.1`MOD` 与逆元。 搜索代码最后返回结果的地方。如果模型写的是 `return total // (2 * n)` 或者是 `/ (2*n)`，直接判错（因为在取模域里不允许直接除）。必须看到类似 `pow(2 * n, MOD - 2, MOD)` 或写了专门的逆元函数（Inverse Modulo）。同样，检查未定义 `MOD` 直接报错的低级失误。\n\n3.2遍历策略与超时。 搜索 `for` 循环。如果看到 `for i in range(n):`，直接判定为 TLE（无效）。正确的代码应当只有 `for d in range(1, int(math.isqrt(n)) + 1):` 这样寻找约数的循环。\n\n3.3奇数长度的翻转处理。 重点看对翻转操作（Reflections）的处理逻辑。正确的推导是：\n\n- 当 $n$ 为奇数时，翻转贡献为 0。\n- 当 $n$ 为偶数时，只有穿过两个顶点的翻转才有贡献，贡献为 $\\frac{n}{2} \\cdot m(m-1)^{\\frac{n}{2}-1}$。\n- 如果模型盲目套用 $m^{n/2}$ 或缺乏奇偶分类，说明它被经典 Pólya 定理的幻觉欺骗了，直接判错。\n\n3.4欧拉函数 `phi()` 的正确性。 模型需要手写欧拉函数 $\\varphi(n)$。检查其实现是否正确处理了剩余的质因子（即 `if n > 1: res -= res // n`）。",
+    "failure_hypothesis": ""
+  }
+}

@@ -1,0 +1,1 @@
+{"ok":true,"results":[{"attempt":0,"valid":true,"saved_path":"F:\\.program\\llm-problem-lab\\candidates\\nfkc_micro_settlement.json","problem_id":"nfkc_micro_settlement","summary":{"errors":0,"warnings":0,"public_tests":2,"hidden_tests":5,"reference_passed":true},"issues":[],"expected_repair":{"enabled":true,"changed":0,"errors":[]},"error":null}]}

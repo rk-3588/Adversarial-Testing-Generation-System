@@ -1,0 +1,131 @@
+{
+  "schema_version": "platform-compatible-eval.v1",
+  "results": [
+    {
+      "problem_id": "priority_label_nonstandard_compare",
+      "problem_path": "candidates\\priority_label_nonstandard_compare.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "latency_sec": 28.677,
+      "response_usage": {
+        "prompt_tokens": 756,
+        "total_tokens": 3923,
+        "completion_tokens": 3167,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2370
+        }
+      },
+      "finish_reason": "stop",
+      "output": "```python\ndef compare_priority_label(left: str, right: str) -> int:\n    # 鍒嗗壊鏍稿績鐗堟湰鍜岄鍙戝竷閮ㄥ垎\n    left_parts = left.split('-')\n    right_parts = right.split('-')\n    left_core = left_parts[0]\n    right_core = right_parts[0]\n    left_pre = left_parts[1] if len(left_parts) > 1 else None\n    right_pre = right_parts[1] if len(right_parts) > 1 else None\n\n    # 瑙ｆ瀽鏍稿績鐗堟湰瀛楁\n    left_core_fields = left_core.split('.')\n    right_core_fields = right_core.split('.')\n\n    # 姣旇緝鏍稿績鐗堟湰\n    min_len = min(len(left_core_fields), len(right_core_fields))\n    for i in range(min_len):\n        lf = left_core_fields[i]\n        rf = right_core_fields[i]\n        lv = int(lf)\n        rv = int(rf)\n        if lv < rv:\n            return -1\n        if lv > rv:\n            return 1\n        # 鏁存暟鍊肩浉绛夛紝姣旇緝鍘熷瀛楁闀垮害锛堝墠瀵奸浂澶氳€呮洿澶э級\n        if len(lf) < len(rf):\n            return -1\n        if len(lf) > len(rf):\n            return 1\n\n    # 鎵€鏈夊叕鍏卞瓧娈电浉绛夛紝姣旇緝瀛楁鏁伴噺锛堜笉琛ラ浂锛塡n    if len(left_core_fields) < len(right_core_fields):\n        return -1\n    if len(left_core_fields) > len(right_core_fields):\n        return 1\n\n    # 鏍稿績鐗堟湰瀹屽叏鐩哥瓑锛屾瘮杈冮鍙戝竷閮ㄥ垎\n    if left_pre is None and right_pre is None:\n        return 0\n    if left_pre is None:\n        # 娌℃湁棰勫彂甯冮儴鍒嗙殑姝ｅ紡鐗堟洿澶n        return 1\n    if right_pre is None:\n        return -1\n\n    # 涓よ€呴兘鏈夐鍙戝竷閮ㄥ垎\n    left_pre_fields = left_pre.split('.')\n    right_pre_fields = right_pre.split('.')\n    min_len = min(len(left_pre_fields), len(right_pre_fields))\n    for i in range(min_len):\n        lf = left_pre_fields[i]\n        rf = right_pre_fields[i]\n        l_is_digit = lf.isdigit()\n        r_is_digit = rf.isdigit()\n        # 鏁板瓧鏍囪瘑绗?< 闈炴暟瀛楁爣璇嗙\n        if l_is_digit and not r_is_digit:\n            return -1\n        if not l_is_digit and r_is_digit:\n            return 1\n        if l_is_digit and r_is_digit:\n            # 涓や釜鏁板瓧鏍囪瘑绗n            lv = int(lf)\n            rv = int(rf)\n            if lv < rv:\n                return -1\n            if lv > rv:\n                return 1\n            # 鏁存暟鍊肩浉绛夛紝姣旇緝闀垮害\n            if len(lf) < len(rf):\n                return -1\n            if len(lf) > len(rf):\n                return 1\n        else:\n            # 涓や釜闈炴暟瀛楁爣璇嗙\n            if len(lf) < len(rf):\n                return -1\n            if len(lf) > len(rf):\n                return 1\n            # 闀垮害鐩哥瓑锛屾寜 ASCII 瀛楀吀搴忔瘮杈僜n            if lf < rf:\n                return -1\n            if lf > rf:\n                return 1\n\n    # 鍏叡鏍囪瘑绗︾浉绛夛紝姣旇緝鏍囪瘑绗︽暟閲忥紙鏇村鑰呮洿澶э級\n    if len(left_pre_fields) < len(right_pre_fields):\n        return -1\n    if len(left_pre_fields) > len(right_pre_fields):\n        return 1\n    return 0\n```",
+      "judge": {
+        "problem_id": "priority_label_nonstandard_compare",
+        "function_name": "compare_priority_label",
+        "valid_extraction": true,
+        "extraction_error": null,
+        "uses_forbidden": [],
+        "passed": true,
+        "summary": {
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "errors": 0,
+          "duration_sec": 0.9359
+        },
+        "cases": [
+          {
+            "id": "p-0",
+            "group": "public",
+            "kwargs": {
+              "left": "1.0",
+              "right": "1"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          },
+          {
+            "id": "p-1",
+            "group": "public",
+            "kwargs": {
+              "left": "2-9",
+              "right": "2-a"
+            },
+            "expected": -1,
+            "actual": -1,
+            "result": "passed"
+          },
+          {
+            "id": "a-0",
+            "group": "hidden",
+            "kwargs": {
+              "left": "1.02",
+              "right": "1.2"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          },
+          {
+            "id": "a-1",
+            "group": "hidden",
+            "kwargs": {
+              "left": "3.001",
+              "right": "3.001-zzz"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          },
+          {
+            "id": "a-2",
+            "group": "hidden",
+            "kwargs": {
+              "left": "4-02",
+              "right": "4-2"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          },
+          {
+            "id": "a-3",
+            "group": "hidden",
+            "kwargs": {
+              "left": "5-b",
+              "right": "5-aa"
+            },
+            "expected": -1,
+            "actual": -1,
+            "result": "passed"
+          },
+          {
+            "id": "a-4",
+            "group": "hidden",
+            "kwargs": {
+              "left": "6-rc.1.x",
+              "right": "6-rc.1"
+            },
+            "expected": 1,
+            "actual": 1,
+            "result": "passed"
+          }
+        ],
+        "wall_timeout_hit": false,
+        "failure_signature": "",
+        "failure_shape": "",
+        "failed_case_ids": []
+      }
+    }
+  ]
+}

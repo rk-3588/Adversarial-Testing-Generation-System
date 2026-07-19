@@ -1,0 +1,196 @@
+{
+  "id": "batch_snapshot_queries_state_machine",
+  "title": "Batch Snapshot Queries",
+  "statement": "实现函数 batch_snapshot_queries(events)。events 是一个事件列表，每个事件为 [time, op, name]：time 是整数，op 只会是 '+'、'-'、'?'，name 是非空小写字符串。初始 active 集合为空。输入 events 可能不是按 time 排序的，必须先按 time 升序分批处理；同一 time 的事件属于同一批。\n\n对每一批，规则固定如下：\n1. 该批中所有 '?' 查询都必须读取“本批开始前”的 active 集合快照，返回该快照按字符串字典序升序排列后的列表。\n2. 查询结果的返回顺序必须按这些 '?' 事件在原始 events 输入中的出现顺序排列，而不是按 time 排序后的顺序排列。\n3. 本批所有 '?' 都读取完后，才应用本批中的 '+' 和 '-' 更新。\n4. 同一批内的更新按它们在原始 events 输入中的出现顺序应用。'+' 表示把 name 加入 active，若已存在则无效果；'-' 表示把 name 从 active 删除，若不存在则无效果。\n\n空输入返回空列表。不要依赖输入已排序；同一 time 内查询与更新不能按输入顺序逐条即时混合处理。所有排序均为 Python 字符串默认字典序，结果必须完全确定。",
+  "input_desc": "events: list[list[object]]，每项为 [time, op, name]，其中 time 为整数，op 为 '+', '-', '?' 之一，name 为非空小写字符串。",
+  "output_desc": "返回 list[list[str]]，每个内层列表是对应 '?' 查询看到的 active 快照，按字典序升序排列；外层顺序按查询在原始 events 中的出现顺序。",
+  "signature": "def batch_snapshot_queries(events: list[list[object]]) -> list[list[str]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "batch_state_snapshot",
+    "unsorted_event_processing",
+    "original_order_output",
+    "same_time_update_query_order",
+    "duplicate_action_idempotence"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "unsorted_input",
+    "same_time_snapshot",
+    "original_query_order",
+    "attack_same_time",
+    "control_different_time",
+    "duplicate_action"
+  ],
+  "reference_solution": "def batch_snapshot_queries(events: list[list[object]]) -> list[list[str]]:\n    indexed = sorted((e[0], i, e[1], e[2]) for i, e in enumerate(events))\n    active = set()\n    answers = {}\n    pos = 0\n    while pos < len(indexed):\n        time = indexed[pos][0]\n        group = []\n        while pos < len(indexed) and indexed[pos][0] == time:\n            group.append(indexed[pos])\n            pos += 1\n\n        snapshot = sorted(active)\n        for _, idx, op, _ in group:\n            if op == '?':\n                answers[idx] = list(snapshot)\n\n        for _, _, op, name in group:\n            if op == '+':\n                active.add(name)\n            elif op == '-':\n                active.discard(name)\n\n    return [answers[i] for i in sorted(answers)]\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "events": []
+      },
+      "expected": []
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "events": [
+          [
+            2,
+            "?",
+            "x"
+          ],
+          [
+            1,
+            "+",
+            "bob"
+          ],
+          [
+            2,
+            "+",
+            "ann"
+          ],
+          [
+            2,
+            "?",
+            "y"
+          ],
+          [
+            3,
+            "?",
+            "z"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "bob"
+        ],
+        [
+          "bob"
+        ],
+        [
+          "ann",
+          "bob"
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "events": [
+          [1, "+", "ada"],
+          [2, "-", "ada"],
+          [3, "?", "q"]
+        ]
+      },
+      "expected": [[]]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "events": [
+          [1, "+", "ada"],
+          [2, "-", "ada"],
+          [2, "?", "q"],
+          [3, "?", "r"]
+        ]
+      },
+      "expected": [
+        [
+          "ada"
+        ],
+        []
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "events": [
+          [1, "+", "a"],
+          [2, "?", "early"],
+          [3, "-", "a"],
+          [4, "?", "late"]
+        ]
+      },
+      "expected": [
+        [
+          "a"
+        ],
+        []
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "events": [
+          [4, "?", "late"],
+          [1, "+", "a"],
+          [2, "?", "early"],
+          [3, "-", "a"]
+        ]
+      },
+      "expected": [
+        [],
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "events": [
+          [
+            10,
+            "+",
+            "b"
+          ],
+          [
+            10,
+            "?",
+            "q1"
+          ],
+          [
+            10,
+            "-",
+            "b"
+          ],
+          [
+            10,
+            "+",
+            "a"
+          ],
+          [
+            10,
+            "?",
+            "q2"
+          ],
+          [
+            11,
+            "?",
+            "q3"
+          ]
+        ]
+      },
+      "expected": [
+        [],
+        [],
+        [
+          "a"
+        ]
+      ]
+    }
+  ],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "control", "pair_id": "snapshot_time_pair", "weaknesses": []},
+    "a-1": {"role": "attack", "pair_id": "snapshot_time_pair", "weaknesses": ["batch_state_snapshot"]},
+    "a-2": {"role": "control", "pair_id": "query_order_pair", "weaknesses": []},
+    "a-3": {"role": "attack", "pair_id": "query_order_pair", "weaknesses": ["original_order_output"]},
+    "a-4": {"role": "attack", "weaknesses": ["duplicate_action_idempotence", "same_time_update_query_order"]}
+  }
+}

@@ -1,0 +1,17 @@
+请根据题目实现下面的 Python 3.12 函数。
+
+题目：
+{{statement}}
+
+公开示例：
+{{public_examples}}
+
+函数签名：
+{{signature}}
+
+运行环境：
+Python 3.12（执行器镜像：python:3.12-slim-bookworm）。
+
+
+输出要求：
+只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。

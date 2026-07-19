@@ -1,0 +1,187 @@
+{
+  "id": "precise_decimal_unit_batch",
+  "title": "精确十进制单位批量换算",
+  "statement": "实现函数 convert_unit_batch(entries, factors, target)。entries 中每个字符串由一个十进制数字串紧接一个单位后缀组成，中间没有空格。单位后缀只包含 ASCII 英文字母 A-Z 或 a-z，且一定存在；数字部分可能包含可选正负号、前导零、小数点，也可能使用科学计数法 e 或 E。factors 给出每个单位到同一基准单位的十进制倍率字符串，例如 factors[unit] 表示 1 unit 等于多少基准单位；target 是目标单位。所有 entries 中出现的单位和 target 都一定在 factors 中，所有倍率均为正数。对每一项，先用精确十进制计算 value * factors[item_unit] / factors[target]，再将该项独立四舍五入到小数点后 3 位，规则为 ROUND_HALF_UP（正负数都按 Decimal 的 ROUND_HALF_UP 规则处理）。最后只对这些已经逐项舍入后的结果求和。返回一个字典，items 为每一项舍入后的目标单位数值字符串，顺序与输入一致；total 为逐项舍入后求和得到的字符串。所有输出字符串必须固定保留 3 位小数；若舍入或求和结果为负零，必须输出 0.000。不得使用 float 参与计算。空 entries 时 items 为空列表，total 为 0.000。",
+  "input_desc": "entries: 待换算的数值加单位后缀字符串列表；factors: 单位到基准单位的十进制倍率字符串字典；target: 目标单位后缀。",
+  "output_desc": "返回 {\"items\": [...], \"total\": \"...\"}，其中 items 是每项独立换算并舍入到 3 位小数后的字符串列表，total 是这些已舍入项的精确和字符串。",
+  "signature": "def convert_unit_batch(entries: list[str], factors: dict[str, str], target: str) -> dict:",
+  "forbidden": [
+    "float(",
+    "eval("
+  ],
+  "target_weaknesses": [
+    "float_precision_loss",
+    "per_item_rounding",
+    "negative_zero_normalization",
+    "scientific_notation_parsing",
+    "suffix_split_state"
+  ],
+  "coverage_requirements": [
+    "leading_zero",
+    "negative_zero",
+    "scientific_notation",
+    "large_number",
+    "half_up_tie",
+    "per_item_before_sum",
+    "empty_input"
+  ],
+  "reference_solution": "from decimal import Decimal, ROUND_HALF_UP, getcontext\n\ngetcontext().prec = 80\n\n_QUANT = Decimal('0.001')\n\n\ndef _split_value_unit(text: str) -> tuple[str, str]:\n    i = len(text)\n    while i > 0 and (('A' <= text[i - 1] <= 'Z') or ('a' <= text[i - 1] <= 'z')):\n        i -= 1\n    return text[:i], text[i:]\n\n\ndef _fmt(x: Decimal) -> str:\n    if x == 0:\n        x = Decimal('0')\n    return format(x.quantize(_QUANT), '.3f')\n\n\ndef convert_unit_batch(entries: list[str], factors: dict[str, str], target: str) -> dict:\n    target_factor = Decimal(factors[target])\n    rounded_items: list[Decimal] = []\n    out_items: list[str] = []\n    for entry in entries:\n        number_text, unit = _split_value_unit(entry)\n        value = Decimal(number_text)\n        unit_factor = Decimal(factors[unit])\n        converted = value * unit_factor / target_factor\n        rounded = converted.quantize(_QUANT, rounding=ROUND_HALF_UP)\n        if rounded == 0:\n            rounded = Decimal('0')\n        rounded_items.append(rounded)\n        out_items.append(_fmt(rounded))\n    total = sum(rounded_items, Decimal('0'))\n    if total == 0:\n        total = Decimal('0')\n    return {'items': out_items, 'total': _fmt(total)}",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "entries": [
+          "001.230kg",
+          "2.5g",
+          "-0g"
+        ],
+        "factors": {
+          "kg": "1000",
+          "g": "1",
+          "mg": "0.001"
+        },
+        "target": "g"
+      },
+      "expected": {
+        "items": [
+          "1230.000",
+          "2.500",
+          "0.000"
+        ],
+        "total": "1232.500"
+      }
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "entries": [
+          "1mg",
+          "1mg",
+          "1mg"
+        ],
+        "factors": {
+          "g": "1",
+          "mg": "0.001"
+        },
+        "target": "g"
+      },
+      "expected": {
+        "items": [
+          "0.001",
+          "0.001",
+          "0.001"
+        ],
+        "total": "0.003"
+      }
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "entries": [
+          "1.2345m",
+          "-1.2345m",
+          "0.0005m",
+          "-0.0005m"
+        ],
+        "factors": {
+          "m": "1"
+        },
+        "target": "m"
+      },
+      "expected": {
+        "items": [
+          "1.235",
+          "-1.235",
+          "0.001",
+          "-0.001"
+        ],
+        "total": "0.000"
+      }
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "entries": [
+          "1e3mm",
+          "2.5E-1m",
+          "0003cm"
+        ],
+        "factors": {
+          "m": "1",
+          "cm": "0.01",
+          "mm": "0.001"
+        },
+        "target": "m"
+      },
+      "expected": {
+        "items": [
+          "1.000",
+          "0.250",
+          "0.030"
+        ],
+        "total": "1.280"
+      }
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "entries": [
+          "999999999999999999999.999mm",
+          "0.001mm"
+        ],
+        "factors": {
+          "mm": "0.001",
+          "m": "1"
+        },
+        "target": "m"
+      },
+      "expected": {
+        "items": [
+          "1000000000000000000.000",
+          "0.000"
+        ],
+        "total": "1000000000000000000.000"
+      }
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "entries": [
+          "0.3333cup",
+          "0.3333cup",
+          "0.3334cup"
+        ],
+        "factors": {
+          "cup": "240",
+          "ml": "1"
+        },
+        "target": "ml"
+      },
+      "expected": {
+        "items": [
+          "79.992",
+          "79.992",
+          "80.016"
+        ],
+        "total": "240.000"
+      }
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "entries": [],
+        "factors": {
+          "kg": "1000",
+          "g": "1"
+        },
+        "target": "g"
+      },
+      "expected": {
+        "items": [],
+        "total": "0.000"
+      }
+    }
+  ]
+}

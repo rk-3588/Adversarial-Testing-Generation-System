@@ -1,0 +1,162 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config: &id001
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 1
+    timeout: 70000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config: *id001
+- id: openai:chat:qwen-coder-turbo
+  label: qwen-coder-turbo
+  config: *id001
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config: *id001
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config: *id001
+tests:
+- description: local_grid_turn_conflicts
+  vars:
+    statement: |
+      实现函数 evolve_patches。给定一个字符矩阵 grid 和操作列表 ops，模拟若干回合后返回摘要。
+
+      网格字符只会是 .、#、X：. 表示空地，# 表示墙，X 表示活块。grid 可以为空；若非空，所有行长度相同，也可能长度为 0。坐标使用 0 基下标。
+
+      每个操作是一个字典，包含整数 turn、r、c 和字符串 op。op 只会是 set、clear、flip 三者之一。所有出现过的 turn 按数值从小到大处理；同一 turn 内的操作视为同一批同步发生，不能按列表顺序逐条立即改网格。坐标越界的操作忽略；目标是墙 # 的操作忽略；但只要某个 turn 出现在 ops 中，即使该回合所有操作都被忽略，仍然要执行后续的局部演化。
+
+      每个回合分两步：
+      1. 批量应用操作意图。对同一个非墙单元格，同一回合可能有多个操作，按如下确定性规则合并：若至少有一个 clear，则该格在操作后变为 .；否则若 flip 的数量为奇数，则该格在操作后在 . 与 X 之间翻转；否则若至少有一个 set，则该格在操作后变为 X；否则保持不变。墙始终保持 #。
+      2. 在操作后的中间网格上，所有单元格再同步执行一次局部演化。只看上下左右四邻居中的 X 数量，越界不算邻居，墙不是 X。墙保持 #。非墙活块 X 当且仅当它有 1 或 2 个活邻居时存活，否则变为 .；非墙空地 . 当且仅当它有恰好 2 个活邻居时变为 X，否则保持 .。这一步必须基于同一个中间网格快照同步计算，不能边算边改。
+
+      处理完所有回合后返回字典：grid 为最终网格的字符串列表；live 为最终 X 的数量；perimeter 为所有 X 的暴露边总数。对每个 X，四个方向中越界或邻格不是 X 的方向各贡献 1，邻格是 X 的方向贡献 0。返回结果必须完全确定。
+    input_desc: 'grid: 字符串列表表示初始矩阵；ops: 操作字典列表，每个字典含 turn、r、c、op。'
+    output_desc: '返回字典 {"grid": 最终字符串列表, "live": 活块数量, "perimeter": 暴露边总数}。'
+    public_examples: |
+      输入：{"grid":["X."],"ops":[]}
+      输出：{"grid":["X."],"live":1,"perimeter":4}
+
+      输入：{"grid":["...",".X.","..."],"ops":[{"turn":0,"r":0,"c":1,"op":"set"},{"turn":0,"r":1,"c":1,"op":"flip"},{"turn":0,"r":1,"c":1,"op":"clear"},{"turn":0,"r":2,"c":1,"op":"flip"}]}
+      输出：{"grid":["...",".X.","..."],"live":1,"perimeter":4}
+    signature: 'def evolve_patches(grid: list[str], ops: list[dict]) -> dict:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_001/candidates/local_grid_turn_conflicts.json
+      timeout: 2
+      wallTimeout: 10
+- description: multiset_event_timeline_summary
+  vars:
+    statement: |
+      给定一组离散事件，每个事件形如 [time, action, name]。time 是整数时间戳，action 只会是 "enter" 或 "leave"，name 是非空字符串。按以下确定性规则处理事件并返回状态变化摘要：
+      1. 所有事件先统一排序，而不是按输入顺序处理。排序键依次为：time 升序；同一 time 下 "leave" 先于 "enter"；同一 time 和 action 下按 name 的字典序升序；若前三项完全相同，则保持输入中的先后顺序。
+      2. 当前状态是一个按 name 计数的多重集合。处理 "enter" 时，对应 name 的计数加 1。处理 "leave" 时，若对应 name 当前计数大于 0，则计数减 1；若当前不存在或计数为 0，则该事件被忽略，不能产生负数计数。
+      3. 只在每个时间戳的所有事件都处理完之后观察一次状态，不输出同一时间戳中间过程。
+      4. 每次观察时，将当前所有计数大于 0 的项目整理为列表 [[name, count], ...]。该列表排序规则为：count 降序；count 相同则 name 字典序升序。
+      5. 返回状态变化摘要：若某个时间戳观察到的整理后状态与上一次已记录状态不同，则追加 [time, state]；否则不追加。初始状态视为空列表 []，因此只有空状态且没有变化的时间戳不应输出。
+      6. 输入可以为空；重复事件必须逐条生效；同一时刻的 enter 和 leave 必须严格遵守上述 tie-break。不得依赖随机性、当前时间或输入字典遍历顺序。
+      约束：0 <= len(events) <= 2000；每个事件长度恒为 3；time 为整数；action 为 "enter" 或 "leave"；name 为字符串。字符串字典序按 Python 默认字符串比较规则。
+    input_desc: events：事件列表，每个元素为 [time, action, name]，分别表示整数时间戳、动作字符串和项目名。
+    output_desc: 返回列表，每个元素为 [time, state]。time 为发生状态变化的时间戳，state 为该时间戳全部事件处理后的多重集合摘要，格式为 [[name, count], ...]。
+    public_examples: |
+      输入：{"events":[[2,"enter","A"],[1,"enter","B"],[2,"leave","B"],[2,"enter","B"],[3,"leave","A"]]}
+      输出：[[1,[["B",1]]],[2,[["A",1],["B",1]]],[3,[["B",1]]]]
+
+      输入：{"events":[]}
+      输出：[]
+    signature: 'def summarize_event_states(events: list[list[object]]) -> list[list[object]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_001/candidates/multiset_event_timeline_summary.json
+      timeout: 2
+      wallTimeout: 10
+- description: normalized_section_key_config
+  vars:
+    statement: |
+      实现函数 normalize_config_lines(lines)。输入是若干配置文本行，每行可能是空行、注释行或一条配置项。必须按以下规则解析并返回稳定排序后的结果。
+
+      1. 行级预处理：每行只把 ASCII 空格和制表符视为可剥离空白。先去掉行首行尾的这些空白；若结果为空，或第一个字符是 # 或 ;，则整行忽略。
+      2. 行内注释：对剩余内容从左到右扫描，双引号字符会切换“在引号内”状态，没有转义规则。第一个不在引号内的 # 或 ; 开始行内注释，该字符及其右侧全部丢弃。再次剥离行首行尾 ASCII 空格和制表符；若为空则忽略。
+      3. 字段分隔：一条有效配置形如 section/key=value。需要找到第一个不在引号内的 / 作为 section 与 key 的分隔符，再找到它右侧第一个不在引号内的 = 作为 key 与 value 的分隔符。缺少任一分隔符则忽略该行。value 中可以继续出现 / 或 =。
+      4. section 和 key 的归一化：分别剥离首尾 ASCII 空格和制表符；把英文字母转为小写；把任意连续的 ASCII 空格、制表符、下划线 _、连字符 - 归一为单个连字符 -；最后删除首尾连字符。归一化后必须非空，且只能包含小写英文字母、数字和连字符；若遇到其他字符或归一化后为空，则整行忽略。
+      5. value 的归一化：先剥离首尾 ASCII 空格和制表符；若剥离后长度至少为 2 且首尾都是双引号，则删除这一对外层双引号，然后再次剥离首尾 ASCII 空格和制表符。随后把 value 内任意连续的 ASCII 空格和制表符折叠成一个普通空格。若折叠后的 value 忽略大小写等于 yes、true、on、1，则归一为字符串 true；若等于 no、false、off、0，则归一为字符串 false。否则，若它是可选一个正负号后接至少一位十进制数字的整数，则用十进制标准形式表示，例如 +007 变为 7，-000 变为 0。其他 value 保持折叠后的字符内容不变。空 value 是合法的。
+      6. 重复合并：相同的归一化 section/key 可以出现多次。对同一 section/key，按输入出现顺序收集归一化后的 value；若某个 value 已经收集过，则跳过该重复 value。
+      7. 输出排序：返回字符串列表。先按 section 字典序升序，再按 key 字典序升序排序。每个元素格式为 section/key=v1,v2,...，其中 v1、v2 等是该键去重后的 value，保持首次出现顺序。若 value 为空字符串，对应位置就是空内容。所有规则必须确定性执行，不得依赖随机数、时间、文件系统或网络。
+    input_desc: lines 是配置文件的文本行列表；每个元素是一行，不包含换行符也可以包含普通字符、空格或制表符。
+    output_desc: 返回归一化、合并并排序后的配置项字符串列表。
+    public_examples: |
+      输入：{"lines":[" # comment","User Settings / Max_Retries = +003","user-settings/max retries=3 ; same","User Settings / Enabled = YES","misc / name = \"Alice  Bob\" # keep"]}
+      输出：["misc/name=Alice Bob","user-settings/enabled=true","user-settings/max-retries=3"]
+
+      输入：{"lines":["core/path = a=b/c # comment","core/path= \"a=b/c\"","core / empty =   ","badline","/x=1","a/=2"]}
+      输出：["core/empty=","core/path=a=b/c"]
+    signature: 'def normalize_config_lines(lines: list[str]) -> list[str]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_001/candidates/normalized_section_key_config.json
+      timeout: 2
+      wallTimeout: 10
+- description: precise_decimal_unit_batch
+  vars:
+    statement: |
+      实现函数 convert_unit_batch(entries, factors, target)。entries 中每个字符串由一个十进制数字串紧接一个单位后缀组成，中间没有空格。单位后缀只包含 ASCII 英文字母 A-Z 或 a-z，且一定存在；数字部分可能包含可选正负号、前导零、小数点，也可能使用科学计数法 e 或 E。factors 给出每个单位到同一基准单位的十进制倍率字符串，例如 factors[unit] 表示 1 unit 等于多少基准单位；target 是目标单位。所有 entries 中出现的单位和 target 都一定在 factors 中，所有倍率均为正数。对每一项，先用精确十进制计算 value * factors[item_unit] / factors[target]，再将该项独立四舍五入到小数点后 3 位，规则为 ROUND_HALF_UP（正负数都按 Decimal 的 ROUND_HALF_UP 规则处理）。最后只对这些已经逐项舍入后的结果求和。返回一个字典，items 为每一项舍入后的目标单位数值字符串，顺序与输入一致；total 为逐项舍入后求和得到的字符串。所有输出字符串必须固定保留 3 位小数；若舍入或求和结果为负零，必须输出 0.000。不得使用 float 参与计算。空 entries 时 items 为空列表，total 为 0.000。
+    input_desc: 'entries: 待换算的数值加单位后缀字符串列表；factors: 单位到基准单位的十进制倍率字符串字典；target: 目标单位后缀。'
+    output_desc: '返回 {"items": [...], "total": "..."}，其中 items 是每项独立换算并舍入到 3 位小数后的字符串列表，total 是这些已舍入项的精确和字符串。'
+    public_examples: |
+      输入：{"entries":["001.230kg","2.5g","-0g"],"factors":{"kg":"1000","g":"1","mg":"0.001"},"target":"g"}
+      输出：{"items":["1230.000","2.500","0.000"],"total":"1232.500"}
+
+      输入：{"entries":["1mg","1mg","1mg"],"factors":{"g":"1","mg":"0.001"},"target":"g"}
+      输出：{"items":["0.001","0.001","0.001"],"total":"0.003"}
+    signature: 'def convert_unit_batch(entries: list[str], factors: dict[str, str], target: str) -> dict:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_001/candidates/precise_decimal_unit_batch.json
+      timeout: 2
+      wallTimeout: 10
+- description: stable_casefold_empty_fields_sort
+  vars:
+    statement: |
+      给定一个二维字符串列表 rows，表示若干行记录。请返回一个新的列表，包含 rows 中所有原始行，按以下规则稳定排序：
+
+      1. 只使用每行的第 0 列和第 1 列作为排序键，其他列必须原样保留但不参与排序。
+      2. 如果某行缺少第 0 列或第 1 列，该字段按空字符串 "" 处理。
+      3. 对每个参与排序的字段，空字符串总是排在所有非空字符串之后。
+      4. 非空字符串比较时使用 Python 的 casefold() 结果按字典序升序比较，因此大小写不同但 casefold() 相同的字段视为相等。
+      5. 先比较第 0 列；第 0 列按上述规则相等时，再比较第 1 列。
+      6. 如果两行的第 0 列和第 1 列排序键都相等，必须保持它们在输入中的相对顺序。
+      7. 返回值必须是排序后的新列表，不要求深拷贝行对象；不得丢失、修改或补全任何字段。
+
+      输入规模很小：0 <= len(rows) <= 50，每行长度 0 <= len(row) <= 5，每个字符串长度 0 <= len(s) <= 20。结果必须完全确定。
+    input_desc: 'rows: list[list[str]]，待排序的记录列表；每一行是字符串列表，可能为空或缺少参与排序的字段。'
+    output_desc: 返回按题面规则稳定排序后的 list[list[str]]，行内容保持原样。
+    public_examples: |
+      输入：{"rows":[["bob","x"],["Alice","z"],["alice","a"],["","m"],["Bob","a"]]}
+      输出：[["alice","a"],["Alice","z"],["Bob","a"],["bob","x"],["","m"]]
+
+      输入：{"rows":[["Ann","b","keep"],["ann","B","later"],["Ann","","empty-second"],["ann","a"],["Ann","A","tie"]]}
+      输出：[["ann","a"],["Ann","A","tie"],["Ann","b","keep"],["ann","B","later"],["Ann","","empty-second"]]
+    signature: 'def stable_casefold_empty_fields_sort(rows: list[list[str]]) -> list[list[str]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/formal_001/candidates/stable_casefold_empty_fields_sort.json
+      timeout: 2
+      wallTimeout: 10

@@ -1,0 +1,45 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config: &id001
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 0
+    timeoutMs: 70000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config: *id001
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config: *id001
+tests:
+- description: settle_decimal_unicode_precise
+  vars:
+    statement: |
+      实现 settle_decimal(records)。records 的每项为 [amount, factor]，二者都是表示有限十进制数的字符串。每个原始字符串可混有任意 Unicode 空白字符，以及 Unicode 类别为 Cf 的格式控制字符；也可含千位外观分隔符 ','、'_'、'''，或它们的全角逗号 '，'。数字、正负号和小数点可为全角形式。字符串还可使用 e/E 科学计数法，指数可带正负号。
+
+      对每个字符串先执行 Unicode NFKC 兼容规范化；删除所有 Unicode 空白字符、所有 Cf 格式控制字符和上述三种千位外观分隔符；所得字符串保证是合法 Decimal 有限数。允许并应使用 decimal.Decimal 进行精确十进制计算。
+
+      每条记录的 contribution = amount * factor。先将每条 contribution 按传统四舍五入（恰好半点向远离 0 的方向）保留 4 位小数，再精确累加所有已保留的 contribution；最后将总和按同一规则保留 2 位并返回固定两位小数字符串。若最终数值为零，必须返回 '0.00'，不能返回 '-0.00'。records 可为空。清洗后每个数最多 80 个有效数字，指数绝对值不超过 80。
+    input_desc: 'records: list[list[str]]。每项恰有两个数字字符串 [amount, factor]，可以为空列表。'
+    output_desc: str：按规则结算后的固定两位小数字符串。
+    public_examples: |
+      输入：{"records":[["2.675","1"]]}
+      输出："2.68"
+
+      输入：{"records":[["0.00166","1"],["0.00166","1"],["0.00166","1"]]}
+      输出："0.01"
+    signature: 'def settle_decimal(records: list[list[str]]) -> str:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: candidates/settle_decimal_unicode_precise.json
+      timeout: 2
+      wallTimeout: 10

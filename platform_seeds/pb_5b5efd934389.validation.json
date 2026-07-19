@@ -1,0 +1,211 @@
+{
+  "problem_id": "pb_5b5efd934389",
+  "valid": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "public_tests": 2,
+    "hidden_tests": 5,
+    "reference_passed": true
+  },
+  "issues": [],
+  "reference_report": {
+    "problem_id": "pb_5b5efd934389",
+    "function_name": "solution",
+    "valid_extraction": true,
+    "extraction_error": null,
+    "uses_forbidden": [],
+    "passed": true,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "duration_sec": 1.2423
+    },
+    "cases": [
+      {
+        "id": "p-0",
+        "group": "public",
+        "kwargs": {
+          "operations": [
+            "SET A 10",
+            "LINK B A",
+            "GET B",
+            "UNLINK B",
+            "SET A 20",
+            "GET B"
+          ]
+        },
+        "expected": [
+          "10",
+          "10"
+        ],
+        "actual": [
+          "10",
+          "10"
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "p-1",
+        "group": "public",
+        "kwargs": {
+          "operations": [
+            "SET A 10",
+            "LINK B A",
+            "COPY C A",
+            "SET A 20",
+            "GET B",
+            "GET C"
+          ]
+        },
+        "expected": [
+          "20",
+          "10"
+        ],
+        "actual": [
+          "20",
+          "10"
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-0",
+        "group": "hidden",
+        "kwargs": {
+          "operations": [
+            "SET A 10",
+            "LINK B C",
+            "SWAP A B",
+            "GET A",
+            "GET B",
+            "LINK C A"
+          ]
+        },
+        "expected": [
+          "NULL",
+          "10"
+        ],
+        "actual": [
+          "NULL",
+          "10"
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-1",
+        "group": "hidden",
+        "kwargs": {
+          "operations": [
+            "LINK A B",
+            "SET_IF_NULL A 10",
+            "GET A",
+            "SET B 20",
+            "SET_IF_NULL A 30",
+            "GET A"
+          ]
+        },
+        "expected": [
+          "10",
+          "10"
+        ],
+        "actual": [
+          "10",
+          "10"
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-2",
+        "group": "hidden",
+        "kwargs": {
+          "operations": [
+            "SET A 10",
+            "LINK B A",
+            "LINK C A",
+            "COUNT_REFS A",
+            "CLEAR A",
+            "COUNT_REFS A",
+            "GET B"
+          ]
+        },
+        "expected": [
+          "2",
+          "2",
+          "NULL"
+        ],
+        "actual": [
+          "2",
+          "2",
+          "NULL"
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-3",
+        "group": "hidden",
+        "kwargs": {
+          "operations": [
+            "SET A 10",
+            "LINK B A",
+            "COPY C A",
+            "GET B",
+            "GET C",
+            "UNLINK B",
+            "SET A 20",
+            "GET B",
+            "GET C",
+            "COUNT_REFS A"
+          ]
+        },
+        "expected": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "0"
+        ],
+        "actual": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "0"
+        ],
+        "result": "passed"
+      },
+      {
+        "id": "a-4",
+        "group": "hidden",
+        "kwargs": {
+          "operations": [
+            "LINK A B",
+            "LINK B C",
+            "LINK C D",
+            "SET D 100",
+            "GET A",
+            "CLEAR D",
+            "GET A",
+            "COUNT_REFS D"
+          ]
+        },
+        "expected": [
+          "100",
+          "NULL",
+          "1"
+        ],
+        "actual": [
+          "100",
+          "NULL",
+          "1"
+        ],
+        "result": "passed"
+      }
+    ],
+    "wall_timeout_hit": false,
+    "failure_signature": "",
+    "failure_shape": "",
+    "failed_case_ids": []
+  }
+}

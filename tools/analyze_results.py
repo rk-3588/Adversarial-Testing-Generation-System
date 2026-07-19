@@ -8,23 +8,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from failure_classifier import INEFFECTIVE_FAILURE_TYPES, classify_failure
+from model_config import STRONG_MODELS, TARGET_MODELS, model_csv
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_TARGET_MODELS = [
-    "deepseek-v4-flash",
-    "qwen3.7-plus",
-    "qwen-coder-turbo",
-    "glm-5.2",
-    "kimi-k2.7-code",
-]
-
-# Promotion is based on this explicitly curated, stronger cohort. Other
-# configured models remain useful comparison data, not promotion evidence.
-DEFAULT_STRONG_MODELS = [
-    "deepseek-v4-flash",
-    "qwen3.7-plus",
-    "kimi-k2.7-code",
-]
+DEFAULT_TARGET_MODELS = list(TARGET_MODELS)
+DEFAULT_STRONG_MODELS = list(STRONG_MODELS)
 
 
 def _candidate_metadata_paths() -> list[Path]:
@@ -215,48 +204,6 @@ def control_experiment(providers: list[dict[str, Any]], test_roles: Any) -> dict
     }
 
 
-def classify_failure(reason: str | None, success: bool) -> str:
-    """Classify a model result for adversarial analysis."""
-    if success:
-        return "passed"
-    if not reason:
-        return "infrastructure_error"
-    text = (reason or "").lower()
-    if "failed 0/0" in text:
-        return "infrastructure_error"
-    if "401" in text or "unauthorized" in text or "api-key" in text or "api key" in text:
-        return "infrastructure_error"
-    if "forbidden" in text:
-        return "forbidden"
-    if "extraction_error" in text or "could not extract" in text:
-        return "extraction_error"
-    if "wall-timeout" in text or "timed out" in text:
-        return "wall_timeout"
-    if "timeout" in text:
-        return "case_timeout"
-    runtime_markers = (
-        "traceback",
-        "exception",
-        "nameerror",
-        "keyerror",
-        "typeerror",
-        "valueerror",
-        "attributeerror",
-        "indexerror",
-        "syntaxerror",
-        "runtimeerror",
-    )
-    if any(marker in text for marker in runtime_markers):
-        return "runtime_error"
-    if "expected" in text and ("got" in text or "actual" in text):
-        return "wrong_output"
-    if "failed " in text and "/" in text:
-        return "wrong_output"
-    if "error" in text:
-        return "runtime_error"
-    return "unknown"
-
-
 def is_target_model(label: str, target_models: list[str]) -> bool:
     lowered = label.lower()
     return any(target.lower() in lowered for target in target_models)
@@ -375,7 +322,7 @@ def analyze(
 
         success = bool(row["success"])
         reason = grading.get("reason")
-        failure_type = classify_failure(reason, success)
+        failure_type = classify_failure(reason, success, row["response"], row["latency_ms"])
         fingerprint = judge_fingerprint(reason)
 
         entry["providers"].append(
@@ -383,6 +330,7 @@ def analyze(
                 "label": label,
                 "success": success,
                 "score": row["score"],
+                "latency_ms": row["latency_ms"],
                 "grading_pass": grading.get("pass"),
                 "grading_score": grading.get("score"),
                 "reason": reason,
@@ -408,7 +356,7 @@ def analyze(
             continue
 
         effective_providers = [
-            p for p in providers if p.get("failure_type") != "infrastructure_error"
+            p for p in providers if p.get("failure_type") not in INEFFECTIVE_FAILURE_TYPES
         ]
         effective_n = len(effective_providers)
         pass_count = sum(1 for p in effective_providers if p["success"])
@@ -612,12 +560,12 @@ def main() -> int:
     parser.add_argument("--min-results", type=int, default=1, help="Skip problems with fewer than N provider results.")
     parser.add_argument(
         "--target-models",
-        default=",".join(DEFAULT_TARGET_MODELS),
+        default=model_csv(TARGET_MODELS),
         help="Comma-separated evaluated model labels retained in the general metrics.",
     )
     parser.add_argument(
         "--strong-models",
-        default=",".join(DEFAULT_STRONG_MODELS),
+        default=model_csv(STRONG_MODELS),
         help="Comma-separated model labels whose semantic failures drive attack_score and promotion.",
     )
     parser.add_argument("--json", action="store_true", help="Print compact JSON.")

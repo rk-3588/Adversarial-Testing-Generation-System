@@ -1,0 +1,41 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config: &id001
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 0
+    timeoutMs: 70000
+- id: openai:chat:qwen3.7-plus
+  label: qwen3.7-plus
+  config: *id001
+- id: openai:chat:kimi-k2.7-code
+  label: kimi-k2.7-code
+  config: *id001
+tests:
+- description: split_signed_units_trunc_zero
+  vars:
+    statement: |
+      实现函数 split_signed_units(values, base)。values 是一个整数列表，base 是正整数。对 values 中每个整数 x，按输入顺序计算一对整数 [q, r]，必须同时满足：1) x = q * base + r；2) q 是 x 除以 base 后向 0 截断得到的整数商；3) abs(r) < base；4) r 与 x 同号，或者 r 为 0。注意：这不是 Python 对负数使用 // 时的向下取整规则。例如 base=6 时，x=-7 的结果应为 q=-1, r=-1，而不是 q=-2, r=5。base 始终满足 base >= 1；values 可能为空，空列表应返回空列表；values 中整数绝对值可能达到 10^30，禁止依赖浮点数。返回结果必须是列表的列表，顺序与输入完全一致，不进行排序、去重或合并。
+    input_desc: values：整数列表；base：正整数基数，base >= 1。
+    output_desc: 返回一个列表，列表中第 i 项为 [q, r]，表示 values[i] 按向 0 截断商规则拆分后的商和余数。
+    public_examples: |
+      输入：{"values":[0,1,5,6,7,12],"base":6}
+      输出：[[0,0],[0,1],[0,5],[1,0],[1,1],[2,0]]
+
+      输入：{"values":[-1,-5,-6,-7,-12],"base":6}
+      输出：[[0,-1],[0,-5],[-1,0],[-1,-1],[-2,0]]
+    signature: 'def split_signed_units(values: list[int], base: int) -> list[list[int]]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: candidates/split_signed_units_trunc_zero.json
+      timeout: 2
+      wallTimeout: 10

@@ -1,6 +1,7 @@
 param(
   [string]$Config = "",
   [string]$EnvFile = "",
+  [int]$RequestTimeoutMs = 0,
   [Parameter(ValueFromRemainingArguments = $true)]
   [string[]]$PromptfooArgs
 )
@@ -47,5 +48,17 @@ $env:PROMPTFOO_DISABLE_UPDATE = "true"
 if (-not $env:OPENAI_BASE_URL -or -not $env:OPENAI_API_KEY) {
   throw "OPENAI_BASE_URL and OPENAI_API_KEY must be set in $EnvFile."
 }
+
+# Promptfoo 0.121.17's openai:chat provider reads REQUEST_TIMEOUT_MS directly
+# and ignores provider-level timeoutMs in YAML. A caller can therefore impose
+# the platform-like solve budget without changing the diagnostic env file.
+if ($RequestTimeoutMs -gt 0) {
+  $env:REQUEST_TIMEOUT_MS = $RequestTimeoutMs.ToString()
+}
+if (-not $env:REQUEST_TIMEOUT_MS -or [int]$env:REQUEST_TIMEOUT_MS -le 0) {
+  throw "REQUEST_TIMEOUT_MS must be a positive integer."
+}
+
+Write-Host "Promptfoo request timeout: $($env:REQUEST_TIMEOUT_MS)ms"
 
 promptfoo eval -c $Config --no-progress-bar --max-concurrency 1 @PromptfooArgs

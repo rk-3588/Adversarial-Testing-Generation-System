@@ -1,0 +1,585 @@
+{
+  "evalId": "eval-ad2-2026-07-17T13:20:41",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-07-17T13:20:41.585Z",
+    "prompts": [
+      {
+        "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "label": "prompts\\solve_problem.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "id": "b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d",
+        "provider": "deepseek-v4-flash",
+        "metrics": {
+          "score": 0,
+          "testPassCount": 0,
+          "testFailCount": 0,
+          "testErrorCount": 1,
+          "assertPassCount": 0,
+          "assertFailCount": 0,
+          "totalLatencyMs": 70026,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "label": "prompts\\solve_problem.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "id": "b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d",
+        "provider": "qwen3.7-plus",
+        "metrics": {
+          "score": 0,
+          "testPassCount": 0,
+          "testFailCount": 0,
+          "testErrorCount": 1,
+          "assertPassCount": 0,
+          "assertFailCount": 0,
+          "totalLatencyMs": 70023,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "label": "prompts\\solve_problem.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+        "id": "b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d",
+        "provider": "kimi-k2.7-code",
+        "metrics": {
+          "score": 0,
+          "testPassCount": 0,
+          "testFailCount": 0,
+          "testErrorCount": 1,
+          "assertPassCount": 0,
+          "assertFailCount": 0,
+          "totalLatencyMs": 70028,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms",
+        "gradingResult": null,
+        "id": "bed95724-83bd-4de9-afe8-f24b08d39cdf",
+        "latencyMs": 70026,
+        "namedScores": {},
+        "prompt": {
+          "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n\n输入：\nrecords: list[list[str]]，可以为空。\n\n输出：\nstr。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "label": "prompts\\solve_problem.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "config": {}
+        },
+        "promptId": "b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:chat:deepseek-v4-flash",
+          "label": "deepseek-v4-flash"
+        },
+        "response": {
+          "error": "API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms",
+          "metadata": {
+            "http": {
+              "status": 0,
+              "statusText": "Error",
+              "headers": {}
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "settle_decimal_original",
+          "vars": {
+            "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+            "input_desc": "records: list[list[str]]，可以为空。",
+            "output_desc": "str。",
+            "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+            "signature": "[REDACTED]"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/judge_code.js",
+              "config": {
+                "problemPath": "runs/original_decimal_comparison/candidates/settle_decimal_original.json",
+                "timeout": 2,
+                "wallTimeout": 10
+              }
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+          "input_desc": "records: list[list[str]]，可以为空。",
+          "output_desc": "str。",
+          "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+          "signature": "[REDACTED]"
+        },
+        "metadata": {
+          "http": {
+            "status": 0,
+            "statusText": "Error",
+            "headers": {}
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms",
+        "gradingResult": null,
+        "id": "62c24218-2a6e-4a7b-bec1-6f7331e411d2",
+        "latencyMs": 70023,
+        "namedScores": {},
+        "prompt": {
+          "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n\n输入：\nrecords: list[list[str]]，可以为空。\n\n输出：\nstr。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "label": "prompts\\solve_problem.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "config": {}
+        },
+        "promptId": "b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d",
+        "promptIdx": 1,
+        "provider": {
+          "id": "openai:chat:qwen3.7-plus",
+          "label": "qwen3.7-plus"
+        },
+        "response": {
+          "error": "API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms",
+          "metadata": {
+            "http": {
+              "status": 0,
+              "statusText": "Error",
+              "headers": {}
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "settle_decimal_original",
+          "vars": {
+            "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+            "input_desc": "records: list[list[str]]，可以为空。",
+            "output_desc": "str。",
+            "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+            "signature": "[REDACTED]"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/judge_code.js",
+              "config": {
+                "problemPath": "runs/original_decimal_comparison/candidates/settle_decimal_original.json",
+                "timeout": 2,
+                "wallTimeout": 10
+              }
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+          "input_desc": "records: list[list[str]]，可以为空。",
+          "output_desc": "str。",
+          "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+          "signature": "[REDACTED]"
+        },
+        "metadata": {
+          "http": {
+            "status": 0,
+            "statusText": "Error",
+            "headers": {}
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms",
+        "gradingResult": null,
+        "id": "8a64fad4-2f76-463a-8e1b-6cde5105e0ec",
+        "latencyMs": 70028,
+        "namedScores": {},
+        "prompt": {
+          "raw": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n\n输入：\nrecords: list[list[str]]，可以为空。\n\n输出：\nstr。\n\n公开示例：\n输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n\n函数签名：\ndef settle_decimal(records: list[list[str]]) -> str:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "label": "prompts\\solve_problem.txt: 请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n{{statement}}\n\n输入：\n{{input_desc}}\n\n输出：\n{{output_desc}}\n\n公开示例：\n{{public_examples}}\n\n函数签名：\n{{signature}}\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。",
+          "config": {}
+        },
+        "promptId": "b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d",
+        "promptIdx": 2,
+        "provider": {
+          "id": "openai:chat:kimi-k2.7-code",
+          "label": "kimi-k2.7-code"
+        },
+        "response": {
+          "error": "API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms",
+          "metadata": {
+            "http": {
+              "status": 0,
+              "statusText": "Error",
+              "headers": {}
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "settle_decimal_original",
+          "vars": {
+            "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+            "input_desc": "records: list[list[str]]，可以为空。",
+            "output_desc": "str。",
+            "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+            "signature": "[REDACTED]"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/judge_code.js",
+              "config": {
+                "problemPath": "runs/original_decimal_comparison/candidates/settle_decimal_original.json",
+                "timeout": 2,
+                "wallTimeout": 10
+              }
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+          "input_desc": "records: list[list[str]]，可以为空。",
+          "output_desc": "str。",
+          "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+          "signature": "[REDACTED]"
+        },
+        "metadata": {
+          "http": {
+            "status": 0,
+            "statusText": "Error",
+            "headers": {}
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 0,
+      "errors": 3,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 3,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 210164,
+      "evaluationDurationMs": 210164
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Generated candidate evaluation",
+    "prompts": [
+      "file://F:\\.program\\llm-problem-lab\\prompts\\solve_problem.txt"
+    ],
+    "providers": [
+      {
+        "id": "openai:chat:deepseek-v4-flash",
+        "label": "deepseek-v4-flash",
+        "config": {
+          "apiBaseUrl": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "apiKeyEnvar": "[REDACTED]",
+          "temperature": 0,
+          "top_p": 1,
+          "max_tokens": 16384,
+          "maxRetries": 0,
+          "timeoutMs": 70000
+        }
+      },
+      {
+        "id": "openai:chat:qwen3.7-plus",
+        "label": "qwen3.7-plus",
+        "config": {
+          "apiBaseUrl": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "apiKeyEnvar": "[REDACTED]",
+          "temperature": 0,
+          "top_p": 1,
+          "max_tokens": 16384,
+          "maxRetries": 0,
+          "timeoutMs": 70000
+        }
+      },
+      {
+        "id": "openai:chat:kimi-k2.7-code",
+        "label": "kimi-k2.7-code",
+        "config": {
+          "apiBaseUrl": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "apiKeyEnvar": "[REDACTED]",
+          "temperature": 0,
+          "top_p": 1,
+          "max_tokens": 16384,
+          "maxRetries": 0,
+          "timeoutMs": 70000
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "settle_decimal_original",
+        "vars": {
+          "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。\n",
+          "input_desc": "records: list[list[str]]，可以为空。",
+          "output_desc": "str。",
+          "public_examples": "输入：{\"records\":[[\"2.675\",\"1\"]]}\n输出：\"2.68\"\n\n输入：{\"records\":[[\"0.00166\",\"1\"],[\"0.00166\",\"1\"],[\"0.00166\",\"1\"]]}\n输出：\"0.01\"\n",
+          "signature": "[REDACTED]"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://assertions/judge_code.js",
+            "config": {
+              "problemPath": "runs/original_decimal_comparison/candidates/settle_decimal_original.json",
+              "timeout": 2,
+              "wallTimeout": 10
+            }
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "runs/original_decimal_comparison/promptfoo-output.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {}
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.121.17",
+    "nodeVersion": "v24.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-07-17T13:24:12.033Z",
+    "evaluationCreatedAt": "2026-07-17T13:20:41.585Z"
+  },
+  "vars": [
+    "statement",
+    "input_desc",
+    "output_desc",
+    "public_examples",
+    "signature"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 1,
+    "cache": false
+  }
+}

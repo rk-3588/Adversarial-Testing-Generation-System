@@ -18,7 +18,9 @@ if str(_TOOLS_DIR) not in sys.path:
 from analyze_results import analyze
 from build_promptfoo_config import ROOT
 from env_config import load_env_file
+from failure_classifier import classify_failure
 from generate_candidates import chat_completion, load_api_key
+from model_config import STRONG_MODELS, TARGET_MODELS, model_csv
 
 # ── helpers ────────────────────────────────────────────────────────────────
 
@@ -43,32 +45,10 @@ def _append_jsonl(path: Path, data: Any) -> None:
 # ── failure summary ────────────────────────────────────────────────────────
 
 
-def _classify_failure(prov: dict[str, Any]) -> str:
-    """Classify a single provider failure into a coarse category."""
-    reason = (prov.get("reason") or "").lower()
-    if prov.get("success"):
-        return "passed"
-
-    # Check specific error signals first.
-    if "wall-timeout" in reason or "timed out" in reason:
-        return "wall_timeout"
-    if "extraction_error" in reason or "could not extract" in reason:
-        return "extraction_error"
-    if "forbidden" in reason:
-        return "forbidden"
-    if "wrong_output" in reason or "expected" in reason:
-        return "wrong_output"
-    if "timeout" in reason:
-        return "case_timeout"
-    if "error" in reason:
-        return "runtime_error"
-    return "unknown"
-
-
 def build_failure_analysis(problem: dict[str, Any]) -> str:
     """Produce a compact human-readable failure analysis for the mutation prompt."""
     providers = problem.get("providers", [])
-    cats = Counter(_classify_failure(p) for p in providers)
+    cats = Counter(p.get("failure_type") or classify_failure(p.get("reason"), bool(p.get("success"))) for p in providers)
     lines = []
 
     total = len(providers)
@@ -406,12 +386,12 @@ def main() -> int:
     parser.add_argument("--min-results", type=int, default=1, help="Skip problems with fewer than N provider results.")
     parser.add_argument(
         "--target-models",
-        default="deepseek-v4-flash,qwen3.7-plus,qwen-coder-turbo,glm-5.2,kimi-k2.7-code",
+        default=model_csv(TARGET_MODELS),
         help="Comma-separated evaluated model labels used for mutation context.",
     )
     parser.add_argument(
         "--strong-models",
-        default="deepseek-v4-flash,qwen3.7-plus,kimi-k2.7-code",
+        default=model_csv(STRONG_MODELS),
         help="Comma-separated labels whose semantic failures guide mutation ranking.",
     )
     parser.add_argument("--output", default=str(ROOT / "ideas" / "mutated.jsonl"), help="Output ideas file (JSONL).")

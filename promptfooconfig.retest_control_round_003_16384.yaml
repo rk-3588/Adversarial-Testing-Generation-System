@@ -1,0 +1,45 @@
+description: Generated candidate evaluation
+prompts:
+- file://prompts/solve_problem.txt
+providers:
+- id: openai:chat:deepseek-v4-flash
+  label: deepseek-v4-flash
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 1
+    timeout: 60000
+- id: openai:chat:glm-5.2
+  label: glm-5.2
+  config:
+    apiBaseUrl: '{{ env.OPENAI_BASE_URL }}'
+    apiKeyEnvar: OPENAI_API_KEY
+    temperature: 0
+    top_p: 1.0
+    max_tokens: 16384
+    maxRetries: 1
+    timeout: 60000
+tests:
+- description: late_equal_weight_challenger_summary
+  vars:
+    statement: |
+      给定若干小规模区间，每条区间表示为 [start, end, label, weight]。其中 start 和 end 是整数，且 start < end；label 是非空字符串；weight 是正整数。区间采用半开规则 [start, end)，即在坐标 x 处活跃当且仅当 start <= x < end。需要按所有出现过的端点从小到大扫描相邻坐标段 [x_i, x_{i+1})，只在该段长度大于 0 且至少有一个活跃区间时产生结果。若多个事件在同一坐标发生，必须先移除 end 等于该坐标的区间，再加入 start 等于该坐标的区间；随后该坐标到下一个坐标的半开段使用更新后的活跃集合。每个非空活跃段的赢家按以下确定性顺序选出：weight 较大者优先；weight 相同则 label 按 Python 字符串字典序较小者优先；仍相同则输入下标较小者优先。该段的总权重为所有活跃区间 weight 之和。输出需要压缩：若相邻输出段首尾相接，且赢家 label 相同、总权重也相同，则合并为一个更长的段；否则不得合并。返回的每个结果段为 [start, end, winner_label, total_weight]。输入为空时返回空列表。实现必须完全确定，不得依赖随机数、当前时间、文件系统或网络。
+    input_desc: intervals：区间列表。每个元素是长度为 4 的列表 [start, end, label, weight]，含义分别为左端点、右端点、标签和权重。输入顺序就是用于最终并列比较的输入下标顺序。
+    output_desc: 返回压缩后的赢家摘要列表。每个元素为 [start, end, winner_label, total_weight]，按 start 从小到大排列，只包含至少一个活跃区间覆盖的半开区段。
+    public_examples: |
+      输入：{"intervals":[]}
+      输出：[]
+
+      输入：{"intervals":[[0,2,"k",3],[2,5,"k",3],[5,6,"m",1]]}
+      输出：[[0,5,"k",3],[5,6,"m",1]]
+    signature: 'def interval_winner_summary(intervals: list[list]) -> list[list]:'
+  assert:
+  - type: javascript
+    value: file://assertions/judge_code.js
+    config:
+      problemPath: runs/control_round_003/candidates/late_equal_weight_challenger_summary.json
+      timeout: 2
+      wallTimeout: 60

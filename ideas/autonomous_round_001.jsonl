@@ -1,0 +1,3 @@
+{"id":"bounded_nested_groups","tags":["parser","stack","boundary"],"direction":"构造短小字符串解析题：输入由小写字母、'('、')'、'|' 组成且保证括号配对。只在当前括号深度为0的 '|' 分隔字段；括号内的 '|' 属于字段文本，括号字符本身不保留。输出字段及其最大嵌套深度。保留空字段。重点攻击仅按字符 split 和忘记嵌套深度回退。2 public + 5 hidden，含干净 attack/control 对。"}
+{"id":"last_write_priority","tags":["events","ordering","stable"],"direction":"构造小型事件汇总题：输入 [time,key,value]，按 time 升序处理，同一 time 内只保留原输入中最后一次出现的每个 key；输出每个时间批的 key/value 变更，key 字典序排序。未排序输入、同刻重复 key、跨时刻覆盖要明确。攻击同刻先后顺序与按输入排序混淆，必须有 control 对。"}
+{"id":"signed_prefix_canonical","tags":["strings","normalization","ordering"],"direction":"构造短小标识符规范化题：每个 token 为可选 '+'/'-' 加 ASCII 数字，允许前导零。规范化为符号加去零数字，数值0无符号；按数值升序、原输入稳定顺序输出原 token。不能将字符串字典序当数值排序。测试覆盖 -0、+0、相同数不同前导零、负数与大整数。"}

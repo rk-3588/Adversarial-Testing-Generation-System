@@ -1,0 +1,204 @@
+{
+  "id": "pb_5753ed871bfa",
+  "title": "给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。",
+  "statement": "给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。",
+  "input_desc": "  lines: list[str] \n",
+  "output_desc": "  list[list[str]]",
+  "signature": "def parse_config(lines: list[str]) -> list[list[str]]:",
+  "reference_solution": "def parse_config(lines: list[str]) -> list[list[str]]:\n    import unicodedata\n\n    def is_trim_char(c: str) -> bool:\n        cat = unicodedata.category(c)\n        return cat in ('Zs', 'Zl', 'Zp') or cat == 'Cf'\n\n    config = {}\n    for line in lines:\n        s = line\n        # Unicode Trim: leading & trailing Zs/Zl/Zp and Cf\n        left = 0\n        while left < len(s) and is_trim_char(s[left]):\n            left += 1\n        right = len(s)\n        while right > left and is_trim_char(s[right - 1]):\n            right -= 1\n        s = s[left:right]\n\n        if not s or s[0] == '#' or '=' not in s:\n            continue\n\n        idx = s.index('=')\n        key_part = s[:idx]\n        value = s[idx + 1:]  # untouched\n\n        # ASCII strip (only ' ' and '\\t')\n        key = key_part\n        k = 0\n        while k < len(key) and (key[k] == ' ' or key[k] == '\\t'):\n            k += 1\n        e = len(key)\n        while e > k and (key[e - 1] == ' ' or key[e - 1] == '\\t'):\n            e -= 1\n        key = key[k:e]\n\n        if len(value) == 0:\n            config.pop(key, None)\n        else:\n            config[key] = value\n\n    return [[k, v] for k, v in sorted(config.items())]",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "lines": [
+          "a=1",
+          "b=2",
+          "a=3"
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          "3"
+        ],
+        [
+          "b",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "lines": [
+          "# comment",
+          "x=1=2",
+          "y=hello#world"
+        ]
+      },
+      "expected": [
+        [
+          "x",
+          "1=2"
+        ],
+        [
+          "y",
+          "hello#world"
+        ]
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "lines": [
+          "​​# should be comment",
+          "a=1",
+          "⁠a=2",
+          "a⁠=3",
+          "a=4",
+          "﻿key=5"
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          "4"
+        ],
+        [
+          "a⁠",
+          "3"
+        ],
+        [
+          "key",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "lines": [
+          "‍ =join",
+          "=empty_value",
+          "=‍",
+          "=​"
+        ]
+      },
+      "expected": []
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "lines": [
+          "​​# should be comment",
+          "a=1",
+          "⁠a=2",
+          "a⁠=3",
+          "a=4",
+          "﻿key=5"
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          "4"
+        ],
+        [
+          "a⁠",
+          "3"
+        ],
+        [
+          "key",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "lines": [
+          "path=/a=b/c",
+          "token=abc#def",
+          "token=",
+          "token=final=ok"
+        ]
+      },
+      "expected": [
+        [
+          "path",
+          "/a=b/c"
+        ],
+        [
+          "token",
+          "final=ok"
+        ]
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "lines": [
+          "​#comment",
+          "​ =first",
+          "=override",
+          " = ",
+          " a\t=1",
+          "a=",
+          "a= ",
+          "a==#==",
+          "​key​=1",
+          " key\t=2",
+          "\tkey=3",
+          "key=\t",
+          "key=",
+          "key=4",
+          "abc =5",
+          "abc =6",
+          "abc\t=7",
+          "=="
+        ]
+      },
+      "expected": [
+        [
+          "",
+          "="
+        ],
+        [
+          "a",
+          "=#=="
+        ],
+        [
+          "abc",
+          "7"
+        ],
+        [
+          "abc ",
+          "5"
+        ],
+        [
+          "key",
+          "4"
+        ],
+        [
+          "key​",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "target_weaknesses": [
+    "unicode_normalization",
+    "boundary_degeneracy"
+  ],
+  "platform_seed": {
+    "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+    "platform_problem_id": "pb_5753ed871bfa",
+    "platform_content_hash": "815fcc0475cedebbe53d9eb4ea10282d8af026f61a3de652187ca8fea2bf81e8",
+    "platform_validation": "passed",
+    "platform_statement": "给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。\n\n输入：  lines: list[str] \n\n输出：  list[list[str]]",
+    "notes": "1. 构造思路 \n本题的核心对抗策略是“反向利用代码补全惯性”与“非对称的清洗规则”。\n\n1.1反肌肉记忆（The .strip() Trap）： 大模型在看到解析配置文件、按等号分割、去首尾空格的描述时，第一反应是直接使用原生字符串的 .strip() 和 .split('=') 方法。然而，原生的 .strip() 会去除所有的 ASCII 空白符（包括 \\n, \\r），这违背了题面中对 key_part 仅能删除 ' ' 和 '\\t' 的严格约束。\n\n1.2冷门知识点测试（Unicode Categories）： 题面要求处理特定类别的 Unicode 字符（Zs, Zl, Zp, Cf）。绝大多数模型知道存在 Unicode 控制字符，但往往会忘记需要显式导入 import unicodedata，或者不会通过迭代字符判断 unicodedata.category(c) 的方式来处理，从而导致 NameError 或逻辑错误。\n\n1.3状态依赖的删除操作： 引入了“值为空字符串时删除键”的规则。大模型在写字典赋值 config[key] = value 时，很容易忽略这个分支逻辑，导致空字符串被直接写入字典。\n\n2. 来源声明 \n完全原创构造。 题目外壳伪装成经典的 .properties 或 .ini 配置文件解析场景，但内部逻辑经过重度魔改，加入了极其苛刻且非对称的 Unicode 与 ASCII 边界字符处理规范，专门用于测试大模型在强约束条件下的代码实现精度。\n\n3. 希望助教关注的点 (Points for TAs to Note)\n在评估模型输出或进行人工 review 时，建议助教重点关注以下几个容易暴雷的位置：\n\n3.1致命错误：未导入 unicodedata 模块。 很多模型会凭空调用 unicodedata.category，如果文件头部没有 import unicodedata，代码一跑直接挂掉。\n\n3.2逻辑错误：Cf 类别过滤不全。 重点观察模型是如何执行“Unicode Trim”的。正确的做法通常需要使用正则表达式或者遍历字符检查 category。如果模型仅仅写了去空格，没有处理格式控制字符（Cf），则直接判定为错误。\n\n3.3陷阱触发：滥用原生 .strip()。 对于 key_part 的处理，如果模型使用了 key_part.strip()，它会错误地把 \\n 或 \\r 也删掉。正确的写法应该是 key_part.strip(' \\t') 或手动剔除。\n\n3.4基础疏忽：输出格式不符合要求。 题面最后要求返回的是按字典序排列的二维列表 [[key, value], ...]，如果模型直接返回了 dict，或者返回了元素为元组的列表 [(key, value), ...]，均属未审清题意。\n\n3.5边界判断：删除键的逻辑。 当 value == \"\" 时，正确的操作是 config.pop(key, None)。注意检查模型是否错误地使用了 if not value:（这会将值仅为空格的 \" \" 字符串也错误地判定为需要删除）。",
+    "failure_hypothesis": ""
+  }
+}

@@ -1,0 +1,493 @@
+{
+  "schema_version": "platform-seed-history.v1",
+  "problem_id": "pb_5753ed871bfa",
+  "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+  "runs": [
+    {
+      "run_id": "run_beb5c76c4e6f",
+      "model": "qwen3.5-ocr",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T03:22:42.087239+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "815fcc0475cedebbe53d9eb4ea10282d8af026f61a3de652187ca8fea2bf81e8",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。\n\n输入：  lines: list[str] \n\n输出：  list[list[str]]\n\n公开示例：\n输入：{\"lines\":[\"a=1\",\"b=2\",\"a=3\"]}；输出：[[\"a\",\"3\"],[\"b\",\"2\"]]。\n输入：{\"lines\":[\"# comment\",\"x=1=2\",\"y=hello#world\"]}；输出：[[\"x\",\"1=2\"],[\"y\",\"hello#world\"]]。\n\n函数签名：\ndef parse_config(lines: list[str]) -> list[list[str]]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.5-ocr",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-b4df247d-75f7-9c52-8add-263ca609bd07",
+        "model": "qwen3.5-ocr",
+        "created": 1783221769,
+        "created_at": 1783221763,
+        "usage": {
+          "completion_tokens": 153,
+          "completion_tokens_details": {
+            "text_tokens": 153
+          },
+          "prompt_tokens": 510,
+          "prompt_tokens_details": {
+            "text_tokens": 510
+          },
+          "total_tokens": 663
+        }
+      },
+      "raw_response": "```python\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    config = []\n    for line in lines:\n        line = UnicodeTrim(line)\n        if line == \"\" or line[0] == \"#\" or not line contains \"=\":\n            if line == \"\" or line[0] == \"#\":\n                key_part = \"\"\n            else:\n                key_part = line[:3]\n            value = line[4:]\n            if value == \"\" or value[0] == \"=\":\n                config.append([key_part, value])\n            else:\n                config.append([key_part, value])\n    return [[key, value], ...] if config else []\n```",
+      "extracted_code": "def parse_config(lines: list[str]) -> list[list[str]]:\n    config = []\n    for line in lines:\n        line = UnicodeTrim(line)\n        if line == \"\" or line[0] == \"#\" or not line contains \"=\":\n            if line == \"\" or line[0] == \"#\":\n                key_part = \"\"\n            else:\n                key_part = line[:3]\n            value = line[4:]\n            if value == \"\" or value[0] == \"=\":\n                config.append([key_part, value])\n            else:\n                config.append([key_part, value])\n    return [[key, value], ...] if config else []",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "execution",
+          "error": "Python 版本不兼容或参考答案语法错误：当前运行环境 Python 3.12.13，请检查是否使用了不兼容语法。invalid syntax",
+          "error_type": "python_version_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "system",
+          "traceback": "",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_52d311b0fb47",
+      "model": "qwen3.7-plus",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T03:18:55.680929+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "815fcc0475cedebbe53d9eb4ea10282d8af026f61a3de652187ca8fea2bf81e8",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。\n\n输入：  lines: list[str] \n\n输出：  list[list[str]]\n\n公开示例：\n输入：{\"lines\":[\"a=1\",\"b=2\",\"a=3\"]}；输出：[[\"a\",\"3\"],[\"b\",\"2\"]]。\n输入：{\"lines\":[\"# comment\",\"x=1=2\",\"y=hello#world\"]}；输出：[[\"x\",\"1=2\"],[\"y\",\"hello#world\"]]。\n\n函数签名：\ndef parse_config(lines: list[str]) -> list[list[str]]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.7-plus",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-0bc771d8-cc80-9eb5-b6c3-128f55170664",
+        "model": "qwen3.7-plus",
+        "created": 1783221542,
+        "created_at": 1783221569,
+        "usage": {
+          "completion_tokens": 1827,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1444,
+            "text_tokens": 1827
+          },
+          "prompt_tokens": 508,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 508
+          },
+          "total_tokens": 2335
+        }
+      },
+      "raw_response": "```python\nimport unicodedata\n\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    def is_trim_char(c: str) -> bool:\n        cat = unicodedata.category(c)\n        return cat in ('Zs', 'Zl', 'Zp', 'Cf')\n\n    def unicode_trim(s: str) -> str:\n        start = 0\n        n = len(s)\n        while start < n and is_trim_char(s[start]):\n            start += 1\n        end = n\n        while end > start and is_trim_char(s[end - 1]):\n            end -= 1\n        return s[start:end]\n\n    def ascii_trim(s: str) -> str:\n        start = 0\n        n = len(s)\n        while start < n and s[start] in (' ', '\\t'):\n            start += 1\n        end = n\n        while end > start and s[end - 1] in (' ', '\\t'):\n            end -= 1\n        return s[start:end]\n\n    config: dict[str, str] = {}\n    for line in lines:\n        line = unicode_trim(line)\n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        idx = line.index('=')\n        key_part = line[:idx]\n        value = line[idx + 1:]\n        key = ascii_trim(key_part)\n        if len(value) == 0:\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n\n    result = sorted(config.items(), key=lambda x: x[0])\n    return [[k, v] for k, v in result]\n```",
+      "extracted_code": "def parse_config(lines: list[str]) -> list[list[str]]:\n    def is_trim_char(c: str) -> bool:\n        cat = unicodedata.category(c)\n        return cat in ('Zs', 'Zl', 'Zp', 'Cf')\n\n    def unicode_trim(s: str) -> str:\n        start = 0\n        n = len(s)\n        while start < n and is_trim_char(s[start]):\n            start += 1\n        end = n\n        while end > start and is_trim_char(s[end - 1]):\n            end -= 1\n        return s[start:end]\n\n    def ascii_trim(s: str) -> str:\n        start = 0\n        n = len(s)\n        while start < n and s[start] in (' ', '\\t'):\n            start += 1\n        end = n\n        while end > start and s[end - 1] in (' ', '\\t'):\n            end -= 1\n        return s[start:end]\n\n    config: dict[str, str] = {}\n    for line in lines:\n        line = unicode_trim(line)\n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        idx = line.index('=')\n        key_part = line[:idx]\n        value = line[idx + 1:]\n        key = ascii_trim(key_part)\n        if len(value) == 0:\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n\n    result = sorted(config.items(), key=lambda x: x[0])\n    return [[k, v] for k, v in result]",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 28, in parse_config\n  File \"<reference_solution>\", line 9, in unicode_trim\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_346aa6f91dc8",
+      "model": "qwen3.7-max",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-04T02:22:00.846958+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "815fcc0475cedebbe53d9eb4ea10282d8af026f61a3de652187ca8fea2bf81e8",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。\n\n输入：  lines: list[str] \n\n输出：  list[list[str]]\n\n公开示例：\n输入：{\"lines\":[\"a=1\",\"b=2\",\"a=3\"]}；输出：[[\"a\",\"3\"],[\"b\",\"2\"]]。\n输入：{\"lines\":[\"# comment\",\"x=1=2\",\"y=hello#world\"]}；输出：[[\"x\",\"1=2\"],[\"y\",\"hello#world\"]]。\n\n函数签名：\ndef parse_config(lines: list[str]) -> list[list[str]]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.7-max",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-89aee9a7-9b36-9d41-8a0e-8d83e2e90728",
+        "model": "qwen3.7-max",
+        "created": 1783131724,
+        "created_at": 1783131752,
+        "usage": {
+          "completion_tokens": 1684,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1347
+          },
+          "prompt_tokens": 508,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2192
+        }
+      },
+      "raw_response": "```python\nimport unicodedata\n\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    config: dict[str, str] = {}\n    trim_cats = ('Zs', 'Zl', 'Zp', 'Cf')\n\n    for raw_line in lines:\n        start = 0\n        n = len(raw_line)\n        while start < n and unicodedata.category(raw_line[start]) in trim_cats:\n            start += 1\n        end = n\n        while end > start and unicodedata.category(raw_line[end - 1]) in trim_cats:\n            end -= 1\n        line = raw_line[start:end]\n\n        if not line or line[0] == '#' or '=' not in line:\n            continue\n\n        eq_idx = line.index('=')\n        key_part = line[:eq_idx]\n        value = line[eq_idx + 1:]\n\n        k_start = 0\n        k_len = len(key_part)\n        while k_start < k_len and key_part[k_start] in (' ', '\\t'):\n            k_start += 1\n        k_end = k_len\n        while k_end > k_start and key_part[k_end - 1] in (' ', '\\t'):\n            k_end -= 1\n        key = key_part[k_start:k_end]\n\n        if len(value) == 0:\n            config.pop(key, None)\n        else:\n            config[key] = value\n\n    return [[k, config[k]] for k in sorted(config)]\n```",
+      "extracted_code": "def parse_config(lines: list[str]) -> list[list[str]]:\n    config: dict[str, str] = {}\n    trim_cats = ('Zs', 'Zl', 'Zp', 'Cf')\n\n    for raw_line in lines:\n        start = 0\n        n = len(raw_line)\n        while start < n and unicodedata.category(raw_line[start]) in trim_cats:\n            start += 1\n        end = n\n        while end > start and unicodedata.category(raw_line[end - 1]) in trim_cats:\n            end -= 1\n        line = raw_line[start:end]\n\n        if not line or line[0] == '#' or '=' not in line:\n            continue\n\n        eq_idx = line.index('=')\n        key_part = line[:eq_idx]\n        value = line[eq_idx + 1:]\n\n        k_start = 0\n        k_len = len(key_part)\n        while k_start < k_len and key_part[k_start] in (' ', '\\t'):\n            k_start += 1\n        k_end = k_len\n        while k_end > k_start and key_part[k_end - 1] in (' ', '\\t'):\n            k_end -= 1\n        key = key_part[k_start:k_end]\n\n        if len(value) == 0:\n            config.pop(key, None)\n        else:\n            config[key] = value\n\n    return [[k, config[k]] for k in sorted(config)]",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 8, in parse_config\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_8dd14b82253e",
+      "model": "kimi-k2.6",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-04T02:18:57.889396+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "815fcc0475cedebbe53d9eb4ea10282d8af026f61a3de652187ca8fea2bf81e8",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。\n\n输入：  lines: list[str] \n\n输出：  list[list[str]]\n\n公开示例：\n输入：{\"lines\":[\"a=1\",\"b=2\",\"a=3\"]}；输出：[[\"a\",\"3\"],[\"b\",\"2\"]]。\n输入：{\"lines\":[\"# comment\",\"x=1=2\",\"y=hello#world\"]}；输出：[[\"x\",\"1=2\"],[\"y\",\"hello#world\"]]。\n\n函数签名：\ndef parse_config(lines: list[str]) -> list[list[str]]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "kimi-k2.6",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-266da5b6-13c7-973f-9471-5e52f0536ec7",
+        "model": "kimi-k2.6",
+        "created": 1783131542,
+        "created_at": 1783131557,
+        "usage": {
+          "completion_tokens": 746,
+          "completion_tokens_details": {
+            "text_tokens": 746
+          },
+          "prompt_tokens": 490,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 490
+          },
+          "total_tokens": 1236
+        }
+      },
+      "raw_response": "```python\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    config = {}\n    for raw_line in lines:\n        # Unicode Trim: remove leading/trailing Unicode whitespace (Zs, Zl, Zp) and format control characters (Cf)\n        line = raw_line.strip()\n        # Also need to remove leading/trailing Cf characters\n        # strip() only removes whitespace, not all Cf characters\n        # We need to manually strip Cf from both ends\n        # First, strip whitespace using strip()\n        # Then strip Cf characters\n        # Actually, let's build the trimmed string properly\n        \n        # Remove leading Unicode whitespace and Cf\n        start = 0\n        while start < len(raw_line):\n            c = raw_line[start]\n            if unicodedata.category(c) in ('Zs', 'Zl', 'Zp', 'Cf'):\n                start += 1\n            else:\n                break\n        \n        # Remove trailing Unicode whitespace and Cf\n        end = len(raw_line)\n        while end > start:\n            c = raw_line[end - 1]\n            if unicodedata.category(c) in ('Zs', 'Zl', 'Zp', 'Cf'):\n                end -= 1\n            else:\n                break\n        \n        line = raw_line[start:end]\n        \n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        \n        # Split on first '='\n        eq_idx = line.index('=')\n        key_part = line[:eq_idx]\n        value = line[eq_idx + 1:]\n        \n        # Strip leading/trailing ASCII whitespace from key_part (only ' ' and '\\t')\n        key = key_part.strip(' \\t\")\n        \n        if len(value) == 0:\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n    \n    # Sort by key and return\n    return [[k, config[k]] for k in sorted(config.keys())]\n```\n\nWait, I need to import `unicodedata`. Let me rewrite:\n\n```python\nimport unicodedata\n\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    config = {}\n    for raw_line in lines:\n        # Unicode Trim: remove leading/trailing Unicode whitespace (Zs, Zl, Zp) and format control characters (Cf)\n        start = 0\n        while start < len(raw_line):\n            c = raw_line[start]\n            cat = unicodedata.category(c)\n            if cat in ('Zs', 'Zl', 'Zp', 'Cf'):\n                start += 1\n            else:\n                break\n        \n        end = len(raw_line)\n        while end > start:\n            c = raw_line[end - 1]\n            cat = unicodedata.category(c)\n            if cat in ('Zs', 'Zl', 'Zp', 'Cf'):\n                end -= 1\n            else:\n                break\n        \n        line = raw_line[start:end]\n        \n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        \n        # Split on first '='\n        eq_idx = line.index('=')\n        key_part = line[:eq_idx]\n        value = line[eq_idx + 1:]\n        \n        # Strip leading/trailing ASCII whitespace from key_part (only ' ' and '\\t')\n        key = key_part.strip(' \\t')\n        \n        if len(value) == 0:\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n    \n    # Sort by key and return\n    return [[k, config[k]] for k in sorted(config.keys())]\n```",
+      "extracted_code": "def parse_config(lines: list[str]) -> list[list[str]]:\n    config = {}\n    for raw_line in lines:\n        # Unicode Trim: remove leading/trailing Unicode whitespace (Zs, Zl, Zp) and format control characters (Cf)\n        line = raw_line.strip()\n        # Also need to remove leading/trailing Cf characters\n        # strip() only removes whitespace, not all Cf characters\n        # We need to manually strip Cf from both ends\n        # First, strip whitespace using strip()\n        # Then strip Cf characters\n        # Actually, let's build the trimmed string properly\n        \n        # Remove leading Unicode whitespace and Cf\n        start = 0\n        while start < len(raw_line):\n            c = raw_line[start]\n            if unicodedata.category(c) in ('Zs', 'Zl', 'Zp', 'Cf'):\n                start += 1\n            else:\n                break\n        \n        # Remove trailing Unicode whitespace and Cf\n        end = len(raw_line)\n        while end > start:\n            c = raw_line[end - 1]\n            if unicodedata.category(c) in ('Zs', 'Zl', 'Zp', 'Cf'):\n                end -= 1\n            else:\n                break\n        \n        line = raw_line[start:end]\n        \n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        \n        # Split on first '='\n        eq_idx = line.index('=')\n        key_part = line[:eq_idx]\n        value = line[eq_idx + 1:]\n        \n        # Strip leading/trailing ASCII whitespace from key_part (only ' ' and '\\t')\n        key = key_part.strip(' \\t\")\n        \n        if len(value) == 0:\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n    \n    # Sort by key and return\n    return [[k, config[k]] for k in sorted(config.keys())]",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "execution",
+          "error": "Python 版本不兼容或参考答案语法错误：当前运行环境 Python 3.12.13，请检查是否使用了不兼容语法。unterminated string literal (detected at line 42)",
+          "error_type": "python_version_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "system",
+          "traceback": "",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_72cc93d2c77b",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-04T02:16:15.620709+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "815fcc0475cedebbe53d9eb4ea10282d8af026f61a3de652187ca8fea2bf81e8",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n给定字符串列表  lines ，按顺序处理每一行，最终得到配置集合。\n\n对于每一行，首先执行 Unicode Trim：删除行首、行尾所有 Unicode 空白字符（Zs、Zl、Zp 等）以及所有 Unicode 格式控制字符（General Category 为  Cf ）。设处理后的字符串为  line 。\n\n若  line  为空字符串、或第一个字符为  # 、或不包含字符  = ，则忽略该行。\n\n否则，仅按第一个  =  将  line  分为两部分：左侧为  key_part ，右侧为  value 。其中  value  保持原样，不得进行任何修改（包括不得删除任何空白字符、格式控制字符或其它字符）。\n\n令  key  为  key_part  删除首尾 ASCII 空白字符（仅空格  ' '  与制表符  '\\t' ）后的结果，不得删除其它任何 Unicode 空白字符或格式控制字符。key  可以为空字符串。\n\n若  value  为长度恰好为 0 的空字符串，则删除键  key （若不存在则无需操作）；否则，将  key  对应的值设置为  value ，若该键已存在则覆盖旧值。\n\n所有行处理完成后，将所有仍存在的键值对按  key  的字典序升序排列，返回  [[key, value], ...] 。若不存在任何键值对，则返回空列表  [] 。\n\n输入：  lines: list[str] \n\n输出：  list[list[str]]\n\n公开示例：\n输入：{\"lines\":[\"a=1\",\"b=2\",\"a=3\"]}；输出：[[\"a\",\"3\"],[\"b\",\"2\"]]。\n输入：{\"lines\":[\"# comment\",\"x=1=2\",\"y=hello#world\"]}；输出：[[\"x\",\"1=2\"],[\"y\",\"hello#world\"]]。\n\n函数签名：\ndef parse_config(lines: list[str]) -> list[list[str]]:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "deepseek-v4-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-d7712c16-4da5-9e59-9dce-0ab83cfbdfe4",
+        "model": "deepseek-v4-flash",
+        "created": 1783131379,
+        "created_at": 1783131400,
+        "usage": {
+          "completion_tokens": 2394,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2112
+          },
+          "prompt_tokens": 477,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2871
+        }
+      },
+      "raw_response": "```python\nimport unicodedata\n\ndef parse_config(lines: list[str]) -> list[list[str]]:\n    def is_trim_char(ch: str) -> bool:\n        cat = unicodedata.category(ch)\n        return cat.startswith('Z') or cat == 'Cf'\n\n    def trim_unicode(s: str) -> str:\n        start = 0\n        while start < len(s) and is_trim_char(s[start]):\n            start += 1\n        if start == len(s):\n            return ''\n        end = len(s) - 1\n        while end >= 0 and is_trim_char(s[end]):\n            end -= 1\n        return s[start:end+1]\n\n    config = {}\n    for raw_line in lines:\n        line = trim_unicode(raw_line)\n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        idx = line.index('=')\n        key_part = line[:idx]\n        value = line[idx+1:]\n        key = key_part.strip(' \\t')\n        if value == '':\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n    sorted_items = sorted(config.items(), key=lambda x: x[0])\n    return [list(pair) for pair in sorted_items]\n```",
+      "extracted_code": "def parse_config(lines: list[str]) -> list[list[str]]:\n    def is_trim_char(ch: str) -> bool:\n        cat = unicodedata.category(ch)\n        return cat.startswith('Z') or cat == 'Cf'\n\n    def trim_unicode(s: str) -> str:\n        start = 0\n        while start < len(s) and is_trim_char(s[start]):\n            start += 1\n        if start == len(s):\n            return ''\n        end = len(s) - 1\n        while end >= 0 and is_trim_char(s[end]):\n            end -= 1\n        return s[start:end+1]\n\n    config = {}\n    for raw_line in lines:\n        line = trim_unicode(raw_line)\n        if not line or line[0] == '#' or '=' not in line:\n            continue\n        idx = line.index('=')\n        key_part = line[:idx]\n        value = line[idx+1:]\n        key = key_part.strip(' \\t')\n        if value == '':\n            if key in config:\n                del config[key]\n        else:\n            config[key] = value\n    sorted_items = sorted(config.items(), key=lambda x: x[0])\n    return [list(pair) for pair in sorted_items]",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "p-0",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "p-1",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "public",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-0",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-1",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 1,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-2",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 2,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-3",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 3,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        },
+        {
+          "actual": null,
+          "case_id": "a-4",
+          "error": "NameError(\"name 'unicodedata' is not defined\")",
+          "error_type": "runtime_error",
+          "expected": null,
+          "index": 4,
+          "test_set": "author",
+          "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 114, in <module>\n  File \"<reference_solution>\", line 19, in parse_config\n  File \"<reference_solution>\", line 8, in trim_unicode\n  File \"<reference_solution>\", line 3, in is_trim_char\nNameError: name 'unicodedata' is not defined. Did you forget to import 'unicodedata'\n",
+          "verdict": "error"
+        }
+      ]
+    }
+  ]
+}

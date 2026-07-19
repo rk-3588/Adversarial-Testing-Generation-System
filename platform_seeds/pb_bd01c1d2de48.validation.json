@@ -1,0 +1,174 @@
+{
+  "problem_id": "pb_bd01c1d2de48",
+  "valid": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "public_tests": 2,
+    "hidden_tests": 5,
+    "reference_passed": true
+  },
+  "issues": [],
+  "reference_report": {
+    "problem_id": "pb_bd01c1d2de48",
+    "function_name": "settle_decimal",
+    "valid_extraction": true,
+    "extraction_error": null,
+    "uses_forbidden": [],
+    "passed": true,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "duration_sec": 1.3186
+    },
+    "cases": [
+      {
+        "id": "p-0",
+        "group": "public",
+        "kwargs": {
+          "records": [
+            [
+              "2.675",
+              "1"
+            ]
+          ]
+        },
+        "expected": "2.68",
+        "actual": "2.68",
+        "result": "passed"
+      },
+      {
+        "id": "p-1",
+        "group": "public",
+        "kwargs": {
+          "records": [
+            [
+              "0.00166",
+              "1"
+            ],
+            [
+              "0.00166",
+              "1"
+            ],
+            [
+              "0.00166",
+              "1"
+            ]
+          ]
+        },
+        "expected": "0.01",
+        "actual": "0.01",
+        "result": "passed"
+      },
+      {
+        "id": "a-0",
+        "group": "hidden",
+        "kwargs": {
+          "records": [
+            [
+              "1 234.56​",
+              "2"
+            ],
+            [
+              "0.5",
+              "1"
+            ]
+          ]
+        },
+        "expected": "2469.62",
+        "actual": "2469.62",
+        "result": "passed"
+      },
+      {
+        "id": "a-1",
+        "group": "hidden",
+        "kwargs": {
+          "records": [
+            [
+              "+0001.000e+20",
+              "1"
+            ],
+            [
+              "-1E20",
+              "1"
+            ],
+            [
+              "+002.6750e+0",
+              "1"
+            ]
+          ]
+        },
+        "expected": "2.68",
+        "actual": "2.68",
+        "result": "passed"
+      },
+      {
+        "id": "a-2",
+        "group": "hidden",
+        "kwargs": {
+          "records": [
+            [
+              "​\t＋１，２３４_５６７'８９０．１２３４５００e-3 ",
+              "－２．０e+0"
+            ],
+            [
+              "0.00005",
+              "1"
+            ],
+            [
+              "-0.00005",
+              "1"
+            ]
+          ]
+        },
+        "expected": "-2469135.78",
+        "actual": "-2469135.78",
+        "result": "passed"
+      },
+      {
+        "id": "a-3",
+        "group": "hidden",
+        "kwargs": {
+          "records": [
+            [
+              "＋１２３．４５",
+              "２"
+            ],
+            [
+              "-0.00005",
+              "1"
+            ]
+          ]
+        },
+        "expected": "246.90",
+        "actual": "246.90",
+        "result": "passed"
+      },
+      {
+        "id": "a-4",
+        "group": "hidden",
+        "kwargs": {
+          "records": [
+            [
+              "\t 2.005e1\t",
+              "1'000"
+            ],
+            [
+              "1.0",
+              " 1.0"
+            ]
+          ]
+        },
+        "expected": "20051.00",
+        "actual": "20051.00",
+        "result": "passed"
+      }
+    ],
+    "wall_timeout_hit": false,
+    "failure_signature": "",
+    "failure_shape": "",
+    "failed_case_ids": []
+  }
+}

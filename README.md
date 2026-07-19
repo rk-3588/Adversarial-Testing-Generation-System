@@ -138,9 +138,65 @@ python .\tools\build_promptfoo_config.py
 .\run_promptfoo.ps1 -Config .\promptfooconfig.generated.yaml
 ```
 
-The generated promptfoo config uses `temperature: 0`, `top_p: 1.0`, and the
-same solve-prompt shape as the platform: only the complete function definition
-should be returned.
+The generated Promptfoo config defaults to the CodeSetArena-compatible profile:
+`temperature: 0`, `top_p: 1.0`, the exact `official_func_zh_v6` prompt shape
+(including compact public examples), and no `max_tokens` request field. This
+lets the configured provider use the same default reasoning/completion cap as
+the platform. The hard request budget remains 70 seconds. Use
+`--legacy-solver-profile --max-tokens 16384` only to reproduce older local runs.
+
+Promptfoo may still inject a provider-default completion cap even when its YAML
+omits `max_tokens`. Use the direct evaluator for formal platform-compatible
+model evidence; it sends the recorded CodeSetArena request shape without that
+field:
+
+```powershell
+python .\tools\evaluate_platform_compatible.py `
+  --problems .\candidates\candidate.json `
+  --models deepseek-v4-flash,qwen3.7-plus,kimi-k2.7-code `
+  --output .\runs\candidate_eval.json
+```
+
+To reproduce an existing CodeSetArena run, use its recorded request body rather
+than rebuilding a prompt. The replay tool preserves the stored URL and JSON
+body, including the absence of `max_tokens`; it replaces only the redacted
+Authorization header from the selected env file:
+
+```powershell
+python .\tools\replay_platform_request.py `
+  --state F:\.program\7.1.10\codesetarena-student-local-v7.1.10-linux-amd64\data\student-state.json `
+  --problem-id pb_bd01c1d2de48 `
+  --run-id run_204cf121941e `
+  --env-file .\.env.solvers `
+  --output .\runs\platform_replay.json
+```
+
+## Platform Seed Audit
+
+Treat existing platform problems as evidence-bearing seeds, not automatic
+finalists. Import their validated reference solutions, seven tests, and compact
+historical run records, then audit semantic wrong outputs separately from API,
+extraction, runtime, and timeout failures:
+
+```powershell
+python .\tools\import_platform_seeds.py `
+  --state F:\.program\7.1.10\codesetarena-student-local-v7.1.10-linux-amd64\data\student-state.json `
+  --output-dir .\platform_seeds `
+  --overwrite
+python .\tools\analyze_platform_seeds.py --seeds-dir .\platform_seeds
+python .\tools\build_platform_seed_ideas.py
+```
+
+When a model passes the initial seven tests, mine additional inputs against its
+saved direct-evaluation output before discarding the direction:
+
+```powershell
+python .\tools\mine_counterexamples.py `
+  --problem .\candidates\candidate.json `
+  --eval-report .\runs\candidate_eval.json `
+  --solver-model deepseek-v4-flash `
+  --output .\runs\counterexamples.json
+```
 
 ## Two-Phase Test Generation
 
@@ -233,6 +289,7 @@ failure shape and exact observed output.
 
 - The harness executes untrusted model code locally. Treat it as a development
   tool, not a security sandbox.
-- Timeout defaults to 2 seconds per test.
+- Timeout defaults to 2 seconds per test and 10 seconds across all seven local test cases.
+- Formal full-loop solves use a 70-second hard request budget: 60 seconds for the expected platform budget plus 10 seconds for network/protocol slack. The checked-in `.env.solvers` retains a 300-second timeout only for manual diagnostic re-runs; `run_full_loop.py` explicitly overrides it for formal evaluation. Formal request timeouts are excluded from adversarial scores.
 - Forbidden checks use AST import/call detection plus text fallback. They are
   useful for triage, not a proof of semantic compliance.

@@ -1,0 +1,585 @@
+{
+  "schema_version": "platform-seed-history.v1",
+  "problem_id": "pb_aafed9337bf3",
+  "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+  "runs": [
+    {
+      "run_id": "run_4230de7a1e1e",
+      "model": "kimi-k2.6",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T08:21:09.897435+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "791cb2a33be4f73fc7097b6e4ee57cdd522a6b2eca0f4980720257925de943aa",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n版本比较\n\n给定两个版本字符串 a 和 b，格式为 主版本号 或 主版本号-预发布。主版本号由 1~3 个点分非负整数段组成。预发布部分由第一个 - 后的所有内容组成，且由点分隔为若干标识符；标识符可含数字、字母、连字符，不可为空或含点号。\n\n比较规则基于常见语义，请严格从下方样例中推断全部细节，样例已覆盖所有必要规则，未展示的组合请按与样例一致的逻辑推断。\n\npython\ndef compare_versions(a: str, b: str) -> int:\n返回 -1（a < b）、0（相等）或 1（a > b）。\n\n公开样例：\n\na\tb\t输出\n1\t1.0\t-1\n1.0.0\t1.0.0-alpha\t1\n1.0.0-2\t1.0.0-10\t-1\n1.0.0-001\t1.0.0-1\t1\n1.0.0-a.b\t1.0.0-a.b.c\t-1\n01.0.0\t1.0.0\t1\n1.0.0-ab\t1.0.0-aaa\t-1\n1.0.0-alpha\t1.0.0-1\t1\n\n公开示例：\n输入：{\"a\":\"1\",\"b\":\"1.0\"}；输出：-1。\n输入：{\"a\":\"1.0.0-alpha\",\"b\":\"1.0.0\"}；输出：-1。\n\n函数签名：\ndef compare_versions(a: str, b: str) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "kimi-k2.6",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-f6b6b0c7-4a64-9c56-af29-b43e82189d53",
+        "model": "kimi-k2.6",
+        "created": 1783239677,
+        "created_at": 1783239692,
+        "usage": {
+          "completion_tokens": 839,
+          "completion_tokens_details": {
+            "text_tokens": 839
+          },
+          "prompt_tokens": 434,
+          "prompt_tokens_details": {
+            "cached_tokens": 384,
+            "text_tokens": 434
+          },
+          "total_tokens": 1273
+        }
+      },
+      "raw_response": "```python\ndef compare_versions(a: str, b: str) -> int:\n    def parse_version(v):\n        if '-' in v:\n            main, pre = v.split('-', 1)\n        else:\n            main, pre = v, None\n        \n        parts = main.split('.')\n        # Keep original string parts for leading zero comparison\n        main_nums = []\n        for p in parts:\n            # Store as (numeric_value, original_string) to handle leading zeros\n            main_nums.append((int(p), p))\n        \n        pre_identifiers = None\n        if pre is not None:\n            pre_identifiers = pre.split('.')\n        \n        return main_nums, pre_identifiers\n    \n    def compare_pre(a_pre, b_pre):\n        # None means no pre-release, which is greater than any pre-release\n        if a_pre is None and b_pre is None:\n            return 0\n        if a_pre is None:\n            return 1\n        if b_pre is None:\n            return -1\n        \n        # Compare identifier by identifier\n        for i in range(min(len(a_pre), len(b_pre))):\n            a_id = a_pre[i]\n            b_id = b_pre[i]\n            \n            # Try to compare as numeric\n            a_is_num = a_id.isdigit()\n            b_is_num = b_id.isdigit()\n            \n            if a_is_num and b_is_num:\n                # Numeric comparison, but with leading zero rule\n                a_int = int(a_id)\n                b_int = int(b_id)\n                if a_int != b_int:\n                    return -1 if a_int < b_int else 1\n                # If numeric values are equal, compare string length for leading zeros\n                # More digits (with leading zeros) is larger? No, check examples\n                # 001 vs 1: 001 > 1, so longer string with leading zeros is larger\n                if len(a_id) != len(b_id):\n                    # The one with more digits (leading zeros) is larger\n                    return 1 if len(a_id) > len(b_id) else -1\n            elif a_is_num:\n                # Numeric < non-numeric\n                return -1\n            elif b_is_num:\n                # non-numeric > numeric\n                return 1\n            else:\n                # Both non-numeric, ASCII comparison\n                if a_id != b_id:\n                    return -1 if a_id < b_id else 1\n        \n        # All compared equal so far, shorter one is smaller\n        if len(a_pre) != len(b_pre):\n            return -1 if len(a_pre) < len(b_pre) else 1\n        \n        return 0\n    \n    a_main, a_pre = parse_version(a)\n    b_main, b_pre = parse_version(b)\n    \n    # Compare main version parts\n    # Pad with zeros if different lengths\n    max_len = max(len(a_main), len(b_main))\n    for i in range(max_len):\n        if i >= len(a_main):\n            # a has fewer parts, so a < b (e.g., \"1\" vs \"1.0\")\n            return -1\n        if i >= len(b_main):\n            # b has fewer parts, so a > b\n            return 1\n        \n        a_val, a_str = a_main[i]\n        b_val, b_str = b_main[i]\n        \n        # First compare numeric values\n        if a_val != b_val:\n            return -1 if a_val < b_val else 1\n        \n        # If numeric values equal, check for leading zeros\n        # \"01\" vs \"1\": 01 > 1\n        if a_str != b_str:\n            # Different string representations with same numeric value\n            # The one with leading zero is larger\n            if len(a_str) != len(b_str):\n                return 1 if len(a_str) > len(b_str) else -1\n    \n    # Main versions equal, compare pre-release\n    result = compare_pre(a_pre, b_pre)\n    return result\n```",
+      "extracted_code": "def compare_versions(a: str, b: str) -> int:\n    def parse_version(v):\n        if '-' in v:\n            main, pre = v.split('-', 1)\n        else:\n            main, pre = v, None\n        \n        parts = main.split('.')\n        # Keep original string parts for leading zero comparison\n        main_nums = []\n        for p in parts:\n            # Store as (numeric_value, original_string) to handle leading zeros\n            main_nums.append((int(p), p))\n        \n        pre_identifiers = None\n        if pre is not None:\n            pre_identifiers = pre.split('.')\n        \n        return main_nums, pre_identifiers\n    \n    def compare_pre(a_pre, b_pre):\n        # None means no pre-release, which is greater than any pre-release\n        if a_pre is None and b_pre is None:\n            return 0\n        if a_pre is None:\n            return 1\n        if b_pre is None:\n            return -1\n        \n        # Compare identifier by identifier\n        for i in range(min(len(a_pre), len(b_pre))):\n            a_id = a_pre[i]\n            b_id = b_pre[i]\n            \n            # Try to compare as numeric\n            a_is_num = a_id.isdigit()\n            b_is_num = b_id.isdigit()\n            \n            if a_is_num and b_is_num:\n                # Numeric comparison, but with leading zero rule\n                a_int = int(a_id)\n                b_int = int(b_id)\n                if a_int != b_int:\n                    return -1 if a_int < b_int else 1\n                # If numeric values are equal, compare string length for leading zeros\n                # More digits (with leading zeros) is larger? No, check examples\n                # 001 vs 1: 001 > 1, so longer string with leading zeros is larger\n                if len(a_id) != len(b_id):\n                    # The one with more digits (leading zeros) is larger\n                    return 1 if len(a_id) > len(b_id) else -1\n            elif a_is_num:\n                # Numeric < non-numeric\n                return -1\n            elif b_is_num:\n                # non-numeric > numeric\n                return 1\n            else:\n                # Both non-numeric, ASCII comparison\n                if a_id != b_id:\n                    return -1 if a_id < b_id else 1\n        \n        # All compared equal so far, shorter one is smaller\n        if len(a_pre) != len(b_pre):\n            return -1 if len(a_pre) < len(b_pre) else 1\n        \n        return 0\n    \n    a_main, a_pre = parse_version(a)\n    b_main, b_pre = parse_version(b)\n    \n    # Compare main version parts\n    # Pad with zeros if different lengths\n    max_len = max(len(a_main), len(b_main))\n    for i in range(max_len):\n        if i >= len(a_main):\n            # a has fewer parts, so a < b (e.g., \"1\" vs \"1.0\")\n            return -1\n        if i >= len(b_main):\n            # b has fewer parts, so a > b\n            return 1\n        \n        a_val, a_str = a_main[i]\n        b_val, b_str = b_main[i]\n        \n        # First compare numeric values\n        if a_val != b_val:\n            return -1 if a_val < b_val else 1\n        \n        # If numeric values equal, check for leading zeros\n        # \"01\" vs \"1\": 01 > 1\n        if a_str != b_str:\n            # Different string representations with same numeric value\n            # The one with leading zero is larger\n            if len(a_str) != len(b_str):\n                return 1 if len(a_str) > len(b_str) else -1\n    \n    # Main versions equal, compare pre-release\n    result = compare_pre(a_pre, b_pre)\n    return result",
+      "test_results": [
+        {
+          "actual": -1,
+          "case_id": "p-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1",
+            "b": "1.0"
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": -1,
+          "case_id": "p-1",
+          "expected": -1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-alpha",
+            "b": "1.0.0"
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1.0.0-文",
+            "b": "1.0.0-中文.1"
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-1",
+          "expected": 1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-2147483648",
+            "b": "1.0.0-2147483647"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-2",
+          "expected": 1,
+          "index": 2,
+          "kwargs": {
+            "a": "01.0.0-aa.001",
+            "b": "1.00.0-b.1"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-3",
+          "expected": 1,
+          "index": 3,
+          "kwargs": {
+            "a": "001.0-a.000.gamma",
+            "b": "01.00-a.00.zzz"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-4",
+          "expected": 1,
+          "index": 4,
+          "kwargs": {
+            "a": "001.00.0-alpha.0001.zz",
+            "b": "01.0.00-alpha.001.aaa"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_e35c998ddb0d",
+      "model": "kimi-k2.6",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T08:17:52.058406+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "791cb2a33be4f73fc7097b6e4ee57cdd522a6b2eca0f4980720257925de943aa",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n版本比较\n\n给定两个版本字符串 a 和 b，格式为 主版本号 或 主版本号-预发布。主版本号由 1~3 个点分非负整数段组成。预发布部分由第一个 - 后的所有内容组成，且由点分隔为若干标识符；标识符可含数字、字母、连字符，不可为空或含点号。\n\n比较规则基于常见语义，请严格从下方样例中推断全部细节，样例已覆盖所有必要规则，未展示的组合请按与样例一致的逻辑推断。\n\npython\ndef compare_versions(a: str, b: str) -> int:\n返回 -1（a < b）、0（相等）或 1（a > b）。\n\n公开样例：\n\na\tb\t输出\n1\t1.0\t-1\n1.0.0\t1.0.0-alpha\t1\n1.0.0-2\t1.0.0-10\t-1\n1.0.0-001\t1.0.0-1\t1\n1.0.0-a.b\t1.0.0-a.b.c\t-1\n01.0.0\t1.0.0\t1\n1.0.0-ab\t1.0.0-aaa\t-1\n1.0.0-alpha\t1.0.0-1\t1\n\n公开示例：\n输入：{\"a\":\"1\",\"b\":\"1.0\"}；输出：-1。\n输入：{\"a\":\"1.0.0-alpha\",\"b\":\"1.0.0\"}；输出：-1。\n\n函数签名：\ndef compare_versions(a: str, b: str) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "kimi-k2.6",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-665dfcfc-74f7-9376-9e5b-4cf2f6dbafea",
+        "model": "kimi-k2.6",
+        "created": 1783239479,
+        "created_at": 1783239510,
+        "usage": {
+          "completion_tokens": 1417,
+          "completion_tokens_details": {
+            "text_tokens": 1417
+          },
+          "prompt_tokens": 434,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 434
+          },
+          "total_tokens": 1851
+        }
+      },
+      "raw_response": "```python\ndef compare_versions(a: str, b: str) -> int:\n    def parse_version(v):\n        # Split into main version and pre-release\n        if '-' in v:\n            main, pre = v.split('-', 1)\n        else:\n            main, pre = v, None\n        \n        # Parse main version (1-3 dot-separated non-negative integers)\n        parts = main.split('.')\n        # Pad to 3 parts with zeros\n        while len(parts) < 3:\n            parts.append('0')\n        \n        main_nums = []\n        for p in parts:\n            # Preserve leading zeros for comparison? No, we compare numerically\n            # But we need to track original for some rules? Let's check examples\n            # 01.0.0 vs 1.0.0 -> 01 > 1? No, 01.0.0 > 1.0.0 means 1 > 1? No...\n            # Actually 01.0.0 > 1.0.0, so leading zeros make it larger? Or it's string compare?\n            # Wait: 01.0.0 vs 1.0.0, if parsed as int both are 1. But output is 1 (a > b)\n            # So 01.0.0 > 1.0.0, meaning we need to compare by string length first for leading zeros?\n            # Or: 01 is treated as string \"01\" vs \"1\", and \"01\" > \"1\" is false... \n            # Actually let's think: maybe we compare numeric value, and if equal, the one with more leading zeros is larger?\n            # No wait, 01.0.0 and 1.0.0: if we strip leading zeros, both are 1.0.0, so they'd be equal.\n            # But output says 01.0.0 > 1.0.0.\n            # So we need to preserve the original string for comparison when numeric values are equal.\n            main_nums.append(p)\n        \n        return main_nums, pre\n    \n    def compare_main_part(a_parts, b_parts):\n        for i in range(3):\n            a_num = int(a_parts[i]) if a_parts[i].lstrip('0') or a_parts[i] == '0' else 0\n            b_num = int(b_parts[i]) if b_parts[i].lstrip('0') or b_parts[i] == '0' else 0\n            \n            if a_num != b_num:\n                return -1 if a_num < b_num else 1\n            \n            # Numeric values are equal, check for leading zeros difference\n            # The one with more digits (more leading zeros) is larger? \n            # 01 vs 1: \"01\" has 2 chars, \"1\" has 1 char. 01 > 1? Yes, output says 01.0.0 > 1.0.0\n            if len(a_parts[i]) != len(b_parts[i]):\n                return 1 if len(a_parts[i]) > len(b_parts[i]) else -1\n        \n        return 0\n    \n    def parse_pre_release(pre):\n        if pre is None:\n            return None\n        return pre.split('.')\n    \n    def is_numeric(s):\n        return s.isdigit()\n    \n    def compare_pre_release(a_pre, b_pre):\n        # None means no pre-release, which is greater than any pre-release\n        if a_pre is None and b_pre is None:\n            return 0\n        if a_pre is None:\n            return 1  # no pre-release > has pre-release\n        if b_pre is None:\n            return -1\n        \n        a_parts = parse_pre_release(a_pre)\n        b_parts = parse_pre_release(b_pre)\n        \n        min_len = min(len(a_parts), len(b_parts))\n        \n        for i in range(min_len):\n            a_part = a_parts[i]\n            b_part = b_parts[i]\n            \n            a_is_num = is_numeric(a_part)\n            b_is_num = is_numeric(b_part)\n            \n            if a_is_num and b_is_num:\n                # Both numeric: compare as integers, but preserve leading zeros\n                a_int = int(a_part)\n                b_int = int(b_part)\n                if a_int != b_int:\n                    return -1 if a_int < b_int else 1\n                # If numeric values equal, one with leading zeros is larger? \n                # 001 vs 1: 001 > 1? Yes, from example 1.0.0-001 > 1.0.0-1\n                if len(a_part) != len(b_part):\n                    return 1 if len(a_part) > len(b_part) else -1\n            elif not a_is_num and not b_is_num:\n                # Both non-numeric: compare lexicographically\n                # But check: 1.0.0-ab vs 1.0.0-aaa, ab < aaa? Output says -1, so ab < aaa\n                # ASCII comparison\n                if a_part != b_part:\n                    return -1 if a_part < b_part else 1\n            else:\n                # One numeric, one not: numeric has lower precedence\n                # 1.0.0-alpha vs 1.0.0-1: alpha > 1? Output says 1.0.0-alpha > 1.0.0-1, so non-numeric > numeric\n                # Actually output says 1.0.0-alpha > 1.0.0-1, meaning alpha is greater than 1 in pre-release\n                # Wait, that's opposite of semver! Let me re-read...\n                # 1.0.0-alpha vs 1.0.0-1, output is 1 (a > b), so alpha > 1\n                # So non-numeric identifiers are greater than numeric ones\n                if a_is_num:\n                    return -1\n                else:\n                    return 1\n        \n        # All compared parts are equal, shorter one is smaller\n        # 1.0.0-a.b vs 1.0.0-a.b.c, a.b < a.b.c, so shorter is smaller\n        if len(a_parts) != len(b_parts):\n            return -1 if len(a_parts) < len(b_parts) else 1\n        \n        return 0\n    \n    a_main, a_pre = parse_version(a)\n    b_main, b_pre = parse_version(b)\n    \n    # Compare main versions\n    main_cmp = compare_main_part(a_main, b_main)\n    if main_cmp != 0:\n        return main_cmp\n    \n    # Compare pre-releases\n    return compare_pre_release(a_pre, b_pre)\n```",
+      "extracted_code": "def compare_versions(a: str, b: str) -> int:\n    def parse_version(v):\n        # Split into main version and pre-release\n        if '-' in v:\n            main, pre = v.split('-', 1)\n        else:\n            main, pre = v, None\n        \n        # Parse main version (1-3 dot-separated non-negative integers)\n        parts = main.split('.')\n        # Pad to 3 parts with zeros\n        while len(parts) < 3:\n            parts.append('0')\n        \n        main_nums = []\n        for p in parts:\n            # Preserve leading zeros for comparison? No, we compare numerically\n            # But we need to track original for some rules? Let's check examples\n            # 01.0.0 vs 1.0.0 -> 01 > 1? No, 01.0.0 > 1.0.0 means 1 > 1? No...\n            # Actually 01.0.0 > 1.0.0, so leading zeros make it larger? Or it's string compare?\n            # Wait: 01.0.0 vs 1.0.0, if parsed as int both are 1. But output is 1 (a > b)\n            # So 01.0.0 > 1.0.0, meaning we need to compare by string length first for leading zeros?\n            # Or: 01 is treated as string \"01\" vs \"1\", and \"01\" > \"1\" is false... \n            # Actually let's think: maybe we compare numeric value, and if equal, the one with more leading zeros is larger?\n            # No wait, 01.0.0 and 1.0.0: if we strip leading zeros, both are 1.0.0, so they'd be equal.\n            # But output says 01.0.0 > 1.0.0.\n            # So we need to preserve the original string for comparison when numeric values are equal.\n            main_nums.append(p)\n        \n        return main_nums, pre\n    \n    def compare_main_part(a_parts, b_parts):\n        for i in range(3):\n            a_num = int(a_parts[i]) if a_parts[i].lstrip('0') or a_parts[i] == '0' else 0\n            b_num = int(b_parts[i]) if b_parts[i].lstrip('0') or b_parts[i] == '0' else 0\n            \n            if a_num != b_num:\n                return -1 if a_num < b_num else 1\n            \n            # Numeric values are equal, check for leading zeros difference\n            # The one with more digits (more leading zeros) is larger? \n            # 01 vs 1: \"01\" has 2 chars, \"1\" has 1 char. 01 > 1? Yes, output says 01.0.0 > 1.0.0\n            if len(a_parts[i]) != len(b_parts[i]):\n                return 1 if len(a_parts[i]) > len(b_parts[i]) else -1\n        \n        return 0\n    \n    def parse_pre_release(pre):\n        if pre is None:\n            return None\n        return pre.split('.')\n    \n    def is_numeric(s):\n        return s.isdigit()\n    \n    def compare_pre_release(a_pre, b_pre):\n        # None means no pre-release, which is greater than any pre-release\n        if a_pre is None and b_pre is None:\n            return 0\n        if a_pre is None:\n            return 1  # no pre-release > has pre-release\n        if b_pre is None:\n            return -1\n        \n        a_parts = parse_pre_release(a_pre)\n        b_parts = parse_pre_release(b_pre)\n        \n        min_len = min(len(a_parts), len(b_parts))\n        \n        for i in range(min_len):\n            a_part = a_parts[i]\n            b_part = b_parts[i]\n            \n            a_is_num = is_numeric(a_part)\n            b_is_num = is_numeric(b_part)\n            \n            if a_is_num and b_is_num:\n                # Both numeric: compare as integers, but preserve leading zeros\n                a_int = int(a_part)\n                b_int = int(b_part)\n                if a_int != b_int:\n                    return -1 if a_int < b_int else 1\n                # If numeric values equal, one with leading zeros is larger? \n                # 001 vs 1: 001 > 1? Yes, from example 1.0.0-001 > 1.0.0-1\n                if len(a_part) != len(b_part):\n                    return 1 if len(a_part) > len(b_part) else -1\n            elif not a_is_num and not b_is_num:\n                # Both non-numeric: compare lexicographically\n                # But check: 1.0.0-ab vs 1.0.0-aaa, ab < aaa? Output says -1, so ab < aaa\n                # ASCII comparison\n                if a_part != b_part:\n                    return -1 if a_part < b_part else 1\n            else:\n                # One numeric, one not: numeric has lower precedence\n                # 1.0.0-alpha vs 1.0.0-1: alpha > 1? Output says 1.0.0-alpha > 1.0.0-1, so non-numeric > numeric\n                # Actually output says 1.0.0-alpha > 1.0.0-1, meaning alpha is greater than 1 in pre-release\n                # Wait, that's opposite of semver! Let me re-read...\n                # 1.0.0-alpha vs 1.0.0-1, output is 1 (a > b), so alpha > 1\n                # So non-numeric identifiers are greater than numeric ones\n                if a_is_num:\n                    return -1\n                else:\n                    return 1\n        \n        # All compared parts are equal, shorter one is smaller\n        # 1.0.0-a.b vs 1.0.0-a.b.c, a.b < a.b.c, so shorter is smaller\n        if len(a_parts) != len(b_parts):\n            return -1 if len(a_parts) < len(b_parts) else 1\n        \n        return 0\n    \n    a_main, a_pre = parse_version(a)\n    b_main, b_pre = parse_version(b)\n    \n    # Compare main versions\n    main_cmp = compare_main_part(a_main, b_main)\n    if main_cmp != 0:\n        return main_cmp\n    \n    # Compare pre-releases\n    return compare_pre_release(a_pre, b_pre)",
+      "test_results": [
+        {
+          "actual": 0,
+          "case_id": "p-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1",
+            "b": "1.0"
+          },
+          "test_set": "public",
+          "verdict": "failed"
+        },
+        {
+          "actual": -1,
+          "case_id": "p-1",
+          "expected": -1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-alpha",
+            "b": "1.0.0"
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1.0.0-文",
+            "b": "1.0.0-中文.1"
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-1",
+          "expected": 1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-2147483648",
+            "b": "1.0.0-2147483647"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-2",
+          "expected": 1,
+          "index": 2,
+          "kwargs": {
+            "a": "01.0.0-aa.001",
+            "b": "1.00.0-b.1"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-3",
+          "expected": 1,
+          "index": 3,
+          "kwargs": {
+            "a": "001.0-a.000.gamma",
+            "b": "01.00-a.00.zzz"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-4",
+          "expected": 1,
+          "index": 4,
+          "kwargs": {
+            "a": "001.00.0-alpha.0001.zz",
+            "b": "01.0.00-alpha.001.aaa"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_260e4e5d144a",
+      "model": "kimi-k2.6",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T08:08:24.838381+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "791cb2a33be4f73fc7097b6e4ee57cdd522a6b2eca0f4980720257925de943aa",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n版本比较\n\n给定两个版本字符串 a 和 b，格式为 主版本号 或 主版本号-预发布。主版本号由 1~3 个点分非负整数段组成。预发布部分由第一个 - 后的所有内容组成，且由点分隔为若干标识符；标识符可含数字、字母、连字符，不可为空或含点号。\n\n比较规则基于常见语义，请严格从下方样例中推断全部细节，样例已覆盖所有必要规则，未展示的组合请按与样例一致的逻辑推断。\n\npython\ndef compare_versions(a: str, b: str) -> int:\n返回 -1（a < b）、0（相等）或 1（a > b）。\n\n公开样例：\n\na\tb\t输出\n1\t1.0\t-1\n1.0.0\t1.0.0-alpha\t1\n1.0.0-2\t1.0.0-10\t-1\n1.0.0-001\t1.0.0-1\t1\n1.0.0-a.b\t1.0.0-a.b.c\t-1\n01.0.0\t1.0.0\t1\n1.0.0-ab\t1.0.0-aaa\t-1\n1.0.0-alpha\t1.0.0-1\t1\n\n公开示例：\n输入：{\"a\":\"1\",\"b\":\"1.0\"}；输出：-1。\n输入：{\"a\":\"1.0.0-alpha\",\"b\":\"1.0.0\"}；输出：-1。\n\n函数签名：\ndef compare_versions(a: str, b: str) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "kimi-k2.6",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-87979eec-451b-9570-add1-f8b789576900",
+        "model": "kimi-k2.6",
+        "created": 1783238912,
+        "created_at": 1783238931,
+        "usage": {
+          "completion_tokens": 998,
+          "completion_tokens_details": {
+            "text_tokens": 998
+          },
+          "prompt_tokens": 434,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 434
+          },
+          "total_tokens": 1432
+        }
+      },
+      "raw_response": "```python\ndef compare_versions(a: str, b: str) -> int:\n    def parse_version(v):\n        if '-' in v:\n            main, pre = v.split('-', 1)\n        else:\n            main, pre = v, None\n        \n        parts = main.split('.')\n        # Pad to 3 parts\n        while len(parts) < 3:\n            parts.append('0')\n        \n        main_nums = []\n        for p in parts:\n            # Keep as string for leading zero comparison, but also need numeric value\n            main_nums.append(p)\n        \n        pre_parts = None\n        if pre is not None:\n            pre_parts = pre.split('.')\n        \n        return main_nums, pre_parts\n    \n    def compare_main(a_parts, b_parts):\n        for i in range(3):\n            # Compare by numeric value first, but preserve leading zeros for equality\n            a_int = int(a_parts[i])\n            b_int = int(b_parts[i])\n            if a_int < b_int:\n                return -1\n            elif a_int > b_int:\n                return 1\n            # If numeric equal, check if strings are identical (for leading zeros)\n            # Actually, if numeric equal, they are equal for main version\n        return 0\n    \n    def is_numeric(s):\n        return s.isdigit()\n    \n    def compare_pre(a_pre, b_pre):\n        # None means no pre-release, which is greater than any pre-release\n        if a_pre is None and b_pre is None:\n            return 0\n        if a_pre is None:\n            return 1\n        if b_pre is None:\n            return -1\n        \n        len_a = len(a_pre)\n        len_b = len(b_pre)\n        min_len = min(len_a, len_b)\n        \n        for i in range(min_len):\n            a_part = a_pre[i]\n            b_part = b_pre[i]\n            \n            a_num = is_numeric(a_part)\n            b_num = is_numeric(b_part)\n            \n            if a_num and b_num:\n                # Numeric comparison\n                a_int = int(a_part)\n                b_int = int(b_part)\n                if a_int < b_int:\n                    return -1\n                elif a_int > b_int:\n                    return 1\n                # If equal numerically, check original string for leading zeros\n                if a_part != b_part:\n                    # Different leading zeros - longer string is larger (has more leading zeros)\n                    # Actually 001 vs 1: 001 > 1 because 001 has 3 chars, 1 has 1 char\n                    # But wait, in sample 1.0.0-001 > 1.0.0-1, so longer is greater\n                    if len(a_part) > len(b_part):\n                        return 1\n                    elif len(a_part) < len(b_part):\n                        return -1\n            elif not a_num and not b_num:\n                # Both non-numeric, compare lexicographically\n                if a_part < b_part:\n                    return -1\n                elif a_part > b_part:\n                    return 1\n            else:\n                # One numeric, one not - numeric has lower precedence\n                # Actually per SemVer: numeric identifiers are compared as integers,\n                # non-numeric as strings, and numeric < non-numeric\n                if a_num and not b_num:\n                    return -1\n                else:\n                    return 1\n        \n        # Shorter pre-release is less\n        if len_a < len_b:\n            return -1\n        elif len_a > len_b:\n            return 1\n        return 0\n    \n    a_main, a_pre = parse_version(a)\n    b_main, b_pre = parse_version(b)\n    \n    # First compare main versions with leading zero awareness\n    # Actually need to compare considering leading zeros in a special way\n    # From sample: 01.0.0 > 1.0.0, so leading zeros make it larger when numeric value same\n    \n    # Compare main part\n    for i in range(3):\n        a_p = a_main[i]\n        b_p = b_main[i]\n        a_int = int(a_p)\n        b_int = int(b_p)\n        if a_int < b_int:\n            return -1\n        elif a_int > b_int:\n            return 1\n        # Numeric equal, check string equality for leading zeros\n        if a_p != b_p:\n            # Different due to leading zeros\n            if len(a_p) > len(b_p):\n                return 1\n            elif len(a_p) < len(b_p):\n                return -1\n            # Same length but different? shouldn't happen if int same\n    \n    # Main versions are equal, compare pre-release\n    return compare_pre(a_pre, b_pre)\n```",
+      "extracted_code": "def compare_versions(a: str, b: str) -> int:\n    def parse_version(v):\n        if '-' in v:\n            main, pre = v.split('-', 1)\n        else:\n            main, pre = v, None\n        \n        parts = main.split('.')\n        # Pad to 3 parts\n        while len(parts) < 3:\n            parts.append('0')\n        \n        main_nums = []\n        for p in parts:\n            # Keep as string for leading zero comparison, but also need numeric value\n            main_nums.append(p)\n        \n        pre_parts = None\n        if pre is not None:\n            pre_parts = pre.split('.')\n        \n        return main_nums, pre_parts\n    \n    def compare_main(a_parts, b_parts):\n        for i in range(3):\n            # Compare by numeric value first, but preserve leading zeros for equality\n            a_int = int(a_parts[i])\n            b_int = int(b_parts[i])\n            if a_int < b_int:\n                return -1\n            elif a_int > b_int:\n                return 1\n            # If numeric equal, check if strings are identical (for leading zeros)\n            # Actually, if numeric equal, they are equal for main version\n        return 0\n    \n    def is_numeric(s):\n        return s.isdigit()\n    \n    def compare_pre(a_pre, b_pre):\n        # None means no pre-release, which is greater than any pre-release\n        if a_pre is None and b_pre is None:\n            return 0\n        if a_pre is None:\n            return 1\n        if b_pre is None:\n            return -1\n        \n        len_a = len(a_pre)\n        len_b = len(b_pre)\n        min_len = min(len_a, len_b)\n        \n        for i in range(min_len):\n            a_part = a_pre[i]\n            b_part = b_pre[i]\n            \n            a_num = is_numeric(a_part)\n            b_num = is_numeric(b_part)\n            \n            if a_num and b_num:\n                # Numeric comparison\n                a_int = int(a_part)\n                b_int = int(b_part)\n                if a_int < b_int:\n                    return -1\n                elif a_int > b_int:\n                    return 1\n                # If equal numerically, check original string for leading zeros\n                if a_part != b_part:\n                    # Different leading zeros - longer string is larger (has more leading zeros)\n                    # Actually 001 vs 1: 001 > 1 because 001 has 3 chars, 1 has 1 char\n                    # But wait, in sample 1.0.0-001 > 1.0.0-1, so longer is greater\n                    if len(a_part) > len(b_part):\n                        return 1\n                    elif len(a_part) < len(b_part):\n                        return -1\n            elif not a_num and not b_num:\n                # Both non-numeric, compare lexicographically\n                if a_part < b_part:\n                    return -1\n                elif a_part > b_part:\n                    return 1\n            else:\n                # One numeric, one not - numeric has lower precedence\n                # Actually per SemVer: numeric identifiers are compared as integers,\n                # non-numeric as strings, and numeric < non-numeric\n                if a_num and not b_num:\n                    return -1\n                else:\n                    return 1\n        \n        # Shorter pre-release is less\n        if len_a < len_b:\n            return -1\n        elif len_a > len_b:\n            return 1\n        return 0\n    \n    a_main, a_pre = parse_version(a)\n    b_main, b_pre = parse_version(b)\n    \n    # First compare main versions with leading zero awareness\n    # Actually need to compare considering leading zeros in a special way\n    # From sample: 01.0.0 > 1.0.0, so leading zeros make it larger when numeric value same\n    \n    # Compare main part\n    for i in range(3):\n        a_p = a_main[i]\n        b_p = b_main[i]\n        a_int = int(a_p)\n        b_int = int(b_p)\n        if a_int < b_int:\n            return -1\n        elif a_int > b_int:\n            return 1\n        # Numeric equal, check string equality for leading zeros\n        if a_p != b_p:\n            # Different due to leading zeros\n            if len(a_p) > len(b_p):\n                return 1\n            elif len(a_p) < len(b_p):\n                return -1\n            # Same length but different? shouldn't happen if int same\n    \n    # Main versions are equal, compare pre-release\n    return compare_pre(a_pre, b_pre)",
+      "test_results": [
+        {
+          "actual": 0,
+          "case_id": "p-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1",
+            "b": "1.0"
+          },
+          "test_set": "public",
+          "verdict": "failed"
+        },
+        {
+          "actual": -1,
+          "case_id": "p-1",
+          "expected": -1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-alpha",
+            "b": "1.0.0"
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1.0.0-文",
+            "b": "1.0.0-中文.1"
+          },
+          "test_set": "author",
+          "verdict": "failed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-1",
+          "expected": 1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-2147483648",
+            "b": "1.0.0-2147483647"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-2",
+          "expected": 1,
+          "index": 2,
+          "kwargs": {
+            "a": "01.0.0-aa.001",
+            "b": "1.00.0-b.1"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-3",
+          "expected": 1,
+          "index": 3,
+          "kwargs": {
+            "a": "001.0-a.000.gamma",
+            "b": "01.00-a.00.zzz"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-4",
+          "expected": 1,
+          "index": 4,
+          "kwargs": {
+            "a": "001.00.0-alpha.0001.zz",
+            "b": "01.0.00-alpha.001.aaa"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    },
+    {
+      "run_id": "run_07c01d025f10",
+      "model": "qwen3.5-ocr",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T07:35:44.571184+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "791cb2a33be4f73fc7097b6e4ee57cdd522a6b2eca0f4980720257925de943aa",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n版本比较\n\n给定两个版本字符串 a 和 b，格式为 主版本号 或 主版本号-预发布。主版本号由 1~3 个点分非负整数段组成。预发布部分由第一个 - 后的所有内容组成，且由点分隔为若干标识符；标识符可含数字、字母、连字符，不可为空或含点号。\n\n比较规则基于常见语义，请严格从下方样例中推断全部细节，样例已覆盖所有必要规则，未展示的组合请按与样例一致的逻辑推断。\n\npython\ndef compare_versions(a: str, b: str) -> int:\n返回 -1（a < b）、0（相等）或 1（a > b）。\n\n公开样例：\n\na\tb\t输出\n1\t1.0\t-1\n1.0.0\t1.0.0-alpha\t1\n1.0.0-2\t1.0.0-10\t-1\n1.0.0-001\t1.0.0-1\t1\n1.0.0-a.b\t1.0.0-a.b.c\t-1\n01.0.0\t1.0.0\t1\n1.0.0-ab\t1.0.0-aaa\t-1\n1.0.0-alpha\t1.0.0-1\t1\n\n公开示例：\n输入：{\"a\":\"1\",\"b\":\"1.0\"}；输出：-1。\n输入：{\"a\":\"1.0.0-alpha\",\"b\":\"1.0.0\"}；输出：-1。\n\n函数签名：\ndef compare_versions(a: str, b: str) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.5-ocr",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-43eb108d-07c2-9173-b679-a9e15b9b7a39",
+        "model": "qwen3.5-ocr",
+        "created": 1783236951,
+        "created_at": 1783236944,
+        "usage": {
+          "completion_tokens": 20,
+          "completion_tokens_details": {
+            "text_tokens": 20
+          },
+          "prompt_tokens": 449,
+          "prompt_tokens_details": {
+            "text_tokens": 449
+          },
+          "total_tokens": 469
+        }
+      },
+      "raw_response": "```python\ndef compare_versions(a: str, b: str) -> int:\n```",
+      "extracted_code": "def compare_versions(a: str, b: str) -> int:",
+      "test_results": [
+        {
+          "actual": null,
+          "case_id": "execution",
+          "error": "Python 版本不兼容或参考答案语法错误：当前运行环境 Python 3.12.13，请检查是否使用了不兼容语法。expected an indented block after function definition on line 1",
+          "error_type": "python_version_error",
+          "expected": null,
+          "index": 0,
+          "test_set": "system",
+          "traceback": "",
+          "verdict": "error"
+        }
+      ]
+    },
+    {
+      "run_id": "run_3a361ce2c108",
+      "model": "qwen3.6-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "created_at": "2026-07-05T07:34:01.634628+00:00",
+      "prompt_template_id": "official_func_zh_v6",
+      "content_hash": "791cb2a33be4f73fc7097b6e4ee57cdd522a6b2eca0f4980720257925de943aa",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "api_status": "success",
+      "api_error": "",
+      "verdict": "failed",
+      "request_body": {
+        "messages": [
+          {
+            "content": "请根据题目实现下面的 Python 3.12 函数。\n\n题目：\n版本比较\n\n给定两个版本字符串 a 和 b，格式为 主版本号 或 主版本号-预发布。主版本号由 1~3 个点分非负整数段组成。预发布部分由第一个 - 后的所有内容组成，且由点分隔为若干标识符；标识符可含数字、字母、连字符，不可为空或含点号。\n\n比较规则基于常见语义，请严格从下方样例中推断全部细节，样例已覆盖所有必要规则，未展示的组合请按与样例一致的逻辑推断。\n\npython\ndef compare_versions(a: str, b: str) -> int:\n返回 -1（a < b）、0（相等）或 1（a > b）。\n\n公开样例：\n\na\tb\t输出\n1\t1.0\t-1\n1.0.0\t1.0.0-alpha\t1\n1.0.0-2\t1.0.0-10\t-1\n1.0.0-001\t1.0.0-1\t1\n1.0.0-a.b\t1.0.0-a.b.c\t-1\n01.0.0\t1.0.0\t1\n1.0.0-ab\t1.0.0-aaa\t-1\n1.0.0-alpha\t1.0.0-1\t1\n\n公开示例：\n输入：{\"a\":\"1\",\"b\":\"1.0\"}；输出：-1。\n输入：{\"a\":\"1.0.0-alpha\",\"b\":\"1.0.0\"}；输出：-1。\n\n函数签名：\ndef compare_versions(a: str, b: str) -> int:\n\n运行环境：\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\n\n\n输出要求：\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.6-flash",
+        "stream": false,
+        "temperature": 0.0,
+        "top_p": 1.0
+      },
+      "response_meta": {
+        "id": "chatcmpl-90386ba6-b7d4-994c-9b72-3ab096100d17",
+        "model": "qwen3.6-flash",
+        "created": 1783236848,
+        "created_at": 1783236900,
+        "usage": {
+          "completion_tokens": 8872,
+          "completion_tokens_details": {
+            "reasoning_tokens": 8491,
+            "text_tokens": 8872
+          },
+          "prompt_tokens": 447,
+          "total_tokens": 9319
+        }
+      },
+      "raw_response": "def compare_versions(a: str, b: str) -> int:\n    def parse_ver(v):\n        if '-' in v:\n            core, pre = v.split('-', 1)\n            return core.split('.'), pre.split('.')\n        return v.split('.'), []\n\n    def cmp_id(x, y):\n        x_num = x.isdigit()\n        y_num = y.isdigit()\n        if x_num and y_num:\n            nx, ny = int(x), int(y)\n            if nx != ny:\n                return -1 if nx < ny else 1\n            return -1 if len(x) < len(y) else (1 if len(x) > len(y) else 0)\n        if x_num:\n            return -1\n        if y_num:\n            return 1\n        if len(x) != len(y):\n            return -1 if len(x) < len(y) else 1\n        return -1 if x < y else (1 if x > y else 0)\n\n    ca, pa = parse_ver(a)\n    cb, pb = parse_ver(b)\n\n    for x, y in zip(ca, cb):\n        r = cmp_id(x, y)\n        if r: return r\n    if len(ca) != len(cb):\n        return -1 if len(ca) < len(cb) else 1\n\n    if not pa and pb: return -1\n    if pa and not pb: return 1\n\n    for x, y in zip(pa, pb):\n        r = cmp_id(x, y)\n        if r: return r\n    if len(pa) != len(pb):\n        return -1 if len(pa) < len(pb) else 1\n\n    return 0",
+      "extracted_code": "def compare_versions(a: str, b: str) -> int:\n    def parse_ver(v):\n        if '-' in v:\n            core, pre = v.split('-', 1)\n            return core.split('.'), pre.split('.')\n        return v.split('.'), []\n\n    def cmp_id(x, y):\n        x_num = x.isdigit()\n        y_num = y.isdigit()\n        if x_num and y_num:\n            nx, ny = int(x), int(y)\n            if nx != ny:\n                return -1 if nx < ny else 1\n            return -1 if len(x) < len(y) else (1 if len(x) > len(y) else 0)\n        if x_num:\n            return -1\n        if y_num:\n            return 1\n        if len(x) != len(y):\n            return -1 if len(x) < len(y) else 1\n        return -1 if x < y else (1 if x > y else 0)\n\n    ca, pa = parse_ver(a)\n    cb, pb = parse_ver(b)\n\n    for x, y in zip(ca, cb):\n        r = cmp_id(x, y)\n        if r: return r\n    if len(ca) != len(cb):\n        return -1 if len(ca) < len(cb) else 1\n\n    if not pa and pb: return -1\n    if pa and not pb: return 1\n\n    for x, y in zip(pa, pb):\n        r = cmp_id(x, y)\n        if r: return r\n    if len(pa) != len(pb):\n        return -1 if len(pa) < len(pb) else 1\n\n    return 0",
+      "test_results": [
+        {
+          "actual": -1,
+          "case_id": "p-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1",
+            "b": "1.0"
+          },
+          "test_set": "public",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "p-1",
+          "expected": -1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-alpha",
+            "b": "1.0.0"
+          },
+          "test_set": "public",
+          "verdict": "failed"
+        },
+        {
+          "actual": -1,
+          "case_id": "a-0",
+          "expected": -1,
+          "index": 0,
+          "kwargs": {
+            "a": "1.0.0-文",
+            "b": "1.0.0-中文.1"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-1",
+          "expected": 1,
+          "index": 1,
+          "kwargs": {
+            "a": "1.0.0-2147483648",
+            "b": "1.0.0-2147483647"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-2",
+          "expected": 1,
+          "index": 2,
+          "kwargs": {
+            "a": "01.0.0-aa.001",
+            "b": "1.00.0-b.1"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-3",
+          "expected": 1,
+          "index": 3,
+          "kwargs": {
+            "a": "001.0-a.000.gamma",
+            "b": "01.00-a.00.zzz"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        },
+        {
+          "actual": 1,
+          "case_id": "a-4",
+          "expected": 1,
+          "index": 4,
+          "kwargs": {
+            "a": "001.00.0-alpha.0001.zz",
+            "b": "01.0.00-alpha.001.aaa"
+          },
+          "test_set": "author",
+          "verdict": "passed"
+        }
+      ]
+    }
+  ]
+}

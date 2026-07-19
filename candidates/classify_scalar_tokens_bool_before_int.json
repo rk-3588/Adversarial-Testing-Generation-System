@@ -1,0 +1,167 @@
+{
+  "id": "classify_scalar_tokens_bool_before_int",
+  "title": "标量 token 类型分类",
+  "statement": "实现函数 classify_scalar_tokens(values)。values 是一个列表，列表中的每个元素只可能是 Python 的 bool、int 或 str。函数必须按输入原顺序为每个元素生成一个字符串 token，并返回这些 token 组成的列表；不得排序、不得去重、不得合并相邻元素。分类规则如下：1）bool 类型输出 B:true 或 B:false，其中 True 对应 B:true，False 对应 B:false；2）int 类型输出 I:<十进制整数>，例如 -12 输出 I:-12，0 输出 I:0；但注意 Python 中 bool 是 int 的子类，因此必须优先识别 bool，True 和 False 不能被当作整数 1 和 0；3）str 类型输出 S:<原字符串>，原字符串内容必须原样保留；如果字符串为空串，也要输出 S:。输入长度可以为 0，返回空列表。所有结果必须完全确定。",
+  "input_desc": "values：list[object]，每个元素只可能是 bool、int 或 str。",
+  "output_desc": "list[str]，与 values 等长，按输入顺序给出每个元素的分类 token。",
+  "signature": "def classify_scalar_tokens(values: list[object]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "bool_int_subclass_order",
+    "type_classification",
+    "empty_string_preservation",
+    "order_preservation"
+  ],
+  "coverage_requirements": [
+    "only_int_control",
+    "bool_attack",
+    "mixed_types",
+    "empty_string",
+    "negative_int",
+    "string_literals",
+    "order_preserved"
+  ],
+  "reference_solution": "def classify_scalar_tokens(values: list[object]) -> list[str]:\n    result = []\n    for v in values:\n        if isinstance(v, bool):\n            result.append(\"B:\" + (\"true\" if v else \"false\"))\n        elif isinstance(v, int):\n            result.append(\"I:\" + str(v))\n        else:\n            result.append(\"S:\" + v)\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "values": [
+          0,
+          1,
+          -2,
+          42
+        ]
+      },
+      "expected": [
+        "I:0",
+        "I:1",
+        "I:-2",
+        "I:42"
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "values": [
+          0,
+          true,
+          -2,
+          42
+        ]
+      },
+      "expected": [
+        "I:0",
+        "B:true",
+        "I:-2",
+        "I:42"
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "values": [
+          true,
+          false,
+          "",
+          "x",
+          -1,
+          0
+        ]
+      },
+      "expected": [
+        "B:true",
+        "B:false",
+        "S:",
+        "S:x",
+        "I:-1",
+        "I:0"
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "values": [
+          5,
+          0,
+          -7,
+          1
+        ]
+      },
+      "expected": [
+        "I:5",
+        "I:0",
+        "I:-7",
+        "I:1"
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "values": [
+          5,
+          false,
+          -7,
+          1
+        ]
+      },
+      "expected": [
+        "I:5",
+        "B:false",
+        "I:-7",
+        "I:1"
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "values": [
+          "true",
+          "False",
+          "0",
+          "",
+          "S:",
+          "汉字"
+        ]
+      },
+      "expected": [
+        "S:true",
+        "S:False",
+        "S:0",
+        "S:",
+        "S:S:",
+        "S:汉字"
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "values": [
+          false,
+          0,
+          true,
+          1,
+          ""
+        ]
+      },
+      "expected": [
+        "B:false",
+        "I:0",
+        "B:true",
+        "I:1",
+        "S:"
+      ]
+    }
+  ],
+  "test_roles": {
+    "p-0": {"role": "control", "pair_id": "public_bool_pair", "weaknesses": []},
+    "p-1": {"role": "attack", "pair_id": "public_bool_pair", "weaknesses": ["bool_int_subclass_order"]},
+    "a-0": {"role": "attack", "weaknesses": ["bool_int_subclass_order", "empty_string_preservation"]},
+    "a-1": {"role": "control", "pair_id": "hidden_bool_pair", "weaknesses": []},
+    "a-2": {"role": "attack", "pair_id": "hidden_bool_pair", "weaknesses": ["bool_int_subclass_order"]},
+    "a-3": {"role": "baseline", "weaknesses": []},
+    "a-4": {"role": "attack", "weaknesses": ["bool_int_subclass_order", "order_preservation"]}
+  }
+}

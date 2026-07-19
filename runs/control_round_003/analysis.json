@@ -1,0 +1,217 @@
+{
+  "eval_ids": [
+    "eval-Qk5-2026-07-17T06:22:16"
+  ],
+  "total_problems": 1,
+  "submission_ready_count": 0,
+  "total_provider_labels": 5,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "qwen-coder-turbo",
+    "glm-5.2",
+    "kimi-k2.7-code"
+  ],
+  "strong_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "kimi-k2.7-code"
+  ],
+  "weakness_summary": [
+    {
+      "tag": "half_open_event_order",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "late_equal_weight_challenger_summary"
+      ]
+    },
+    {
+      "tag": "late_tie_challenger_switch",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.3333,
+      "problems": [
+        "late_equal_weight_challenger_summary"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem": "late_equal_weight_challenger_summary",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\runs\\control_round_003\\candidates\\late_equal_weight_challenger_summary.json",
+      "target_weaknesses": [
+        "late_tie_challenger_switch",
+        "half_open_event_order"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "unique_max_control",
+        "weight_changed_attack",
+        "label_changed_attack",
+        "same_coordinate_end_start",
+        "compressed_segments"
+      ],
+      "coverage_notes": [
+        "p-0 覆盖 empty_input，确认空列表直接返回空结果。",
+        "p-1 覆盖 compressed_segments：相邻半开段虽然由不同输入区间接续产生，但赢家 label 与总权重相同，应压缩合并；同时包含端点相接但无重叠的小边界。",
+        "pair_edge_1: a-0 中所有非空扫描段都有唯一最大 weight 的赢家 m，不触发并列或后到挑战者切换；a-1 仅把后到区间 a 的 weight 从 4 改为 5，使 [3,6) 出现与原赢家同权且 label 更小的后到挑战者，触发 late_tie_challenger_switch。",
+        "pair_edge_2: a-2 中相邻区间端点错开，没有任何 end 与 start 在同一坐标发生，因此不触发半开同刻事件顺序；a-3 仅把 b 的 start 从 3 改为 2，使 a 的 end 与 b 的 start 同在坐标 2，触发 half_open_event_order。",
+        "a-4 同时覆盖同坐标 end/start、同权后到 lexicographic 决胜、赢家切换后又因总权重一致产生压缩机会，适合暴露缓存活跃赢家或错误闭区间处理。"
+      ],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 5,
+      "unique_models": 5,
+      "pass_count": 2,
+      "fail_count": 3,
+      "fail_rate": 0.6,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 5,
+      "target_fail_count": 3,
+      "target_fail_rate": 0.6,
+      "target_wrong_output_count": 1,
+      "target_wrong_output_rate": 0.2,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 1,
+      "strong_fail_rate": 0.3333,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.3333,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "extraction_error": 2,
+        "passed": 2,
+        "wrong_output": 1
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": {
+        "attack_case_count": 3,
+        "control_case_count": 2,
+        "attack_failure_rate": 0.0,
+        "control_failure_rate": 0.0,
+        "delta": 0.0,
+        "hypothesis_supported": false
+      },
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-Qk5-2026-07-17T06:22:16"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function interval_winner_summary; p-1: extraction_error could not extract function interval_winner_summary; a-0: extraction_error could not extract function interval_winner_summary; a-1: extraction_error could not extract function interval_winner_summary [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-Qk5-2026-07-17T06:22:16",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function interval_winner_summary; p-1: extraction_error could not extract function interval_winner_summary; a-0: extraction_error could not extract function interval_winner_summary; a-1: extraction_error could not extract function interval_winner_summary [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "extraction_error",
+          "eval_id": "eval-Qk5-2026-07-17T06:22:16",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-Qk5-2026-07-17T06:22:16",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.14285714285714285,
+          "grading_pass": false,
+          "grading_score": 0.14285714285714285,
+          "reason": "failed 1/7. p-1: expected [[0,5,\"k\",3],[5,6,\"m\",1]] got [[0,2,\"k\",0],[2,5,\"k\",0],[5,6,\"m\",0]]; a-0: expected [[0,3,\"m\",5],[3,6,\"m\",9],[6,7,\"m\",6],[7,8,\"m\",5]] got [[0,8,\"m\",0]]; a-1: expected [[0,3,\"m\",5],[3,6,\"a\",10],[6,7,\"m\",6],[7,8,\"m\",5]] got [[0,8,\"m\",0]]; a-2: expected [[0,1,\"a\",4],[1,2,\"a\",5],[2,3,\"c\",1],[3,4,\"b\",5],[4,5,\"b\",4]] got [[0,5,\"b\",0]] [judge-fingerprint:{\"shape\":\"a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-1:wrong_output\",\"exact\":\"a-0:wrong_output:9354e41b836e|a-1:wrong_output:9354e41b836e|a-2:wrong_output:54c6b7f1ad18|a-3:wrong_output:54c6b7f1ad18|a-4:wrong_output:8d29a7346a20|p-1:wrong_output:c1378f42657f\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-1\"]}]",
+          "failure_type": "wrong_output",
+          "eval_id": "eval-Qk5-2026-07-17T06:22:16",
+          "failure_signature": "a-0:wrong_output:9354e41b836e|a-1:wrong_output:9354e41b836e|a-2:wrong_output:54c6b7f1ad18|a-3:wrong_output:54c6b7f1ad18|a-4:wrong_output:8d29a7346a20|p-1:wrong_output:c1378f42657f",
+          "failure_shape": "a-0:wrong_output|a-1:wrong_output|a-2:wrong_output|a-3:wrong_output|a-4:wrong_output|p-1:wrong_output",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-1"
+          ]
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-Qk5-2026-07-17T06:22:16",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    }
+  ]
+}

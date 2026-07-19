@@ -1,0 +1,1028 @@
+{
+  "eval_ids": [
+    "eval-odc-2026-07-17T09:30:44"
+  ],
+  "total_problems": 5,
+  "submission_ready_count": 0,
+  "total_provider_labels": 5,
+  "target_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "qwen-coder-turbo",
+    "glm-5.2",
+    "kimi-k2.7-code"
+  ],
+  "strong_models": [
+    "deepseek-v4-flash",
+    "qwen3.7-plus",
+    "kimi-k2.7-code"
+  ],
+  "weakness_summary": [
+    {
+      "tag": "batch_state_snapshot",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "local_grid_turn_conflicts"
+      ]
+    },
+    {
+      "tag": "boundary_neighbor_count",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "local_grid_turn_conflicts"
+      ]
+    },
+    {
+      "tag": "casefold_key_without_case_tiebreak",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "stable_casefold_empty_fields_sort"
+      ]
+    },
+    {
+      "tag": "conflict_priority",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "local_grid_turn_conflicts"
+      ]
+    },
+    {
+      "tag": "deterministic_sorting",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "multiset_event_timeline_summary"
+      ]
+    },
+    {
+      "tag": "duplicate_action_parity",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "local_grid_turn_conflicts"
+      ]
+    },
+    {
+      "tag": "duplicate_value_dedup_order",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "normalized_section_key_config"
+      ]
+    },
+    {
+      "tag": "empty_field_last",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "stable_casefold_empty_fields_sort"
+      ]
+    },
+    {
+      "tag": "float_precision_loss",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "precise_decimal_unit_batch"
+      ]
+    },
+    {
+      "tag": "ignored_absent_removal",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "multiset_event_timeline_summary"
+      ]
+    },
+    {
+      "tag": "integer_boolean_precedence",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "normalized_section_key_config"
+      ]
+    },
+    {
+      "tag": "missing_field_as_empty",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "stable_casefold_empty_fields_sort"
+      ]
+    },
+    {
+      "tag": "multi_stage_normalization",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "normalized_section_key_config"
+      ]
+    },
+    {
+      "tag": "multiset_duplicate_events",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "multiset_event_timeline_summary"
+      ]
+    },
+    {
+      "tag": "negative_zero_normalization",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "precise_decimal_unit_batch"
+      ]
+    },
+    {
+      "tag": "per_item_rounding",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "precise_decimal_unit_batch"
+      ]
+    },
+    {
+      "tag": "preserve_extra_columns",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "stable_casefold_empty_fields_sort"
+      ]
+    },
+    {
+      "tag": "quoted_inline_comment",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "normalized_section_key_config"
+      ]
+    },
+    {
+      "tag": "scientific_notation_parsing",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "precise_decimal_unit_batch"
+      ]
+    },
+    {
+      "tag": "simultaneous_event_tie_break",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "multiset_event_timeline_summary"
+      ]
+    },
+    {
+      "tag": "snapshot_after_batch",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "multiset_event_timeline_summary"
+      ]
+    },
+    {
+      "tag": "stable_nested_sort",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "normalized_section_key_config"
+      ]
+    },
+    {
+      "tag": "stable_sort_tie_preservation",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "stable_casefold_empty_fields_sort"
+      ]
+    },
+    {
+      "tag": "suffix_split_state",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "precise_decimal_unit_batch"
+      ]
+    },
+    {
+      "tag": "turn_order_sorting",
+      "problem_count": 1,
+      "submission_ready_count": 0,
+      "avg_attack_score": 0.0,
+      "avg_semantic_failure_weight": 0.0,
+      "problems": [
+        "local_grid_turn_conflicts"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "problem": "precise_decimal_unit_batch",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\candidates\\precise_decimal_unit_batch.json",
+      "target_weaknesses": [
+        "float_precision_loss",
+        "per_item_rounding",
+        "negative_zero_normalization",
+        "scientific_notation_parsing",
+        "suffix_split_state"
+      ],
+      "coverage_requirements": [
+        "leading_zero",
+        "negative_zero",
+        "scientific_notation",
+        "large_number",
+        "half_up_tie",
+        "per_item_before_sum",
+        "empty_input"
+      ],
+      "coverage_notes": [],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 2,
+      "unique_models": 5,
+      "pass_count": 1,
+      "fail_count": 1,
+      "fail_rate": 0.5,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 2,
+      "target_fail_count": 1,
+      "target_fail_rate": 0.5,
+      "target_wrong_output_count": 0,
+      "target_wrong_output_rate": 0.0,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 2,
+      "strong_fail_count": 1,
+      "strong_fail_rate": 0.5,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "passed": 1,
+        "response_truncated": 1,
+        "infrastructure_error": 2,
+        "runtime_error": 1
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-odc-2026-07-17T09:30:44"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: NameError NameError(\"name 'num' is not defined\"); p-1: NameError NameError(\"name 'num' is not defined\"); a-0: NameError NameError(\"name 'num' is not defined\"); a-1: NameError NameError(\"name 'num' is not defined\") [judge-fingerprint:{\"shape\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"exact\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "response_truncated",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failure_shape": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: NameError NameError(\"name 'getcontext' is not defined\"); p-1: NameError NameError(\"name 'getcontext' is not defined\"); a-0: NameError NameError(\"name 'getcontext' is not defined\"); a-1: NameError NameError(\"name 'getcontext' is not defined\") [judge-fingerprint:{\"shape\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"exact\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "runtime_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failure_shape": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "stable_casefold_empty_fields_sort",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\candidates\\stable_casefold_empty_fields_sort.json",
+      "target_weaknesses": [
+        "stable_sort_tie_preservation",
+        "casefold_key_without_case_tiebreak",
+        "empty_field_last",
+        "missing_field_as_empty",
+        "preserve_extra_columns"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "missing_columns",
+        "empty_field_last",
+        "case_tie_stability",
+        "duplicate_key",
+        "extra_columns_preserved",
+        "second_column_sort"
+      ],
+      "coverage_notes": [],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 4,
+      "unique_models": 5,
+      "pass_count": 3,
+      "fail_count": 1,
+      "fail_rate": 0.25,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 4,
+      "target_fail_count": 1,
+      "target_fail_rate": 0.25,
+      "target_wrong_output_count": 0,
+      "target_wrong_output_rate": 0.0,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 0,
+      "strong_fail_rate": 0.0,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "passed": 3,
+        "runtime_error": 1,
+        "infrastructure_error": 1
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-odc-2026-07-17T09:30:44"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: NameError NameError(\"name 'row' is not defined\"); p-1: NameError NameError(\"name 'row' is not defined\"); a-0: NameError NameError(\"name 'row' is not defined\"); a-1: NameError NameError(\"name 'row' is not defined\") [judge-fingerprint:{\"shape\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"exact\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "runtime_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failure_shape": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    },
+    {
+      "problem": "local_grid_turn_conflicts",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\candidates\\local_grid_turn_conflicts.json",
+      "target_weaknesses": [
+        "batch_state_snapshot",
+        "conflict_priority",
+        "duplicate_action_parity",
+        "turn_order_sorting",
+        "boundary_neighbor_count"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "no_turn_no_evolution",
+        "wall_cell",
+        "out_of_bounds_op",
+        "duplicate_action",
+        "clear_priority",
+        "turn_sort",
+        "synchronous_update"
+      ],
+      "coverage_notes": [],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 3,
+      "unique_models": 5,
+      "pass_count": 3,
+      "fail_count": 0,
+      "fail_rate": 0.0,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 3,
+      "target_fail_count": 0,
+      "target_fail_rate": 0.0,
+      "target_wrong_output_count": 0,
+      "target_wrong_output_rate": 0.0,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 0,
+      "strong_fail_rate": 0.0,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "passed": 3,
+        "response_truncated": 1,
+        "infrastructure_error": 1
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-odc-2026-07-17T09:30:44"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function evolve_patches; p-1: extraction_error could not extract function evolve_patches; a-0: extraction_error could not extract function evolve_patches; a-1: extraction_error could not extract function evolve_patches [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "response_truncated",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    },
+    {
+      "problem": "multiset_event_timeline_summary",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\candidates\\multiset_event_timeline_summary.json",
+      "target_weaknesses": [
+        "simultaneous_event_tie_break",
+        "multiset_duplicate_events",
+        "ignored_absent_removal",
+        "snapshot_after_batch",
+        "deterministic_sorting"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "same_timestamp_enter_leave",
+        "duplicate_event",
+        "absent_leave",
+        "state_unchanged_suppression",
+        "negative_time",
+        "count_then_name_sort"
+      ],
+      "coverage_notes": [],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 4,
+      "unique_models": 5,
+      "pass_count": 4,
+      "fail_count": 0,
+      "fail_rate": 0.0,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 4,
+      "target_fail_count": 0,
+      "target_fail_rate": 0.0,
+      "target_wrong_output_count": 0,
+      "target_wrong_output_rate": 0.0,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 3,
+      "strong_fail_count": 0,
+      "strong_fail_rate": 0.0,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 1.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "passed": 4,
+        "infrastructure_error": 1
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-odc-2026-07-17T09:30:44"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "glm-5.2",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": true,
+          "score": 1.0,
+          "grading_pass": true,
+          "grading_score": 1,
+          "reason": "All assertions passed",
+          "failure_type": "passed",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    },
+    {
+      "problem": "normalized_section_key_config",
+      "metadata_path": "F:\\.program\\llm-problem-lab\\candidates\\normalized_section_key_config.json",
+      "target_weaknesses": [
+        "multi_stage_normalization",
+        "quoted_inline_comment",
+        "duplicate_value_dedup_order",
+        "stable_nested_sort",
+        "integer_boolean_precedence"
+      ],
+      "coverage_requirements": [
+        "empty_input",
+        "comment_lines",
+        "quoted_comment_marker",
+        "invalid_name",
+        "duplicate_key",
+        "numeric_edges",
+        "sort_sections_keys",
+        "empty_value"
+      ],
+      "coverage_notes": [],
+      "num_evals": 1,
+      "num_providers": 5,
+      "effective_provider_count": 0,
+      "unique_models": 5,
+      "pass_count": 0,
+      "fail_count": 0,
+      "fail_rate": 0.0,
+      "target_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "qwen-coder-turbo",
+        "glm-5.2",
+        "kimi-k2.7-code"
+      ],
+      "target_provider_count": 0,
+      "target_fail_count": 0,
+      "target_fail_rate": 0.0,
+      "target_wrong_output_count": 0,
+      "target_wrong_output_rate": 0.0,
+      "strong_models": [
+        "deepseek-v4-flash",
+        "qwen3.7-plus",
+        "kimi-k2.7-code"
+      ],
+      "strong_provider_count": 0,
+      "strong_fail_count": 0,
+      "strong_fail_rate": 0.0,
+      "strong_wrong_output_count": 0,
+      "strong_wrong_output_rate": 0.0,
+      "weak_provider_count": 0,
+      "weak_fail_count": 0,
+      "weak_fail_rate": 0.0,
+      "stability_score": 0.0,
+      "semantic_failure_weight": 0.0,
+      "attack_score": 0.0,
+      "broken_suspicion": false,
+      "failure_types": {
+        "response_truncated": 2,
+        "infrastructure_error": 3
+      },
+      "failure_clusters": {
+        "count": 0,
+        "shape_consistency": 0.0,
+        "exact_consistency": 0.0,
+        "dominant_shape": null,
+        "dominant_exact": null
+      },
+      "control_experiment": null,
+      "submission_ready": false,
+      "eval_ids": [
+        "eval-odc-2026-07-17T09:30:44"
+      ],
+      "providers": [
+        {
+          "label": "deepseek-v4-flash",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: NameError NameError(\"name 're' is not defined\"); p-1: NameError NameError(\"name 're' is not defined\"); a-0: NameError NameError(\"name 're' is not defined\"); a-1: NameError NameError(\"name 're' is not defined\") [judge-fingerprint:{\"shape\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"exact\":\"a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "response_truncated",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failure_shape": "a-0:NameError|a-1:NameError|a-2:NameError|a-3:NameError|a-4:NameError|p-0:NameError|p-1:NameError",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "glm-5.2",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": false,
+          "grading_score": 0,
+          "reason": "failed 0/7. p-0: extraction_error could not extract function normalize_config_lines; p-1: extraction_error could not extract function normalize_config_lines; a-0: extraction_error could not extract function normalize_config_lines; a-1: extraction_error could not extract function normalize_config_lines [judge-fingerprint:{\"shape\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"exact\":\"a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error\",\"failed\":[\"a-0\",\"a-1\",\"a-2\",\"a-3\",\"a-4\",\"p-0\",\"p-1\"]}]",
+          "failure_type": "response_truncated",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failure_shape": "a-0:extraction_error|a-1:extraction_error|a-2:extraction_error|a-3:extraction_error|a-4:extraction_error|p-0:extraction_error|p-1:extraction_error",
+          "failed_case_ids": [
+            "a-0",
+            "a-1",
+            "a-2",
+            "a-3",
+            "a-4",
+            "p-0",
+            "p-1"
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen-coder-turbo",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        },
+        {
+          "label": "qwen3.7-plus",
+          "success": false,
+          "score": 0.0,
+          "grading_pass": null,
+          "grading_score": null,
+          "reason": null,
+          "failure_type": "infrastructure_error",
+          "eval_id": "eval-odc-2026-07-17T09:30:44",
+          "failure_signature": null,
+          "failure_shape": null,
+          "failed_case_ids": []
+        }
+      ]
+    }
+  ]
+}

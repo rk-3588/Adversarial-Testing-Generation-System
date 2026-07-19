@@ -1,0 +1,7 @@
+{
+  "candidate": "priority_label_nonstandard_compare",
+  "decision": "rejected",
+  "reason": "deepseek-v4-flash passed all 7 seed tests and 24 generated legal differential tests",
+  "evaluation": "runs/version_mutation_001/eval/deepseek-direct.json",
+  "counterexamples": "runs/version_mutation_001/counterexamples.json"
+}

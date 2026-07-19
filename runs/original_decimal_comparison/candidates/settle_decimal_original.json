@@ -1,0 +1,20 @@
+{
+  "id": "settle_decimal_original",
+  "title": "Settlement Records with Unicode Decimal Strings",
+  "statement": "给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n自行 import Decimal。",
+  "input_desc": "records: list[list[str]]，可以为空。",
+  "output_desc": "str。",
+  "signature": "def settle_decimal(records: list[list[str]]) -> str:",
+  "reference_solution": "from decimal import Decimal, ROUND_HALF_UP\nimport unicodedata\n\n\ndef _clean_number(s: str) -> str:\n    # Unicode compatibility normalization handles fullwidth digits and punctuation.\n    s = unicodedata.normalize(\"NFKC\", s)\n\n    # Remove Unicode whitespace and format controls such as zero-width spaces.\n    s = \"\".join(\n        ch\n        for ch in s\n        if not ch.isspace() and unicodedata.category(ch) != \"Cf\"\n    )\n\n    # Remove thousands separators.\n    s = s.replace(\",\", \"\").replace(\"_\", \"\").replace(\"'\", \"\")\n\n    return s\n\n\ndef settle_decimal(records: list[list[str]]) -> str:\n    total = Decimal(\"0\")\n\n    for amount_str, factor_str in records:\n        amount = Decimal(_clean_number(amount_str))\n        factor = Decimal(_clean_number(factor_str))\n\n        contribution = (amount * factor).quantize(\n            Decimal(\"0.0001\"),\n            rounding=ROUND_HALF_UP,\n        )\n\n        total += contribution\n\n    total = total.quantize(\n        Decimal(\"0.01\"),\n        rounding=ROUND_HALF_UP,\n    )\n\n    return format(total, \".2f\")\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"records": [["2.675", "1"]]}, "expected": "2.68"},
+    {"id": "p-1", "kwargs": {"records": [["0.00166", "1"], ["0.00166", "1"], ["0.00166", "1"]]}, "expected": "0.01"}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"records": [["1 234.56\u200b", "2"], ["0.5", "1"]]}, "expected": "2469.62"},
+    {"id": "a-1", "kwargs": {"records": [["+0001.000e+20", "1"], ["-1E20", "1"], ["+002.6750e+0", "1"]]}, "expected": "2.68"},
+    {"id": "a-2", "kwargs": {"records": [["\u200b\t＋１，２３４_５６７'８９０．１２３４５００e-3 ", "－２．０e+0"], ["0.00005", "1"], ["-0.00005", "1"]]}, "expected": "-2469135.78"},
+    {"id": "a-3", "kwargs": {"records": [["＋１２３．４５", "２"], ["-0.00005", "1"]]}, "expected": "246.90"},
+    {"id": "a-4", "kwargs": {"records": [["\t 2.005e1\t", "1'000"], ["1.0", " 1.0"]]}, "expected": "20051.00"}
+  ]
+}

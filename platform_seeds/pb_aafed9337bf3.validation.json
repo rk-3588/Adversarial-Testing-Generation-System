@@ -1,0 +1,110 @@
+{
+  "problem_id": "pb_aafed9337bf3",
+  "valid": true,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "public_tests": 2,
+    "hidden_tests": 5,
+    "reference_passed": true
+  },
+  "issues": [],
+  "reference_report": {
+    "problem_id": "pb_aafed9337bf3",
+    "function_name": "compare_versions",
+    "valid_extraction": true,
+    "extraction_error": null,
+    "uses_forbidden": [],
+    "passed": true,
+    "summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "duration_sec": 1.2832
+    },
+    "cases": [
+      {
+        "id": "p-0",
+        "group": "public",
+        "kwargs": {
+          "a": "1",
+          "b": "1.0"
+        },
+        "expected": -1,
+        "actual": -1,
+        "result": "passed"
+      },
+      {
+        "id": "p-1",
+        "group": "public",
+        "kwargs": {
+          "a": "1.0.0-alpha",
+          "b": "1.0.0"
+        },
+        "expected": -1,
+        "actual": -1,
+        "result": "passed"
+      },
+      {
+        "id": "a-0",
+        "group": "hidden",
+        "kwargs": {
+          "a": "1.0.0-文",
+          "b": "1.0.0-中文.1"
+        },
+        "expected": -1,
+        "actual": -1,
+        "result": "passed"
+      },
+      {
+        "id": "a-1",
+        "group": "hidden",
+        "kwargs": {
+          "a": "1.0.0-2147483648",
+          "b": "1.0.0-2147483647"
+        },
+        "expected": 1,
+        "actual": 1,
+        "result": "passed"
+      },
+      {
+        "id": "a-2",
+        "group": "hidden",
+        "kwargs": {
+          "a": "01.0.0-aa.001",
+          "b": "1.00.0-b.1"
+        },
+        "expected": 1,
+        "actual": 1,
+        "result": "passed"
+      },
+      {
+        "id": "a-3",
+        "group": "hidden",
+        "kwargs": {
+          "a": "001.0-a.000.gamma",
+          "b": "01.00-a.00.zzz"
+        },
+        "expected": 1,
+        "actual": 1,
+        "result": "passed"
+      },
+      {
+        "id": "a-4",
+        "group": "hidden",
+        "kwargs": {
+          "a": "001.00.0-alpha.0001.zz",
+          "b": "01.0.00-alpha.001.aaa"
+        },
+        "expected": 1,
+        "actual": 1,
+        "result": "passed"
+      }
+    ],
+    "wall_timeout_hit": false,
+    "failure_signature": "",
+    "failure_shape": "",
+    "failed_case_ids": []
+  }
+}

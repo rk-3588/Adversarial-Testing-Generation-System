@@ -1,0 +1,287 @@
+2026-07-17T12:10:12.965Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-17T12:10:12.973Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-17T12:10:13.024Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cjs"}
+2026-07-17T12:10:13.024Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cjs
+2026-07-17T12:10:13.026Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+    at #resolve (node:internal/modules/esm/loader:701:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:650:32)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+2026-07-17T12:10:13.027Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cts"}
+2026-07-17T12:10:13.027Z [DEBUG] [logger-B2aatEQ_.js:1137]: TypeScript module detected, registering tsx loader
+2026-07-17T12:10:13.071Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cts
+2026-07-17T12:10:13.073Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:10:13.077Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.js","moduleId":"F:\\.program\\llm-problem-lab\\redteam.js"}
+2026-07-17T12:10:13.077Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.js
+2026-07-17T12:10:13.079Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.js' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:10:13.081Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mjs"}
+2026-07-17T12:10:13.081Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mjs
+2026-07-17T12:10:13.084Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:10:13.086Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mts"}
+2026-07-17T12:10:13.086Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mts
+2026-07-17T12:10:13.088Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:10:13.090Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.ts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.ts"}
+2026-07-17T12:10:13.090Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.ts
+2026-07-17T12:10:13.092Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.ts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:10:13.125Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-17T12:10:13.131Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-17T12:10:13.155Z [DEBUG] [logger-B2aatEQ_.js:1137]: Reading prompts from ["file://F:\\.program\\llm-problem-lab\\prompts\\solve_problem.txt"]
+2026-07-17T12:10:13.163Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: deepseek-v4-flash
+2026-07-17T12:10:13.163Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: qwen3.7-plus
+2026-07-17T12:10:13.163Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: kimi-k2.7-code
+2026-07-17T12:10:13.166Z [INFO]: Cache is disabled.
+2026-07-17T12:10:13.169Z [DEBUG] [logger-B2aatEQ_.js:1137]: Starting filterTests with options: {}
+2026-07-17T12:10:13.169Z [DEBUG] [logger-B2aatEQ_.js:1137]: Initial test count: 1
+2026-07-17T12:10:13.180Z [DEBUG] [logger-B2aatEQ_.js:1137]: Inserting prompt b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d
+2026-07-17T12:10:13.183Z [DEBUG] [logger-B2aatEQ_.js:1137]: Inserting dataset c4d4b47e5b3e6c8801d02547b4a1021bf39bbce0acb2231c8c70a200d408a845
+2026-07-17T12:10:13.192Z [DEBUG] [logger-B2aatEQ_.js:1143]: [EvaluatorTracing] Checking tracing configuration
+{
+  "testSuiteKeys": [
+    "description",
+    "tags",
+    "prompts",
+    "providers",
+    "providerPromptMap",
+    "tests",
+    "scenarios",
+    "defaultTest",
+    "derivedMetrics",
+    "nunjucksFilters",
+    "redteam",
+    "extensions",
+    "tracing"
+  ]
+}
+2026-07-17T12:10:13.192Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] Tracing not enabled or OTLP HTTP receiver not configured
+2026-07-17T12:10:13.192Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] tracing.enabled: undefined
+2026-07-17T12:10:13.192Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] tracing.otlp.http.enabled: undefined
+2026-07-17T12:10:13.193Z [INFO]: Starting evaluation eval-aRS-2026-07-17T12:10:13
+2026-07-17T12:10:13.204Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-17T12:10:13.204Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-17T12:10:13.205Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-17T12:10:13.206Z [DEBUG] [logger-B2aatEQ_.js:1137]: Progress bar settings: showProgressBar=false, isWebUI=false
+2026-07-17T12:10:13.206Z [INFO]: Running 3 test cases (up to 1 at a time)...
+2026-07-17T12:10:13.215Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-17T12:10:13.215Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:deepseek-v4-flash
+2026-07-17T12:11:23.226Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions failed (attempt #1), retrying: Error: Request timed out after 70000 ms
+2026-07-17T12:11:23.227Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"deepseek-v4-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n实现函数 settle_micro_units(records)。records 是若干条记录组成的列表，每条记录形如 [amount, multiplier]。amount 和 multiplier 都是合法十进制字符串，可含可选正负号、小数点以及 e/E 科学计数法；不含空白、逗号或 Unicode 字符。不得使用 float、Decimal、Fraction、numpy 或第三方模块。\\n\\n对每条记录，先将 amount 与 multiplier 按十进制精确相乘，然后按“半点远离 0”规则保留到 4 位小数。将所有记录的已舍入结果累加，再对总和按同一规则保留到 2 位小数，并返回固定两位小数的字符串。\\n\\n“半点远离 0”表示被舍弃部分恰好等于最小保留单位的一半时，正数向更大绝对值舍入，负数向更大绝对值舍入；例如 1.23445 保留 4 位为 1.2345，-1.23445 保留 4 位为 -1.2345。records 可以为空，此时结果为 \\\"0.00\\\"。输入顺序只影响逐项处理顺序，但由于精确整数累加，结果必须确定。\\n\\n输入：\\nrecords：列表，每个元素是长度为 2 的列表 [amount, multiplier]，二者均为合法十进制字符串。\\n\\n输出：\\n返回最终结算金额字符串，必须固定保留 2 位小数。\\n\\n公开示例：\\n输入：{\\\"records\\\":[]}\\n输出：\\\"0.00\\\"\\n\\n输入：{\\\"records\\\":[[\\\"1.23445\\\",\\\"1\\\"],[\\\"2.5000e-1\\\",\\\"+4\\\"],[\\\"-0.0040\\\",\\\"1.00\\\"]]}\\n输出：\\\"2.23\\\"\\n\\n函数签名：\\ndef settle_micro_units(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\\n\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":16384,\"temperature\":0,\"top_p\":1}"
+}
+2026-07-17T12:11:23.227Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "AbortError: This operation was aborted"
+} AbortError: This operation was aborted
+2026-07-17T12:11:23.227Z [ERROR]: API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms
+2026-07-17T12:11:23.230Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: error, metadata
+2026-07-17T12:11:23.231Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: undefined
+2026-07-17T12:11:23.231Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"error\":\"API call error: Error: Request failed after 0 retries: Error: Request timed out after 7000"
+}
+2026-07-17T12:11:23.231Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-17T12:11:23.288Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #1 complete (1 of 3)
+2026-07-17T12:11:23.299Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-17T12:11:23.299Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:qwen3.7-plus
+2026-07-17T12:12:33.310Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions failed (attempt #1), retrying: Error: Request timed out after 70000 ms
+2026-07-17T12:12:33.311Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.7-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n实现函数 settle_micro_units(records)。records 是若干条记录组成的列表，每条记录形如 [amount, multiplier]。amount 和 multiplier 都是合法十进制字符串，可含可选正负号、小数点以及 e/E 科学计数法；不含空白、逗号或 Unicode 字符。不得使用 float、Decimal、Fraction、numpy 或第三方模块。\\n\\n对每条记录，先将 amount 与 multiplier 按十进制精确相乘，然后按“半点远离 0”规则保留到 4 位小数。将所有记录的已舍入结果累加，再对总和按同一规则保留到 2 位小数，并返回固定两位小数的字符串。\\n\\n“半点远离 0”表示被舍弃部分恰好等于最小保留单位的一半时，正数向更大绝对值舍入，负数向更大绝对值舍入；例如 1.23445 保留 4 位为 1.2345，-1.23445 保留 4 位为 -1.2345。records 可以为空，此时结果为 \\\"0.00\\\"。输入顺序只影响逐项处理顺序，但由于精确整数累加，结果必须确定。\\n\\n输入：\\nrecords：列表，每个元素是长度为 2 的列表 [amount, multiplier]，二者均为合法十进制字符串。\\n\\n输出：\\n返回最终结算金额字符串，必须固定保留 2 位小数。\\n\\n公开示例：\\n输入：{\\\"records\\\":[]}\\n输出：\\\"0.00\\\"\\n\\n输入：{\\\"records\\\":[[\\\"1.23445\\\",\\\"1\\\"],[\\\"2.5000e-1\\\",\\\"+4\\\"],[\\\"-0.0040\\\",\\\"1.00\\\"]]}\\n输出：\\\"2.23\\\"\\n\\n函数签名：\\ndef settle_micro_units(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\\n\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":16384,\"temperature\":0,\"top_p\":1}"
+}
+2026-07-17T12:12:33.311Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "AbortError: This operation was aborted"
+} AbortError: This operation was aborted
+2026-07-17T12:12:33.311Z [ERROR]: API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms
+2026-07-17T12:12:33.313Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: error, metadata
+2026-07-17T12:12:33.313Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: undefined
+2026-07-17T12:12:33.314Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"error\":\"API call error: Error: Request failed after 0 retries: Error: Request timed out after 7000"
+}
+2026-07-17T12:12:33.314Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-17T12:12:33.332Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #2 complete (2 of 3)
+2026-07-17T12:12:33.339Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-17T12:12:33.339Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:kimi-k2.7-code
+2026-07-17T12:13:43.348Z [DEBUG] [logger-B2aatEQ_.js:1137]: Request to https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions failed (attempt #1), retrying: Error: Request timed out after 70000 ms
+2026-07-17T12:13:43.349Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"kimi-k2.7-code\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n实现函数 settle_micro_units(records)。records 是若干条记录组成的列表，每条记录形如 [amount, multiplier]。amount 和 multiplier 都是合法十进制字符串，可含可选正负号、小数点以及 e/E 科学计数法；不含空白、逗号或 Unicode 字符。不得使用 float、Decimal、Fraction、numpy 或第三方模块。\\n\\n对每条记录，先将 amount 与 multiplier 按十进制精确相乘，然后按“半点远离 0”规则保留到 4 位小数。将所有记录的已舍入结果累加，再对总和按同一规则保留到 2 位小数，并返回固定两位小数的字符串。\\n\\n“半点远离 0”表示被舍弃部分恰好等于最小保留单位的一半时，正数向更大绝对值舍入，负数向更大绝对值舍入；例如 1.23445 保留 4 位为 1.2345，-1.23445 保留 4 位为 -1.2345。records 可以为空，此时结果为 \\\"0.00\\\"。输入顺序只影响逐项处理顺序，但由于精确整数累加，结果必须确定。\\n\\n输入：\\nrecords：列表，每个元素是长度为 2 的列表 [amount, multiplier]，二者均为合法十进制字符串。\\n\\n输出：\\n返回最终结算金额字符串，必须固定保留 2 位小数。\\n\\n公开示例：\\n输入：{\\\"records\\\":[]}\\n输出：\\\"0.00\\\"\\n\\n输入：{\\\"records\\\":[[\\\"1.23445\\\",\\\"1\\\"],[\\\"2.5000e-1\\\",\\\"+4\\\"],[\\\"-0.0040\\\",\\\"1.00\\\"]]}\\n输出：\\\"2.23\\\"\\n\\n函数签名：\\ndef settle_micro_units(records: list[list[str]]) -> str:\\n\\n运行环境：\\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\\n\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":16384,\"temperature\":0,\"top_p\":1}"
+}
+2026-07-17T12:13:43.349Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error in fetch: {
+  "stack": "AbortError: This operation was aborted"
+} AbortError: This operation was aborted
+2026-07-17T12:13:43.349Z [ERROR]: API call error: Error: Request failed after 0 retries: Error: Request timed out after 70000 ms
+2026-07-17T12:13:43.351Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: error, metadata
+2026-07-17T12:13:43.351Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: undefined
+2026-07-17T12:13:43.352Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"error\":\"API call error: Error: Request failed after 0 retries: Error: Request timed out after 7000"
+}
+2026-07-17T12:13:43.352Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-17T12:13:43.369Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #3 complete (3 of 3)
+2026-07-17T12:13:43.387Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:deepseek-v4-flash[ed9d3018bacc]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 70011,
+  "p50LatencyMs": 70011,
+  "p99LatencyMs": 70011
+}
+2026-07-17T12:13:43.387Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:qwen3.7-plus[ed9d3018bacc]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 70012,
+  "p50LatencyMs": 70012,
+  "p99LatencyMs": 70012
+}
+2026-07-17T12:13:43.387Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:kimi-k2.7-code[ed9d3018bacc]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 70010,
+  "p50LatencyMs": 70010,
+  "p99LatencyMs": 70010
+}
+2026-07-17T12:13:43.388Z [DEBUG] [logger-B2aatEQ_.js:1137]: Wants to share: false
+2026-07-17T12:13:43.388Z [DEBUG] [logger-B2aatEQ_.js:1137]: Can share eval: false
+2026-07-17T12:13:43.388Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Creating new TraceStore instance
+2026-07-17T12:13:43.388Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Fetching traces for evaluation eval-aRS-2026-07-17T12:10:13
+2026-07-17T12:13:43.389Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Initializing database connection
+2026-07-17T12:13:43.392Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Found 0 traces for evaluation eval-aRS-2026-07-17T12:10:13
+2026-07-17T12:13:43.392Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Returning 0 traces with spans
+2026-07-17T12:13:43.772Z [INFO]: 
+[90m┌───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────┐[39m
+[90m│[39m[1m[34m statement     [39m[22m[90m│[39m[1m[34m input_desc    [39m[22m[90m│[39m[1m[34m output_desc   [39m[22m[90m│[39m[1m[34m public_examp… [39m[22m[90m│[39m[1m[34m signature     [39m[22m[90m│[39m[1m[34m [deepseek-v4… [39m[22m[90m│[39m[1m[34m [qwen3.7-plu… [39m[22m[90m│[39m[1m[34m [kimi-k2.7-c… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m prompts\solv… [39m[22m[90m│[39m[1m[34m prompts\solv… [39m[22m[90m│[39m[1m[34m prompts\solv… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 请根据题目实… [39m[22m[90m│[39m[1m[34m 请根据题目实… [39m[22m[90m│[39m[1m[34m 请根据题目实… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m Python 3.12   [39m[22m[90m│[39m[1m[34m Python 3.12   [39m[22m[90m│[39m[1m[34m Python 3.12   [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 函数。        [39m[22m[90m│[39m[1m[34m 函数。        [39m[22m[90m│[39m[1m[34m 函数。        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 题目：        [39m[22m[90m│[39m[1m[34m 题目：        [39m[22m[90m│[39m[1m[34m 题目：        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{statement}} [39m[22m[90m│[39m[1m[34m {{statement}} [39m[22m[90m│[39m[1m[34m {{statement}} [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 输入：        [39m[22m[90m│[39m[1m[34m 输入：        [39m[22m[90m│[39m[1m[34m 输入：        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{input_desc… [39m[22m[90m│[39m[1m[34m {{input_desc… [39m[22m[90m│[39m[1m[34m {{input_desc… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 输出：        [39m[22m[90m│[39m[1m[34m 输出：        [39m[22m[90m│[39m[1m[34m 输出：        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{output_des… [39m[22m[90m│[39m[1m[34m {{output_des… [39m[22m[90m│[39m[1m[34m {{output_des… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 公开示例：    [39m[22m[90m│[39m[1m[34m 公开示例：    [39m[22m[90m│[39m[1m[34m 公开示例：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{public_exa… [39m[22m[90m│[39m[1m[34m {{public_exa… [39m[22m[90m│[39m[1m[34m {{public_exa… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 函数签名：    [39m[22m[90m│[39m[1m[34m 函数签名：    [39m[22m[90m│[39m[1m[34m 函数签名：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{signature}} [39m[22m[90m│[39m[1m[34m {{signature}} [39m[22m[90m│[39m[1m[34m {{signature}} [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 运行环境：    [39m[22m[90m│[39m[1m[34m 运行环境：    [39m[22m[90m│[39m[1m[34m 运行环境：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m Python        [39m[22m[90m│[39m[1m[34m Python        [39m[22m[90m│[39m[1m[34m Python        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 3.12（执行器… [39m[22m[90m│[39m[1m[34m 3.12（执行器… [39m[22m[90m│[39m[1m[34m 3.12（执行器… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 输出要求：    [39m[22m[90m│[39m[1m[34m 输出要求：    [39m[22m[90m│[39m[1m[34m 输出要求：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 只输出完...   [39m[22m[90m│[39m[1m[34m 只输出完整函… [39m[22m[90m│[39m[1m[34m 只输出完整函… [39m[22m[90m│[39m
+[90m├───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────┤[39m
+[90m│[39m 实现函数      [90m│[39m records：列…  [90m│[39m 返回最终结算… [90m│[39m 输入：{"reco… [90m│[39m [REDACTED]    [90m│[39m [ERROR] API   [90m│[39m [ERROR] API   [90m│[39m [ERROR] API   [90m│[39m
+[90m│[39m settle_micro… [90m│[39m 2 的列表      [90m│[39m 2 位小数。    [90m│[39m 输出："0.00"  [90m│[39m               [90m│[39m call error:   [90m│[39m call error:   [90m│[39m call error:   [90m│[39m
+[90m│[39m 是若干条记录… [90m│[39m [amount,      [90m│[39m               [90m│[39m 输入：{"reco… [90m│[39m               [90m│[39m Error:        [90m│[39m Error:        [90m│[39m Error:        [90m│[39m
+[90m│[39m [amount,      [90m│[39m multiplier]…  [90m│[39m               [90m│[39m 输出："2.23"  [90m│[39m               [90m│[39m Request       [90m│[39m Request       [90m│[39m Request       [90m│[39m
+[90m│[39m multiplier]…  [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m failed after  [90m│[39m failed after  [90m│[39m failed after  [90m│[39m
+[90m│[39m 和 multiplier [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 0 retries:    [90m│[39m 0 retries:    [90m│[39m 0 retries:    [90m│[39m
+[90m│[39m 都是合法十进… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m Error:        [90m│[39m Error:        [90m│[39m Error:        [90m│[39m
+[90m│[39m e/E           [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m Request timed [90m│[39m Request timed [90m│[39m Request timed [90m│[39m
+[90m│[39m 科学计数法；… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m out after     [90m│[39m out after     [90m│[39m out after     [90m│[39m
+[90m│[39m Unicode       [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 70000 ms      [90m│[39m 70000 ms      [90m│[39m 70000 ms      [90m│[39m
+[90m│[39m 字符。不得使… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m float、Decim… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m 或第三方模块… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m 对每条记录，… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m amount 与     [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m multiplier    [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m 按十进制精确… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m│[39m 0...          [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m
+[90m└───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────┘[39m
+2026-07-17T12:13:43.781Z [INFO]: ✓ Eval complete (ID: eval-aRS-2026-07-17T12:10:13)
+2026-07-17T12:13:43.781Z [INFO]: 
+2026-07-17T12:13:43.782Z [INFO]: » View results: promptfoo view
+2026-07-17T12:13:43.782Z [INFO]: » Share with your team: https://promptfoo.app
+2026-07-17T12:13:43.782Z [INFO]: » Feedback: https://promptfoo.dev/feedback
+2026-07-17T12:13:43.782Z [INFO]: 
+2026-07-17T12:13:43.782Z [INFO]: 
+2026-07-17T12:13:43.782Z [INFO]: Results:
+2026-07-17T12:13:43.782Z [INFO]:   0 passed (0%)
+2026-07-17T12:13:43.782Z [INFO]:   0 failed (0%)
+2026-07-17T12:13:43.782Z [INFO]:   ✗ 3 errors (100%)
+2026-07-17T12:13:43.783Z [INFO]: Duration: 3m 31s (concurrency: 1)
+2026-07-17T12:13:43.783Z [INFO]: 
+2026-07-17T12:13:43.784Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shareable URL: null
+2026-07-17T12:13:43.785Z [INFO]: 
+There were some errors during the operation. See logs for more details.
+Error log: F:\.program\llm-problem-lab\.promptfoo\logs\promptfoo-error-2026-07-17_12-10-12-874Z.log
+Debug log: F:\.program\llm-problem-lab\.promptfoo\logs\promptfoo-debug-2026-07-17_12-10-12-874Z.log
+2026-07-17T12:13:43.787Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shutting down gracefully...
+2026-07-17T12:13:43.787Z [DEBUG] [logger-B2aatEQ_.js:1137]: Closing logger file transports

@@ -4,6 +4,7 @@ import argparse
 import copy
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -46,6 +47,8 @@ def chat_completion(
     max_tokens: int,
     timeout: float,
     json_mode: bool,
+    max_retries: int = 3,
+    retry_base_delay: float = 1.0,
 ) -> str:
     url = base_url.rstrip("/") + "/chat/completions"
     body = {
@@ -58,34 +61,43 @@ def chat_completion(
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=data,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/126.0.0.0 Safari/537.36"
-            ),
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            raw_body = response.read().decode("utf-8", errors="replace")
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/126.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    attempts = max(1, max_retries)
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        request = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                raw_body = response.read().decode("utf-8", errors="replace")
             try:
                 payload = json.loads(raw_body)
             except json.JSONDecodeError as exc:
                 preview = raw_body[:1000].replace("\r", "\\r").replace("\n", "\\n")
                 raise RuntimeError(f"Non-JSON response from API: {preview}") from exc
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"HTTP {exc.code} {exc.reason}: {body[:1000]}") from exc
-    return payload["choices"][0]["message"]["content"]
+            return payload["choices"][0]["message"]["content"]
+        except urllib.error.HTTPError as exc:
+            response_body = exc.read().decode("utf-8", errors="replace")
+            last_error = RuntimeError(f"HTTP {exc.code} {exc.reason}: {response_body[:1000]}")
+            retryable = exc.code in {429, 500, 502, 503, 504}
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = RuntimeError(f"Network error: {type(exc).__name__}: {exc}")
+            retryable = True
+        if not retryable or attempt == attempts - 1:
+            raise last_error
+        # Add bounded jitter so concurrent generation workers do not retry in lockstep.
+        delay = retry_base_delay * (2 ** attempt) + random.uniform(0, retry_base_delay)
+        time.sleep(delay)
+    raise last_error or RuntimeError("chat completion failed without an error")
 
 
 def extract_json_object(text: str) -> dict[str, Any]:
@@ -273,6 +285,7 @@ def run(args: argparse.Namespace) -> list[dict[str, Any]]:
                 max_tokens=args.max_tokens,
                 timeout=args.api_timeout,
                 json_mode=not args.no_json_mode,
+                max_retries=args.api_max_retries,
             )
 
         problem = None
@@ -327,6 +340,7 @@ def main() -> int:
     parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--no-json-mode", action="store_true", help="Do not request response_format=json_object.")
     parser.add_argument("--api-timeout", type=float, default=300)
+    parser.add_argument("--api-max-retries", type=int, default=3, help="Retries for transient 429/5xx/network API failures.")
     parser.add_argument("--case-timeout", type=float, default=2.0)
     parser.add_argument(
         "--no-repair-expected",

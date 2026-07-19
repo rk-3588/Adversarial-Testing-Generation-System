@@ -1,0 +1,161 @@
+{
+  "id": "stable_signed_numeric_token_sort",
+  "title": "带符号数字标识符稳定排序",
+  "statement": "给定一个 token 列表，每个 token 都是一个短小数字标识符，格式为：可选的一个 ASCII 字符 '+' 或 '-'，后面跟至少一个 ASCII 数字 '0' 到 '9'。数字部分允许有任意数量的前导零。需要先按规则理解每个 token 的规范化数值：去掉数字部分的前导零；如果去掉后为空，则该 token 的数值为 0，且 0 没有正负号，'-0'、'+0'、'000' 都表示同一个数值 0；非零数保留其符号，未写符号或写 '+' 都表示正数，写 '-' 表示负数。返回原 token 按其规范化后的数值从小到大排序后的列表。数值相等时，必须保持它们在原输入中的相对顺序。注意排序必须按整数数值意义进行，不能按字符串字典序排序；输入中可能出现远超常规 64 位整数范围的长数字。输入列表可以为空。函数不得修改输入列表本身。",
+  "input_desc": "tokens: list[str]，待排序的 token 列表。每个元素均满足题面给出的格式，数字部分只含 ASCII 数字且长度至少为 1。",
+  "output_desc": "返回 list[str]，为按规范化数值升序稳定排序后的原 token 列表，元素内容必须保持为输入中的原始字符串。",
+  "signature": "def stable_signed_numeric_token_sort(tokens: list[str]) -> list[str]:",
+  "forbidden": [
+    "float(",
+    "eval(",
+    "locale"
+  ],
+  "target_weaknesses": [
+    "numeric_string_comparison",
+    "stable_tie_order",
+    "signed_zero_normalization",
+    "big_integer_magnitude",
+    "leading_zero_equivalence"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "signed_zero",
+    "positive_tie",
+    "negative_tie",
+    "mixed_sign_order",
+    "large_integer",
+    "stable_equal_values"
+  ],
+  "reference_solution": "from functools import cmp_to_key\n\n\ndef stable_signed_numeric_token_sort(tokens: list[str]) -> list[str]:\n    def normalize(token: str) -> tuple[int, str]:\n        sign = 1\n        start = 0\n        if token[0] == '+':\n            start = 1\n        elif token[0] == '-':\n            sign = -1\n            start = 1\n        digits = token[start:].lstrip('0')\n        if digits == '':\n            return (0, '0')\n        return (sign, digits)\n\n    def compare(left: str, right: str) -> int:\n        left_sign, left_digits = normalize(left)\n        right_sign, right_digits = normalize(right)\n        if left_sign != right_sign:\n            return -1 if left_sign < right_sign else 1\n        if left_sign == 0:\n            return 0\n        if len(left_digits) != len(right_digits):\n            if left_sign > 0:\n                return -1 if len(left_digits) < len(right_digits) else 1\n            return -1 if len(left_digits) > len(right_digits) else 1\n        if left_digits == right_digits:\n            return 0\n        if left_sign > 0:\n            return -1 if left_digits < right_digits else 1\n        return -1 if left_digits > right_digits else 1\n\n    return sorted(list(tokens), key=cmp_to_key(compare))",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "tokens": [
+          "10",
+          "2",
+          "001",
+          "-3",
+          "+2"
+        ]
+      },
+      "expected": [
+        "-3",
+        "001",
+        "2",
+        "+2",
+        "10"
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "tokens": [
+          "-0",
+          "+0",
+          "000",
+          "-0001",
+          "1"
+        ]
+      },
+      "expected": [
+        "-0001",
+        "-0",
+        "+0",
+        "000",
+        "1"
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "tokens": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "tokens": [
+          "00012",
+          "+12",
+          "12",
+          "0013",
+          "000"
+        ]
+      },
+      "expected": [
+        "000",
+        "00012",
+        "+12",
+        "12",
+        "0013"
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "tokens": [
+          "-0002",
+          "-2",
+          "-00010",
+          "-9",
+          "0"
+        ]
+      },
+      "expected": [
+        "-00010",
+        "-9",
+        "-0002",
+        "-2",
+        "0"
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "tokens": [
+          "99999999999999999999999999999999999999",
+          "100000000000000000000000000000000000000",
+          "-100000000000000000000000000000000000000",
+          "-99999999999999999999999999999999999999",
+          "+000000000000000000000000000000000000001"
+        ]
+      },
+      "expected": [
+        "-100000000000000000000000000000000000000",
+        "-99999999999999999999999999999999999999",
+        "+000000000000000000000000000000000000001",
+        "99999999999999999999999999999999999999",
+        "100000000000000000000000000000000000000"
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "tokens": [
+          "-001",
+          "+000",
+          "0000",
+          "-0",
+          "+5",
+          "0005",
+          "-0005",
+          "+0005"
+        ]
+      },
+      "expected": [
+        "-0005",
+        "-001",
+        "+000",
+        "0000",
+        "-0",
+        "+5",
+        "0005",
+        "+0005"
+      ]
+    }
+  ]
+}

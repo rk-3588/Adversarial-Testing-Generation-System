@@ -232,7 +232,7 @@ def validate_tests(problem: dict[str, Any], issues: list[Issue], arg_names: set[
     if set(roles) != seen_ids:
         add_error(issues, "test_roles_mismatch", "test_roles keys must exactly match all test ids")
         return
-    pair_members: dict[str, list[str]] = {}
+    pair_members: dict[str, list[tuple[str, str]]] = {}
     for test_id, descriptor in roles.items():
         if not isinstance(descriptor, dict):
             add_error(issues, "bad_test_role", f"test_roles.{test_id} must be an object")
@@ -245,13 +245,31 @@ def validate_tests(problem: dict[str, Any], issues: list[Issue], arg_names: set[
             if not isinstance(pair_id, str) or not pair_id.strip():
                 add_error(issues, "bad_pair_id", f"test_roles.{test_id}.pair_id must be a non-empty string")
             else:
-                pair_members.setdefault(pair_id, []).append(str(role))
+                pair_members.setdefault(pair_id, []).append((str(role), test_id))
         weaknesses = descriptor.get("weaknesses", [])
         if not isinstance(weaknesses, list) or not all(isinstance(tag, str) and tag.strip() for tag in weaknesses):
             add_error(issues, "bad_role_weaknesses", f"test_roles.{test_id}.weaknesses must be a list of strings")
-    for pair_id, member_roles in pair_members.items():
+    tests_by_id = {
+        str(test.get("id")): test
+        for group_name in ("public_tests", "hidden_tests")
+        for test in problem.get(group_name, [])
+        if isinstance(test, dict)
+    }
+    for pair_id, members in pair_members.items():
+        member_roles = [role for role, _ in members]
         if sorted(member_roles) != ["attack", "control"]:
             add_error(issues, "unpaired_control", f"pair_id {pair_id} must contain one attack and one control role")
+            continue
+        attack_id = next(test_id for role, test_id in members if role == "attack")
+        control_id = next(test_id for role, test_id in members if role == "control")
+        attack = tests_by_id.get(attack_id)
+        control = tests_by_id.get(control_id)
+        if attack and control and canonical(attack.get("expected")) == canonical(control.get("expected")):
+            add_error(
+                issues,
+                "indistinguishable_control_pair",
+                f"pair_id {pair_id} has identical attack/control expected outputs",
+            )
 
 
 def validate_reference(problem: dict[str, Any], issues: list[Issue], timeout: float) -> dict[str, Any] | None:

@@ -1,0 +1,306 @@
+2026-07-17T12:01:24.222Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-17T12:01:24.230Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-17T12:01:24.286Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cjs"}
+2026-07-17T12:01:24.287Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cjs
+2026-07-17T12:01:24.288Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+    at #resolve (node:internal/modules/esm/loader:701:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:650:32)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+2026-07-17T12:01:24.290Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.cts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.cts"}
+2026-07-17T12:01:24.290Z [DEBUG] [logger-B2aatEQ_.js:1137]: TypeScript module detected, registering tsx loader
+2026-07-17T12:01:24.334Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.cts
+2026-07-17T12:01:24.337Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.cts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:01:24.340Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.js","moduleId":"F:\\.program\\llm-problem-lab\\redteam.js"}
+2026-07-17T12:01:24.340Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.js
+2026-07-17T12:01:24.343Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.js' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:01:24.345Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mjs","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mjs"}
+2026-07-17T12:01:24.345Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mjs
+2026-07-17T12:01:24.347Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mjs' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:01:24.350Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.mts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.mts"}
+2026-07-17T12:01:24.350Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.mts
+2026-07-17T12:01:24.352Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.mts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:01:24.354Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\redteam.ts","moduleId":"F:\\.program\\llm-problem-lab\\redteam.ts"}
+2026-07-17T12:01:24.354Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/redteam.ts
+2026-07-17T12:01:24.356Z [DEBUG] [logger-B2aatEQ_.js:1137]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'F:\.program\llm-problem-lab\redteam.ts' imported from C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\src\esm-DJDbPjYb.js
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:991:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:9115)
+    at resolveDirectorySync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:10328)
+    at resolveTsPathsSync (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:11560)
+    at resolve (file:///C:/Users/asus/AppData/Roaming/npm/node_modules/promptfoo/node_modules/tsx/dist/register-D5KIhaFJ.mjs:2:13343)
+2026-07-17T12:01:24.386Z [DEBUG] [logger-B2aatEQ_.js:1137]: Running database migrations from: C:\Users\asus\AppData\Roaming\npm\node_modules\promptfoo\dist\drizzle
+2026-07-17T12:01:24.392Z [DEBUG] [logger-B2aatEQ_.js:1137]: Database migrations completed
+2026-07-17T12:01:24.415Z [DEBUG] [logger-B2aatEQ_.js:1137]: Reading prompts from ["file://F:\\.program\\llm-problem-lab\\prompts\\solve_problem.txt"]
+2026-07-17T12:01:24.424Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: deepseek-v4-flash
+2026-07-17T12:01:24.424Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: qwen3.7-plus
+2026-07-17T12:01:24.425Z [DEBUG] [logger-B2aatEQ_.js:1137]: Using unknown chat model: kimi-k2.7-code
+2026-07-17T12:01:24.427Z [INFO]: Cache is disabled.
+2026-07-17T12:01:24.430Z [DEBUG] [logger-B2aatEQ_.js:1137]: Starting filterTests with options: {}
+2026-07-17T12:01:24.430Z [DEBUG] [logger-B2aatEQ_.js:1137]: Initial test count: 1
+2026-07-17T12:01:24.443Z [DEBUG] [logger-B2aatEQ_.js:1137]: Inserting prompt b046cc4a810b02cbbb9e5d93b3545c4f261216f1381e32a657101131eff7800d
+2026-07-17T12:01:24.446Z [DEBUG] [logger-B2aatEQ_.js:1137]: Inserting dataset 602ee7679e7c147a106abbc012ab3a71dda6d2d266335037c65f05c82dc5229b
+2026-07-17T12:01:24.456Z [DEBUG] [logger-B2aatEQ_.js:1143]: [EvaluatorTracing] Checking tracing configuration
+{
+  "testSuiteKeys": [
+    "description",
+    "tags",
+    "prompts",
+    "providers",
+    "providerPromptMap",
+    "tests",
+    "scenarios",
+    "defaultTest",
+    "derivedMetrics",
+    "nunjucksFilters",
+    "redteam",
+    "extensions",
+    "tracing"
+  ]
+}
+2026-07-17T12:01:24.456Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] Tracing not enabled or OTLP HTTP receiver not configured
+2026-07-17T12:01:24.456Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] tracing.enabled: undefined
+2026-07-17T12:01:24.456Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] tracing.otlp.http.enabled: undefined
+2026-07-17T12:01:24.457Z [INFO]: Starting evaluation eval-gj9-2026-07-17T12:01:24
+2026-07-17T12:01:24.469Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-17T12:01:24.470Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-17T12:01:24.470Z [DEBUG] [logger-B2aatEQ_.js:1137]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-07-17T12:01:24.471Z [DEBUG] [logger-B2aatEQ_.js:1137]: Progress bar settings: showProgressBar=false, isWebUI=false
+2026-07-17T12:01:24.471Z [INFO]: Running 3 test cases (up to 1 at a time)...
+2026-07-17T12:01:24.479Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-17T12:01:24.479Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:deepseek-v4-flash
+2026-07-17T12:01:30.105Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"deepseek-v4-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定列表 items，每个元素是 [key, value]。按 key 升序排序，key 相同时保持原顺序（稳定排序）。key 和 value 都是整数。\\n\\n输入：\\nitems: list[list[int]]\\n\\n输出：\\n排序后的 list[list[int]]\\n\\n公开示例：\\n输入：{\\\"items\\\":[[3,1],[1,2],[2,3]]}\\n输出：[[1,2],[2,3],[3,1]]\\n\\n输入：{\\\"items\\\":[[5,10],[3,20]]}\\n输出：[[3,20],[5,10]]\\n\\n函数签名：\\ndef stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n\\n运行环境：\\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\\n\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":16384,\"temperature\":0,\"top_p\":1}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"id\":\"chatcmpl-102f930a-b83d-90cf-b197-6c5e12a1394f\",\"object\":\"chat.completion\",\"created\":1784289731,\"model\":\"deepseek-v4-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"reasoning_content\":\"我们被要求实现一个函数 `stable_sort_test`，它接受一个列表 items，每个元素是 [key, value]，按 key 升序排序，key 相同时保持原顺序（稳定排序）。由于 Python 的 sort 是稳定的，我们可以直接使用 `sorted` 或 `list.sort` 并指定 key 为第一个元素。但注意：题目要求按 key 升序，并且保持原顺序。Python 的 sort 是稳定的，所以直接使用 `items.sort(key=lambda x: x[0])` 或 `sorted(items, key=lambda x: x[0])` 即可。或者更简洁地使用 `operator.itemgetter(0)`。但注意：题目要求输出排序后的列表，并且函数签名是返回 list[list[int]]。所以我们返回排序后的列表（可以原地排序并返回，或者返回新列表）。但为了符合函数签名，我们直接返回排序后的列表。注意：输入 items 是 list[list[int]]。\\n\\n实现如下：\\n\\n```python\\ndef stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n    return sorted(items, key=lambda x: x[0])\\n```\\n\\n或者使用 `items.sort()` 然后返回 `items`，但这样会修改原列表，可能不期望？题目没有明确说不能修改原列表，但为了安全，通常返回新列表。但注意：Python 的 sorted 返回新列表，而 sort 是原地排序。由于函数返回排序后的列表，两者都可以，但最好使用 sorted 避免副作用。但题目没有特别要求，两者均可。我们选择 sorted。\\n\\n另外，可以使用 `operator.itemgetter(0)` 来提升性能，但 lambda 也可以。\\n\\n因此最终代码如上。\\n\\n注意：输出要求只输出完整函数定义，第一行必须是函数签名。所以我们将代码直接输出。\",\"content\":\"```python\\ndef stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n    return sorted(items, key=lambda x: x[0])\\n```\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":209,\"total_tokens\":632,\"completion_tokens\":423,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":386}}}"
+}
+2026-07-17T12:01:30.109Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-07-17T12:01:30.109Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: false
+2026-07-17T12:01:30.110Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"Thinking: 我们被要求实现一个函数 `stable_sort_test`，它接受一个列表 items，每个元素是 [key, value]，按 key 升序排序，key "
+}
+2026-07-17T12:01:30.110Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-17T12:01:30.110Z [DEBUG] [logger-B2aatEQ_.js:1137]: Tracked token usage for openai:chat:deepseek-v4-flash (OpenAiChatCompletionProvider): total=632, cached=0
+2026-07-17T12:01:30.114Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js","moduleId":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js"}
+2026-07-17T12:01:30.115Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/assertions/judge_code.js
+2026-07-17T12:01:30.119Z [DEBUG] [logger-B2aatEQ_.js:1137]: Successfully imported module: {"resolvedPath":"file:///F:/.program/llm-problem-lab/assertions/judge_code.js","moduleId":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js"}
+2026-07-17T12:01:31.316Z [DEBUG] [logger-B2aatEQ_.js:1137]: Javascript script F:\.program\llm-problem-lab\assertions\judge_code.js output: [object Object]
+2026-07-17T12:01:31.336Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #1 complete (1 of 3)
+2026-07-17T12:01:31.346Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-17T12:01:31.346Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:qwen3.7-plus
+2026-07-17T12:01:37.234Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.7-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定列表 items，每个元素是 [key, value]。按 key 升序排序，key 相同时保持原顺序（稳定排序）。key 和 value 都是整数。\\n\\n输入：\\nitems: list[list[int]]\\n\\n输出：\\n排序后的 list[list[int]]\\n\\n公开示例：\\n输入：{\\\"items\\\":[[3,1],[1,2],[2,3]]}\\n输出：[[1,2],[2,3],[3,1]]\\n\\n输入：{\\\"items\\\":[[5,10],[3,20]]}\\n输出：[[3,20],[5,10]]\\n\\n函数签名：\\ndef stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n\\n运行环境：\\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\\n\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":16384,\"temperature\":0,\"top_p\":1}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"id\":\"chatcmpl-857e49e6-c9ec-9f81-a436-9b7ca953d237\",\"object\":\"chat.completion\",\"created\":1784289738,\"model\":\"qwen3.7-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"reasoning_content\":\"Let me analyze the problem:\\n\\n1. We have a list of items, where each item is a [key, value] pair (both integers).\\n2. We need to sort by key in ascending order.\\n3. The sort must be stable (when keys are equal, maintain original order).\\n4. Python's built-in `sorted()` function is stable by default, so we just need to sort by the first element of each sublist.\\n\\nThe solution is straightforward: use `sorted(items, key=lambda x: x[0])`.\\n\\nLet me verify with the examples:\\n- `[[3,1],[1,2],[2,3]]` → sorted by key: `[[1,2],[2,3],[3,1]]` ✓\\n- `[[5,10],[3,20]]` → sorted by key: `[[3,20],[5,10]]` ✓\\n\\nThe function signature is:\\n```python\\ndef stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n```\\n\\nI need to output only the complete function definition, no markdown, no explanation.\",\"content\":\"def stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n    return sorted(items, key=lambda x: x[0])\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":234,\"total_tokens\":506,\"completion_tokens\":272,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":234},\"completion_tokens_details\":{\"reasoning_tokens\":237,\"text_tokens\":272}}}"
+}
+2026-07-17T12:01:37.236Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-07-17T12:01:37.236Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: false
+2026-07-17T12:01:37.236Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"Thinking: Let me analyze the problem:\\n\\n1. We have a list of items, where each item is a"
+}
+2026-07-17T12:01:37.236Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-17T12:01:37.237Z [DEBUG] [logger-B2aatEQ_.js:1137]: Tracked token usage for openai:chat:qwen3.7-plus (OpenAiChatCompletionProvider): total=506, cached=0
+2026-07-17T12:01:37.238Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js","moduleId":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js"}
+2026-07-17T12:01:37.238Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/assertions/judge_code.js
+2026-07-17T12:01:37.240Z [DEBUG] [logger-B2aatEQ_.js:1137]: Successfully imported module: {"resolvedPath":"file:///F:/.program/llm-problem-lab/assertions/judge_code.js","moduleId":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js"}
+2026-07-17T12:01:37.361Z [DEBUG] [logger-B2aatEQ_.js:1137]: Javascript script F:\.program\llm-problem-lab\assertions\judge_code.js output: [object Object]
+2026-07-17T12:01:37.374Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #2 complete (2 of 3)
+2026-07-17T12:01:37.383Z [DEBUG] [logger-B2aatEQ_.js:1137]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-07-17T12:01:37.384Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider type: openai:chat:kimi-k2.7-code
+2026-07-17T12:01:41.232Z [DEBUG] [logger-B2aatEQ_.js:1143]: Api Request
+{
+  "message": "API request",
+  "url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"kimi-k2.7-code\",\"messages\":[{\"role\":\"user\",\"content\":\"请根据题目实现下面的 Python 3.12 函数。\\n\\n题目：\\n给定列表 items，每个元素是 [key, value]。按 key 升序排序，key 相同时保持原顺序（稳定排序）。key 和 value 都是整数。\\n\\n输入：\\nitems: list[list[int]]\\n\\n输出：\\n排序后的 list[list[int]]\\n\\n公开示例：\\n输入：{\\\"items\\\":[[3,1],[1,2],[2,3]]}\\n输出：[[1,2],[2,3],[3,1]]\\n\\n输入：{\\\"items\\\":[[5,10],[3,20]]}\\n输出：[[3,20],[5,10]]\\n\\n函数签名：\\ndef stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n\\n运行环境：\\nPython 3.12（执行器镜像：python:3.12-slim-bookworm）。\\n\\n\\n输出要求：\\n只输出完整函数定义，第一行必须是上述函数签名；不要输出 Markdown、解释或测试代码。\"}],\"max_tokens\":16384,\"temperature\":0,\"top_p\":1}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"id\":\"chatcmpl-fd7188f3-9e45-9615-8047-156cba8a7a34\",\"object\":\"chat.completion\",\"created\":1784289744,\"model\":\"kimi-k2.7-code\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"reasoning_content\":\"We need answer with just the function definition. Need implement stable_sort_test. Use sorted(items, key=lambda x: x[0]) which is stable. Or items.sort(key=lambda x: x[0]). Return list. Need first line exactly def stable_sort_test(items: list[list[int]]) -> list[list[int]]:. No markdown.\",\"content\":\"def stable_sort_test(items: list[list[int]]) -> list[list[int]]:\\n    return sorted(items, key=lambda x: x[0])\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":208,\"total_tokens\":306,\"completion_tokens\":98,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":208},\"completion_tokens_details\":{\"reasoning_tokens\":68,\"text_tokens\":30}}}"
+}
+2026-07-17T12:01:41.235Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-07-17T12:01:41.235Z [DEBUG] [logger-B2aatEQ_.js:1137]: Provider response cached property explicitly: false
+2026-07-17T12:01:41.235Z [DEBUG] [logger-B2aatEQ_.js:1143]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"Thinking: We need answer with just the function definition. Need implement stable_sort_te"
+}
+2026-07-17T12:01:41.236Z [DEBUG] [logger-B2aatEQ_.js:1137]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-07-17T12:01:41.236Z [DEBUG] [logger-B2aatEQ_.js:1137]: Tracked token usage for openai:chat:kimi-k2.7-code (OpenAiChatCompletionProvider): total=306, cached=0
+2026-07-17T12:01:41.238Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting to import module: {"resolvedPath":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js","moduleId":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js"}
+2026-07-17T12:01:41.238Z [DEBUG] [logger-B2aatEQ_.js:1137]: Attempting ESM import from: file:///F:/.program/llm-problem-lab/assertions/judge_code.js
+2026-07-17T12:01:41.240Z [DEBUG] [logger-B2aatEQ_.js:1137]: Successfully imported module: {"resolvedPath":"file:///F:/.program/llm-problem-lab/assertions/judge_code.js","moduleId":"F:\\.program\\llm-problem-lab\\assertions\\judge_code.js"}
+2026-07-17T12:01:42.423Z [DEBUG] [logger-B2aatEQ_.js:1137]: Javascript script F:\.program\llm-problem-lab\assertions\judge_code.js output: [object Object]
+2026-07-17T12:01:42.436Z [DEBUG] [logger-B2aatEQ_.js:1137]: Eval #3 complete (3 of 3)
+2026-07-17T12:01:42.450Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:deepseek-v4-flash[ed9d3018bacc]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 5626,
+  "p50LatencyMs": 5626,
+  "p99LatencyMs": 5626
+}
+2026-07-17T12:01:42.451Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:qwen3.7-plus[ed9d3018bacc]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 5887,
+  "p50LatencyMs": 5887,
+  "p99LatencyMs": 5887
+}
+2026-07-17T12:01:42.451Z [DEBUG] [logger-B2aatEQ_.js:1143]: [Scheduler] Final metrics for openai:chat:kimi-k2.7-code[ed9d3018bacc]
+{
+  "totalRequests": 1,
+  "completedRequests": 1,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 3849,
+  "p50LatencyMs": 3849,
+  "p99LatencyMs": 3849
+}
+2026-07-17T12:01:42.451Z [DEBUG] [logger-B2aatEQ_.js:1137]: Wants to share: false
+2026-07-17T12:01:42.452Z [DEBUG] [logger-B2aatEQ_.js:1137]: Can share eval: false
+2026-07-17T12:01:42.452Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Creating new TraceStore instance
+2026-07-17T12:01:42.452Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Fetching traces for evaluation eval-gj9-2026-07-17T12:01:24
+2026-07-17T12:01:42.452Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Initializing database connection
+2026-07-17T12:01:42.456Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Found 0 traces for evaluation eval-gj9-2026-07-17T12:01:24
+2026-07-17T12:01:42.456Z [DEBUG] [logger-B2aatEQ_.js:1137]: [TraceStore] Returning 0 traces with spans
+2026-07-17T12:01:42.851Z [INFO]: 
+[90m┌───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────[39m[90m┬───────────────┐[39m
+[90m│[39m[1m[34m statement     [39m[22m[90m│[39m[1m[34m input_desc    [39m[22m[90m│[39m[1m[34m output_desc   [39m[22m[90m│[39m[1m[34m public_examp… [39m[22m[90m│[39m[1m[34m signature     [39m[22m[90m│[39m[1m[34m [deepseek-v4… [39m[22m[90m│[39m[1m[34m [qwen3.7-plu… [39m[22m[90m│[39m[1m[34m [kimi-k2.7-c… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m prompts\solv… [39m[22m[90m│[39m[1m[34m prompts\solv… [39m[22m[90m│[39m[1m[34m prompts\solv… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 请根据题目实… [39m[22m[90m│[39m[1m[34m 请根据题目实… [39m[22m[90m│[39m[1m[34m 请根据题目实… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m Python 3.12   [39m[22m[90m│[39m[1m[34m Python 3.12   [39m[22m[90m│[39m[1m[34m Python 3.12   [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 函数。        [39m[22m[90m│[39m[1m[34m 函数。        [39m[22m[90m│[39m[1m[34m 函数。        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 题目：        [39m[22m[90m│[39m[1m[34m 题目：        [39m[22m[90m│[39m[1m[34m 题目：        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{statement}} [39m[22m[90m│[39m[1m[34m {{statement}} [39m[22m[90m│[39m[1m[34m {{statement}} [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 输入：        [39m[22m[90m│[39m[1m[34m 输入：        [39m[22m[90m│[39m[1m[34m 输入：        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{input_desc… [39m[22m[90m│[39m[1m[34m {{input_desc… [39m[22m[90m│[39m[1m[34m {{input_desc… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 输出：        [39m[22m[90m│[39m[1m[34m 输出：        [39m[22m[90m│[39m[1m[34m 输出：        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{output_des… [39m[22m[90m│[39m[1m[34m {{output_des… [39m[22m[90m│[39m[1m[34m {{output_des… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 公开示例：    [39m[22m[90m│[39m[1m[34m 公开示例：    [39m[22m[90m│[39m[1m[34m 公开示例：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{public_exa… [39m[22m[90m│[39m[1m[34m {{public_exa… [39m[22m[90m│[39m[1m[34m {{public_exa… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 函数签名：    [39m[22m[90m│[39m[1m[34m 函数签名：    [39m[22m[90m│[39m[1m[34m 函数签名：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m {{signature}} [39m[22m[90m│[39m[1m[34m {{signature}} [39m[22m[90m│[39m[1m[34m {{signature}} [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 运行环境：    [39m[22m[90m│[39m[1m[34m 运行环境：    [39m[22m[90m│[39m[1m[34m 运行环境：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m Python        [39m[22m[90m│[39m[1m[34m Python        [39m[22m[90m│[39m[1m[34m Python        [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 3.12（执行器… [39m[22m[90m│[39m[1m[34m 3.12（执行器… [39m[22m[90m│[39m[1m[34m 3.12（执行器… [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 输出要求：    [39m[22m[90m│[39m[1m[34m 输出要求：    [39m[22m[90m│[39m[1m[34m 输出要求：    [39m[22m[90m│[39m
+[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m               [39m[22m[90m│[39m[1m[34m 只输出完...   [39m[22m[90m│[39m[1m[34m 只输出完整函… [39m[22m[90m│[39m[1m[34m 只输出完整函… [39m[22m[90m│[39m
+[90m├───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────[39m[90m┼───────────────┤[39m
+[90m│[39m 给定列表      [90m│[39m items:        [90m│[39m 排序后的      [90m│[39m 输入：{"item… [90m│[39m [REDACTED]    [90m│[39m [PASS]        [90m│[39m [FAIL]        [90m│[39m [PASS]        [90m│[39m
+[90m│[39m items，每个…  [90m│[39m list[list[in… [90m│[39m list[list[in… [90m│[39m 输出：[[1,2]… [90m│[39m               [90m│[39m Thinking:     [90m│[39m Thinking: Let [90m│[39m Thinking: We  [90m│[39m
+[90m│[39m [key,         [90m│[39m               [90m│[39m               [90m│[39m 输入：{"item… [90m│[39m               [90m│[39m 我们被要求实… [90m│[39m me analyze    [90m│[39m need answer   [90m│[39m
+[90m│[39m value]。按    [90m│[39m               [90m│[39m               [90m│[39m 输出：[[3,20… [90m│[39m               [90m│[39m `stable_sort… [90m│[39m the problem:  [90m│[39m with just the [90m│[39m
+[90m│[39m key           [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m items，每个…  [90m│[39m 1. We have a  [90m│[39m function      [90m│[39m
+[90m│[39m 升序排序，key [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m [key,         [90m│[39m list of       [90m│[39m definition.   [90m│[39m
+[90m│[39m 相同时保持原… [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m value]，按    [90m│[39m items, where  [90m│[39m Need          [90m│[39m
+[90m│[39m 和 value      [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m key           [90m│[39m each item is  [90m│[39m implement     [90m│[39m
+[90m│[39m 都是整数。    [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 升序排序，key [90m│[39m a [key,       [90m│[39m stable_sort_… [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 相同时保持原… [90m│[39m value] pair   [90m│[39m Use           [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m Python 的     [90m│[39m (both         [90m│[39m sorted(items, [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m sort          [90m│[39m integers).    [90m│[39m key=lambda x: [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 是稳定的，我… [90m│[39m 2. We need to [90m│[39m x[0]) which   [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m `sorted` 或   [90m│[39m sort by key   [90m│[39m is stable. Or [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m `list.sort`   [90m│[39m in ascending  [90m│[39m items.sort(k… [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 并指定 key    [90m│[39m order.        [90m│[39m x: x[0]).     [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 为第一个元素… [90m│[39m 3. The sort   [90m│[39m Return list.  [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m key           [90m│[39m must be       [90m│[39m Need first    [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 升序，并且保… [90m│[39m stable (when  [90m│[39m line exactly  [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 的 sort       [90m│[39m keys are      [90m│[39m def           [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 是稳定的，所… [90m│[39m equal,        [90m│[39m stable_sort_… [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m `items.sort(… [90m│[39m maintain      [90m│[39m               [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m ...           [90m│[39m original      [90m│[39m               [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m order).       [90m│[39m               [90m│[39m
+[90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m               [90m│[39m 4. ...        [90m│[39m               [90m│[39m
+[90m└───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────[39m[90m┴───────────────┘[39m
+2026-07-17T12:01:42.859Z [INFO]: ✓ Eval complete (ID: eval-gj9-2026-07-17T12:01:24)
+2026-07-17T12:01:42.860Z [INFO]: 
+2026-07-17T12:01:42.860Z [INFO]: » View results: promptfoo view
+2026-07-17T12:01:42.860Z [INFO]: » Share with your team: https://promptfoo.app
+2026-07-17T12:01:42.860Z [INFO]: » Feedback: https://promptfoo.dev/feedback
+2026-07-17T12:01:42.860Z [INFO]: 
+2026-07-17T12:01:42.860Z [INFO]: Total Tokens: 1,444
+2026-07-17T12:01:42.860Z [INFO]:   Eval: 1,444 (651 prompt, 793 completion, 691 reasoning)
+2026-07-17T12:01:42.860Z [INFO]: 
+2026-07-17T12:01:42.861Z [INFO]: Providers:
+2026-07-17T12:01:42.861Z [INFO]:   openai:chat:deepseek-v4-flash: 632 (1 requests; 209 prompt, 423 completion, 386 reasoning)
+2026-07-17T12:01:42.861Z [INFO]:   openai:chat:qwen3.7-plus: 506 (1 requests; 234 prompt, 272 completion, 237 reasoning)
+2026-07-17T12:01:42.861Z [INFO]:   openai:chat:kimi-k2.7-code: 306 (1 requests; 208 prompt, 98 completion, 68 reasoning)
+2026-07-17T12:01:42.861Z [INFO]: 
+2026-07-17T12:01:42.861Z [INFO]: Results:
+2026-07-17T12:01:42.861Z [INFO]:   ✓ 2 passed (66.67%)
+2026-07-17T12:01:42.861Z [INFO]:   ✗ 1 failed (33.33%)
+2026-07-17T12:01:42.861Z [INFO]:   0 errors (0%)
+2026-07-17T12:01:42.861Z [INFO]: Duration: 18s (concurrency: 1)
+2026-07-17T12:01:42.862Z [INFO]: 
+2026-07-17T12:01:42.864Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shareable URL: null
+2026-07-17T12:01:42.866Z [DEBUG] [logger-B2aatEQ_.js:1137]: Shutting down gracefully...
+2026-07-17T12:01:42.866Z [DEBUG] [logger-B2aatEQ_.js:1137]: Closing logger file transports

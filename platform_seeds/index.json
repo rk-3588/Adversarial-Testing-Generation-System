@@ -1,0 +1,64 @@
+{
+  "schema_version": "platform-seed-index.v1",
+  "source_state": "F:\\.program\\7.1.10\\codesetarena-student-local-v7.1.10-linux-amd64\\data\\student-state.json",
+  "problems": [
+    {
+      "problem_id": "pb_5753ed871bfa",
+      "candidate_path": "platform_seeds\\pb_5753ed871bfa.json",
+      "history_path": "platform_seeds\\pb_5753ed871bfa.history.json",
+      "validation_path": "platform_seeds\\pb_5753ed871bfa.validation.json",
+      "valid": true,
+      "weaknesses": [
+        "unicode_normalization",
+        "boundary_degeneracy"
+      ],
+      "historical_run_count": 5
+    },
+    {
+      "problem_id": "pb_e5556192bd1a",
+      "candidate_path": "platform_seeds\\pb_e5556192bd1a.json",
+      "history_path": "platform_seeds\\pb_e5556192bd1a.history.json",
+      "validation_path": "platform_seeds\\pb_e5556192bd1a.validation.json",
+      "valid": true,
+      "weaknesses": [
+        "boundary_degeneracy"
+      ],
+      "historical_run_count": 5
+    },
+    {
+      "problem_id": "pb_bd01c1d2de48",
+      "candidate_path": "platform_seeds\\pb_bd01c1d2de48.json",
+      "history_path": "platform_seeds\\pb_bd01c1d2de48.history.json",
+      "validation_path": "platform_seeds\\pb_bd01c1d2de48.validation.json",
+      "valid": true,
+      "weaknesses": [
+        "unicode_normalization",
+        "decimal_rounding"
+      ],
+      "historical_run_count": 7
+    },
+    {
+      "problem_id": "pb_aafed9337bf3",
+      "candidate_path": "platform_seeds\\pb_aafed9337bf3.json",
+      "history_path": "platform_seeds\\pb_aafed9337bf3.history.json",
+      "validation_path": "platform_seeds\\pb_aafed9337bf3.validation.json",
+      "valid": true,
+      "weaknesses": [
+        "stable_ordering"
+      ],
+      "historical_run_count": 5
+    },
+    {
+      "problem_id": "pb_5b5efd934389",
+      "candidate_path": "platform_seeds\\pb_5b5efd934389.json",
+      "history_path": "platform_seeds\\pb_5b5efd934389.history.json",
+      "validation_path": "platform_seeds\\pb_5b5efd934389.validation.json",
+      "valid": true,
+      "weaknesses": [
+        "stable_ordering",
+        "state_snapshot"
+      ],
+      "historical_run_count": 5
+    }
+  ]
+}
