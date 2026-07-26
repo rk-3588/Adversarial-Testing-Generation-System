@@ -1,0 +1,50 @@
+{
+  "id": "version_compare_disambiguated",
+  "title": "版本比较规则组合",
+  "statement": "版本比较。版本格式为 main 或 main-pre；main 是 1~3 个点分十进制段，允许前导零；pre 是第一个 - 后的非空点分标识符，标识符仅含 ASCII 字母、数字或 -。\n\n返回 -1、0、1。比较语义由下表完全定义；测试只组合这些规则，不采用任何标准版本规范。\n\n左\t右\t结果\n1\t1.0\t-1\n2\t1.0\t1\n03\t20\t-1\n01.0\t1.0\t1\n1.00\t01.0\t-1\n1.0.0\t1.0.0-alpha\t1\n1.0.0-2\t1.0.0-10\t-1\n1.0.0-001\t1.0.0-2\t1\n1.0.0-01\t1.0.0-100\t1\n1.0.0-10\t1.0.0-z\t-1\n1.0.0-0\t1.0.0-00\t-1\n1.0.0-ba\t1.0.0-azzz\t-1\n1.0.0-b\t1.0.0-a.x\t1\n1.0.0-a.b\t1.0.0-a.b.c\t-1\n\n输入：a: str，b: str。输出：int。",
+  "input_desc": "a、b 为符合题面格式的版本字符串。",
+  "output_desc": "a 排在 b 前返回 -1，比较键相同返回 0，否则返回 1。",
+  "signature": "def compare_versions(a: str, b: str) -> int:",
+  "reference_solution": "def compare_versions(a: str, b: str) -> int:\n    def parse(v: str):\n        main, sep, pre = v.partition(\"-\")\n        return main.split(\".\"), pre.split(\".\") if sep else None\n\n    ma, pa = parse(a)\n    mb, pb = parse(b)\n    for x, y in zip(ma, mb):\n        if int(x) != int(y):\n            return 1 if int(x) > int(y) else -1\n        if len(x) != len(y):\n            return 1 if len(x) > len(y) else -1\n    if len(ma) != len(mb):\n        return 1 if len(ma) > len(mb) else -1\n    if pa is None or pb is None:\n        if pa is None and pb is None:\n            return 0\n        return 1 if pa is None else -1\n\n    def numeric(s: str) -> bool:\n        return s == \"0\" or (s[:1] != \"0\" and s.isascii() and s.isdigit())\n\n    for x, y in zip(pa, pb):\n        nx, ny = numeric(x), numeric(y)\n        if nx and ny:\n            if int(x) != int(y):\n                return 1 if int(x) > int(y) else -1\n        elif nx != ny:\n            return -1 if nx else 1\n        else:\n            if len(x) != len(y):\n                return 1 if len(x) > len(y) else -1\n            if x != y:\n                return 1 if x > y else -1\n    if len(pa) != len(pb):\n        return 1 if len(pa) > len(pb) else -1\n    return 0",
+  "forbidden": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {"a": "1", "b": "1.0"},
+      "expected": -1
+    },
+    {
+      "id": "p-1",
+      "kwargs": {"a": "1.00", "b": "01.0"},
+      "expected": -1
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {"a": "02", "b": "10"},
+      "expected": -1
+    },
+    {
+      "id": "a-1",
+      "kwargs": {"a": "1.0.0-099", "b": "1.0.0-0001"},
+      "expected": -1
+    },
+    {
+      "id": "a-2",
+      "kwargs": {"a": "1.0.0-z9", "b": "1.0.0-aa0"},
+      "expected": -1
+    },
+    {
+      "id": "a-3",
+      "kwargs": {"a": "1.0.0-20", "b": "1.0.0-q"},
+      "expected": -1
+    },
+    {
+      "id": "a-4",
+      "kwargs": {"a": "1.0.0-a.z", "b": "1.0.0-a.aa"},
+      "expected": -1
+    }
+  ],
+  "notes": "公开关系消除 main 段比较优先级和预发布零值分类歧义；隐藏测试只迁移或组合公开规则。"
+}

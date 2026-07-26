@@ -1,0 +1,80 @@
+{
+  "id": "five_step_consonant_pipeline",
+  "title": "五步辅音管道压缩",
+  "statement": "实现函数 compress_pipeline(s: str) -> str。输入 s 只包含小写英文字母和逗号。按下面 5 步确定性处理：1. 按逗号 ',' 切分字符串；连续多个逗号表示中间存在空片段，空片段后续会按规则删除。2. 对每个切分得到的片段，删除其中所有元音字母 a、e、i、o、u，必须删除片段内任意位置的元音。3. 删除处理后变为空字符串的片段。4. 对剩余每个片段，将其中字母按 a-z 升序重排，然后编码为“首字母+长度”，长度使用十进制整数，不补零。例如 'dbb' 重排为 'bbd'，编码为 'b3'。5. 按原片段顺序，用分号 ';' 拼接所有编码；如果最终字符串首字符为 ';' 则去掉，如果尾字符为 ';' 则去掉。由于空片段已删除，正常实现不应产生多余分号。若没有任何剩余片段，返回空字符串。排序和拼接必须完全确定，不得使用随机性或依赖环境状态。",
+  "input_desc": "s：由小写英文字母和逗号组成的字符串，可以为空字符串，也可以包含连续逗号或首尾逗号。",
+  "output_desc": "返回按五步管道处理后的字符串。",
+  "signature": "def compress_pipeline(s: str) -> str:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "split_empty_segments",
+    "strip_vs_remove_all",
+    "pipeline_ordering",
+    "stable_segment_order",
+    "edge_empty_output"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "only_vowels",
+    "leading_trailing_commas",
+    "consecutive_commas",
+    "internal_vowels",
+    "duplicate_encoded_segments",
+    "no_vowel_words",
+    "sort_before_encode"
+  ],
+  "reference_solution": "def compress_pipeline(s: str) -> str:\n    vowels = set('aeiou')\n    out = []\n    for part in s.split(','):\n        kept = ''.join(ch for ch in part if ch not in vowels)\n        if not kept:\n            continue\n        ordered = ''.join(sorted(kept))\n        out.append(ordered[0] + str(len(ordered)))\n    result = ';'.join(out)\n    if result.startswith(';'):\n        result = result[1:]\n    if result.endswith(';'):\n        result = result[:-1]\n    return result",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "s": "banana,,apple,sky"
+      },
+      "expected": "b3;l3;k3"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "s": ",,,aeiou,,bcda,,"
+      },
+      "expected": "b3"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "s": ""
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "s": ",a,,e,i,o,u,"
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "s": "bc,,dfg,,,hj"
+      },
+      "expected": "b2;d3;h2"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "s": "queueing,bookkeeper,facetious"
+      },
+      "expected": "g3;b5;c4"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "s": "zzza,azzz,,buae,crypt,myth"
+      },
+      "expected": "z3;z3;b1;c5;h4"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "reference-cells-optimization.v1",
+  "model": "deepseek-v4-flash",
+  "platform_budget_seconds": 60,
+  "variants": [
+    {
+      "candidate": "swap_dynamic_cell_states",
+      "platform_problem_id": "pb_1886fff50f13",
+      "verdict": "passed",
+      "decision": "reject: complete-state swap alone is implemented correctly"
+    },
+    {
+      "candidate": "atomic_reference_cells",
+      "platform_problem_id": "pb_d43840f2aec7",
+      "verdict": "api_error",
+      "decision": "reject: cycle-aware atomic state machine times out"
+    },
+    {
+      "candidate": "transactional_link_swap",
+      "platform_problem_id": "pb_4930bf5ea2f8",
+      "verdict": "api_error",
+      "decision": "reject: removing CLEAR and REFS did not avoid timeout"
+    }
+  ],
+  "conclusion": "Do not continue the reference-cell state-machine branch for formal adversarial candidates."
+}

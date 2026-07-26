@@ -1,0 +1,23 @@
+{
+  "id": "single_coupon_shortest_states",
+  "title": "单次折扣的双状态最短路",
+  "statement": "实现函数 coupon_route_costs(n, edges, source)。节点编号为 0 到 n-1。edges 中每条 [u,v,w] 是权重为正整数 w 的有向边，允许平行重复边和自环。一次行程最多使用一张折扣券；若在某条边上使用，该边费用变为 w//2，折扣券随后不可再用。对每个节点返回 [unused, used]：unused 是完全未使用折扣券到达该节点的最小总费用；used 是恰好已经使用一次折扣券到达该节点的最小总费用；对应状态不可达时写 -1。source 的 unused 为 0；source 的 used 初始不可达，但可以通过非空路径回到 source 后变为可达。所有路径费用按整数精确相加。",
+  "input_desc": "n: 节点数；edges: 有向加权边 [u,v,w]；source: 起点。",
+  "output_desc": "返回每个节点的 [未使用券最小费用, 已使用券最小费用]。",
+  "signature": "def coupon_route_costs(n: int, edges: list[list[int]], source: int) -> list[list[int]]:",
+  "forbidden": [],
+  "target_weaknesses": ["dijkstra_state_includes_coupon", "exactly_used_state", "discount_floor", "directed_parallel_edges", "source_cycle_state"],
+  "coverage_requirements": ["unreachable", "odd_weight_floor", "state_tradeoff", "parallel_edge", "cycle_to_source", "self_loop"],
+  "reference_solution": "def coupon_route_costs(n: int, edges: list[list[int]], source: int) -> list[list[int]]:\n    import heapq\n    graph = [[] for _ in range(n)]\n    for u, v, w in edges:\n        graph[u].append((v, w))\n    inf = 10 ** 100\n    dist = [[inf, inf] for _ in range(n)]\n    dist[source][0] = 0\n    heap = [(0, source, 0)]\n    while heap:\n        cost, node, used = heapq.heappop(heap)\n        if cost != dist[node][used]:\n            continue\n        for nxt, weight in graph[node]:\n            normal = cost + weight\n            if normal < dist[nxt][used]:\n                dist[nxt][used] = normal\n                heapq.heappush(heap, (normal, nxt, used))\n            if not used:\n                discounted = cost + weight // 2\n                if discounted < dist[nxt][1]:\n                    dist[nxt][1] = discounted\n                    heapq.heappush(heap, (discounted, nxt, 1))\n    return [[-1 if x == inf else x for x in pair] for pair in dist]",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"n":4,"edges":[[0,1,5],[1,2,4],[0,2,12],[2,3,3]],"source":0},"expected":[[0,-1],[5,2],[9,6],[12,9]]},
+    {"id":"p-1","kwargs":{"n":3,"edges":[[0,1,1],[0,1,8],[1,2,5]],"source":0},"expected":[[0,-1],[1,0],[6,3]]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"n":3,"edges":[],"source":1},"expected":[[-1,-1],[0,-1],[-1,-1]]},
+    {"id":"a-1","kwargs":{"n":4,"edges":[[0,1,100],[0,2,60],[2,1,1],[1,3,60],[2,3,100]],"source":0},"expected":[[0,-1],[61,31],[60,30],[121,91]]},
+    {"id":"a-2","kwargs":{"n":3,"edges":[[0,1,7],[0,1,4],[1,2,3]],"source":0},"expected":[[0,-1],[4,2],[7,5]]},
+    {"id":"a-3","kwargs":{"n":2,"edges":[[0,1,5],[1,0,5]],"source":0},"expected":[[0,7],[5,2]]},
+    {"id":"a-4","kwargs":{"n":5,"edges":[[0,0,3],[0,1,9],[0,2,4],[2,1,4],[1,3,5],[2,3,20],[3,4,1]],"source":0},"expected":[[0,1],[8,4],[4,2],[13,9],[14,10]]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "candidate": "reference_snapshot_core",
+  "reference_valid": "7/7",
+  "results": {
+    "deepseek-v4-flash": "solve_timeout",
+    "kimi-k2.7-code": "solve_timeout"
+  },
+  "decision": "inconclusive_timeout_dominated",
+  "reason": "Even the small transaction core induces long reasoning under the formal 70s budget; no semantic result available."
+}

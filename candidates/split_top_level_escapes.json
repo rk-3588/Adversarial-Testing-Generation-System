@@ -1,0 +1,106 @@
+{
+  "id": "split_top_level_escapes",
+  "title": "顶层逗号切分与转义解析",
+  "statement": "实现函数 split_top_level_escapes(text: str) -> list[str]。给定一个由字段组成的字符串，字段之间用逗号分隔，但只有“顶层逗号”才是分隔符。解析规则如下：从左到右扫描 text；方括号可以嵌套，未被转义的 '[' 使嵌套深度加 1，未被转义的 ']' 在当前深度大于 0 时使深度减 1，二者都作为普通字符保留到当前字段内容中；当嵌套深度为 0 且当前字符是未被转义的逗号 ',' 时，它分隔字段，逗号本身不进入任何字段；嵌套深度大于 0 时的逗号只是普通字符。反斜杠是转义符且优先级最高：遇到反斜杠时，如果后面还有一个字符，则反斜杠不进入结果，后一个字符按字面量加入当前字段，且这个被转义的字符不参与逗号分隔或方括号深度变化；如果反斜杠是最后一个字符，则它按字面量反斜杠加入当前字段。空字段必须保留，包括开头、结尾或连续顶层逗号产生的空字段；特别地，text 为空字符串时表示一个空字段，必须返回 ['']。输入可能包含任意可打印 ASCII 字符；方括号不要求整体平衡，多余的顶层 ']' 按普通字符处理；扫描结束时如果仍在括号内，也直接返回已收集内容，不报错。返回字段列表，顺序必须与输入中出现的字段顺序完全一致。",
+  "input_desc": "text 表示待解析的编码字符串，长度为 0 到 200，只包含可打印 ASCII 字符。",
+  "output_desc": "返回解析后的字段列表；分隔逗号和作为转义符使用的反斜杠不出现在输出中，其他字符按规则保留。",
+  "signature": "def split_top_level_escapes(text: str) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "escape_precedence",
+    "nested_state_tracking",
+    "empty_field_preservation",
+    "trailing_escape_handling"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "leading_trailing_separator",
+    "escaped_separator",
+    "escaped_bracket",
+    "nested_commas",
+    "unbalanced_bracket",
+    "consecutive_separator"
+  ],
+  "reference_solution": "def split_top_level_escapes(text: str) -> list[str]:\n    fields = []\n    cur = []\n    depth = 0\n    i = 0\n    slash = chr(92)\n    while i < len(text):\n        ch = text[i]\n        if ch == slash:\n            if i + 1 < len(text):\n                cur.append(text[i + 1])\n                i += 2\n            else:\n                cur.append(slash)\n                i += 1\n            continue\n        if ch == '[':\n            depth += 1\n            cur.append(ch)\n        elif ch == ']':\n            if depth > 0:\n                depth -= 1\n            cur.append(ch)\n        elif ch == ',' and depth == 0:\n            fields.append(''.join(cur))\n            cur = []\n        else:\n            cur.append(ch)\n        i += 1\n    fields.append(''.join(cur))\n    return fields\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "text": "a,b,[c,d],e"
+      },
+      "expected": [
+        "a",
+        "b",
+        "[c,d]",
+        "e"
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "text": "a\\,b,[x\\],y],z\\\\"
+      },
+      "expected": [
+        "a,b",
+        "[x],y]",
+        "z\\"
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "text": ""
+      },
+      "expected": [
+        ""
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "text": ",a,,[b,c],"
+      },
+      "expected": [
+        "",
+        "a",
+        "",
+        "[b,c]",
+        ""
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "text": "[a,[b,c],d],e\\,f,g"
+      },
+      "expected": [
+        "[a,[b,c],d]",
+        "e,f",
+        "g"
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "text": "\\[not group\\],x,[y\\,z],]tail"
+      },
+      "expected": [
+        "[not group]",
+        "x",
+        "[y,z]",
+        "]tail"
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "text": "[open,a,b\\,c"
+      },
+      "expected": [
+        "[open,a,b,c"
+      ]
+    }
+  ]
+}

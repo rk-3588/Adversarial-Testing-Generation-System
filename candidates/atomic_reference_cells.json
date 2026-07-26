@@ -1,0 +1,23 @@
+{
+  "id": "atomic_reference_cells",
+  "title": "原子引用单元操作",
+  "statement": "维护以字符串命名的单元。存在的单元要么为值态（保存整数），要么为引用态（直接引用一个名称）；不存在的单元解析为 'NULL'。operations 按顺序执行。操作格式为字符串列表：['SET', name, value] 将 name 覆盖为值态；['LINK', name, target] 尝试将 name 覆盖为引用态 target；['SWAP', left, right] 尝试交换 left、right 的完整状态；['CLEAR', name] 删除 name；['GET', name] 查询解析值；['REFS', name] 查询当前直接引用 name 的单元数。\n\n引用是动态的：引用态 A 指向 B 时，A 的查询结果始终跟随 B 当前的解析结果。target 不存在也允许 LINK，引用态 name 本身仍然存在。SET、LINK 会覆盖 name 旧状态；CLEAR 不修改其它单元的引用。\n\n系统不得存在引用环。对 LINK：先假设覆盖完成，若会形成环则本次操作失败，所有单元保持操作前状态。对 SWAP：仅当两个单元都存在时才尝试交换完整状态（值或目标名称均随状态交换）；先假设交换完成，若会形成环则本次操作失败，两个单元都保持操作前状态。left 等于 right 的 SWAP 可视为不变。\n\nGET 沿引用解析：遇到值态返回该整数的十进制字符串，遇到不存在的单元返回 'NULL'。REFS 只计算当前处于引用态且目标名称恰为 name 的单元，不计算间接引用。返回全部 GET、REFS 结果，顺序与查询出现顺序一致。",
+  "input_desc": "operations: list[list[str]]，长度不超过 200；名称非空且不含空白字符；value 为十进制整数。",
+  "output_desc": "list[str]，按顺序给出 GET 或 REFS 的结果。",
+  "signature": "def run_atomic_cells(operations: list[list[str]]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["atomic_cycle_rejection", "swap_complete_state", "swap_rollback", "dynamic_dangling_reference", "direct_reference_count"],
+  "coverage_requirements": ["link_cycle_rejection", "swap_cycle_rejection", "value_link_swap", "dangling_link", "overwrite", "clear", "direct_refs"],
+  "reference_solution": "def run_atomic_cells(operations: list[list[str]]) -> list[str]:\n    cells = {}\n\n    def cyclic():\n        for start in cells:\n            seen = set()\n            name = start\n            while True:\n                state = cells.get(name)\n                if state is None or state[0] == 'value':\n                    break\n                if name in seen:\n                    return True\n                seen.add(name)\n                name = state[1]\n        return False\n\n    def resolve(name):\n        while True:\n            state = cells.get(name)\n            if state is None:\n                return 'NULL'\n            if state[0] == 'value':\n                return str(state[1])\n            name = state[1]\n\n    result = []\n    for op in operations:\n        kind = op[0]\n        if kind == 'SET':\n            cells[op[1]] = ('value', int(op[2]))\n        elif kind == 'CLEAR':\n            cells.pop(op[1], None)\n        elif kind == 'LINK':\n            name, target = op[1], op[2]\n            old = cells.get(name)\n            cells[name] = ('link', target)\n            if cyclic():\n                if old is None:\n                    del cells[name]\n                else:\n                    cells[name] = old\n        elif kind == 'SWAP':\n            left, right = op[1], op[2]\n            if left in cells and right in cells and left != right:\n                cells[left], cells[right] = cells[right], cells[left]\n                if cyclic():\n                    cells[left], cells[right] = cells[right], cells[left]\n        elif kind == 'GET':\n            result.append(resolve(op[1]))\n        else:\n            name = op[1]\n            result.append(str(sum(1 for state in cells.values() if state[0] == 'link' and state[1] == name)))\n    return result",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"operations":[["SET","A","10"],["LINK","B","A"],["GET","B"],["SET","A","20"],["GET","B"]]},"expected":["10","20"]},
+    {"id":"p-1","kwargs":{"operations":[["SET","A","10"],["LINK","B","C"],["SWAP","A","B"],["GET","A"],["GET","B"]]},"expected":["NULL","10"]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"operations":[["SET","A","1"],["LINK","B","A"],["LINK","A","B"],["GET","A"],["GET","B"],["REFS","A"]]},"expected":["1","1","1"]},
+    {"id":"a-1","kwargs":{"operations":[["SET","B","1"],["LINK","A","B"],["LINK","C","A"],["SWAP","B","C"],["GET","B"],["GET","C"],["REFS","A"]]},"expected":["1","1","1"]},
+    {"id":"a-2","kwargs":{"operations":[["SET","X","3"],["SET","Y","7"],["LINK","A","X"],["LINK","B","Y"],["SWAP","A","B"],["SET","X","4"],["SET","Y","8"],["GET","A"],["GET","B"]]},"expected":["8","4"]},
+    {"id":"a-3","kwargs":{"operations":[["LINK","A","M"],["LINK","B","M"],["REFS","M"],["CLEAR","M"],["GET","A"],["SET","M","9"],["GET","B"],["REFS","M"]]},"expected":["2","NULL","9","2"]},
+    {"id":"a-4","kwargs":{"operations":[["SET","T","5"],["LINK","A","T"],["LINK","B","T"],["SET","A","6"],["REFS","T"],["SWAP","A","B"],["SET","T","8"],["GET","A"],["GET","B"],["REFS","T"]]},"expected":["1","8","6","1"]}
+  ]
+}

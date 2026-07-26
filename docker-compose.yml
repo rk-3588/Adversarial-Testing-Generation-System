@@ -1,0 +1,17 @@
+services:
+  lab-console:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LAB_USERNAME: ${LAB_USERNAME:?set LAB_USERNAME}
+      LAB_PASSWORD: ${LAB_PASSWORD:?set LAB_PASSWORD}
+    volumes:
+      - ./runs:/app/runs
+      - ./candidates:/app/candidates
+      - ./rejects:/app/rejects
+      - ./problems:/app/problems
+      - ./ideas:/app/ideas
+      - ./.env.generator:/app/.env.generator:ro
+      - ./.env.solvers:/app/.env.solvers:ro

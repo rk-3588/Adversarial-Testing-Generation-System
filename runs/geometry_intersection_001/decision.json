@@ -1,0 +1,7 @@
+{
+  "candidate": "exact_segment_intersection",
+  "reference_valid": "7/7",
+  "deepseek": "platform_api_error_after_60_seconds",
+  "platform_run_id": "run_7e9ae553c67c",
+  "decision": "reject_timeout_dominated"
+}

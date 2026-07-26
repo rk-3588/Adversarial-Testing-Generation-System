@@ -1,0 +1,23 @@
+{
+  "id": "earliest_window_maxima",
+  "title": "滑动窗口最大值的最早归属",
+  "statement": "实现函数 earliest_window_maxima(nums, k)。nums 为整数列表。若 nums 为空，则 k 一定为 0并返回空列表；否则 1 <= k <= len(nums)。对每个长度为 k 的连续窗口，从左到右返回 [最大值, 原列表下标]。若窗口内最大值出现多次，必须选择该窗口中最早出现者，也就是原下标最小者。下标始终是 nums 中的原下标，不是窗口内偏移。结果包含 len(nums)-k+1 项，不得修改 nums。",
+  "input_desc": "nums: 整数列表；k: 窗口长度，空列表时为 0。",
+  "output_desc": "返回每个窗口的 [最大值, 最早原下标]。",
+  "signature": "def earliest_window_maxima(nums: list[int], k: int) -> list[list[int]]:",
+  "forbidden": [],
+  "target_weaknesses": ["monotonic_deque_equal_values", "original_index_provenance", "expired_index_removal", "window_boundary"],
+  "coverage_requirements": ["empty_input", "unit_window", "repeated_maximum", "outgoing_tie", "all_equal", "negative_values"],
+  "reference_solution": "def earliest_window_maxima(nums: list[int], k: int) -> list[list[int]]:\n    from collections import deque\n    if not nums:\n        return []\n    dq = deque()\n    out = []\n    for i, value in enumerate(nums):\n        while dq and dq[0] <= i - k:\n            dq.popleft()\n        while dq and nums[dq[-1]] < value:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            out.append([nums[dq[0]], dq[0]])\n    return out",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"nums":[1,3,-1,-3,5,3,6,7],"k":3},"expected":[[3,1],[3,1],[5,4],[5,4],[6,6],[7,7]]},
+    {"id":"p-1","kwargs":{"nums":[4,-2,9],"k":1},"expected":[[4,0],[-2,1],[9,2]]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"nums":[],"k":0},"expected":[]},
+    {"id":"a-1","kwargs":{"nums":[5,5,1],"k":2},"expected":[[5,0],[5,1]]},
+    {"id":"a-2","kwargs":{"nums":[4,4,4,4],"k":3},"expected":[[4,0],[4,1]]},
+    {"id":"a-3","kwargs":{"nums":[-2,-1,-1,-3,-1],"k":4},"expected":[[-1,1],[-1,1]]},
+    {"id":"a-4","kwargs":{"nums":[7,2,7,7,1,7,0],"k":4},"expected":[[7,0],[7,2],[7,2],[7,3]]}
+  ]
+}

@@ -1,9 +1,0 @@
-{
-  "run_id": "smoke_empty",
-  "created_at": "20260708_195045",
-  "ideas": "F:\\.program\\llm-problem-lab\\ideas\\seed_ideas.jsonl",
-  "base_url": "https://api.deepseek.com",
-  "model": "deepseek-v4-flash",
-  "cycles": 0,
-  "attempts": 3
-}

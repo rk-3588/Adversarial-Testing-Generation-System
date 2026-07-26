@@ -1,0 +1,23 @@
+{
+  "id": "streaming_nested_field_batches",
+  "title": "跨块嵌套字段流解析",
+  "statement": "实现函数 parse_nested_chunks(chunks)。chunks 按顺序组成字符流，解析器必须逐块处理，并维护当前字段、方括号深度 depth 和 pending_escape 状态。\n\n反斜杠 '\\' 是转义符，优先级最高。pending_escape 为假时遇到反斜杠，只把 pending_escape 设为真；pending_escape 为真时，下一个字符无论是什么都按普通字符原样加入当前字段，不参与分隔或括号深度变化，然后清除 pending_escape。pending_escape 必须跨块保留。\n\n未转义的 '[' 和 ']' 都原样加入当前字段；'[' 令 depth 加 1；']' 仅在 depth 大于 0 时令 depth 减 1，depth 为 0 时的多余 ']' 不改变深度。未转义的 ';' 只有在 depth 为 0 时才完成当前字段，并把它加入发生该分号的当前块的完成列表；depth 大于 0 时，分号按普通字符加入字段。字段完成后当前字段清空。空字段必须保留。空块不能清除任何状态。\n\n所有块处理后执行 finish：若 pending_escape 为真，向字段加入一个字面量反斜杠；无论 depth 是否为 0，都直接把当前字段作为唯一最终字段，不报错。返回 {\"emitted\": emitted, \"final\": [tail]}，emitted 与 chunks 等长。chunks 为空时返回 {\"emitted\": [], \"final\": [\"\"]}。",
+  "input_desc": "chunks: 可打印 ASCII 字符串块列表。",
+  "output_desc": "返回每块由顶层分号完成的字段，以及流结束时结算的最终字段。",
+  "signature": "def parse_nested_chunks(chunks: list[str]) -> dict:",
+  "forbidden": [],
+  "target_weaknesses": ["nested_depth_across_chunks", "escape_state_across_chunks", "escaped_bracket_no_depth_change", "emission_chunk_attribution", "unfinished_depth_finish"],
+  "coverage_requirements": ["basic_nested", "cross_chunk_depth", "cross_chunk_escape", "escaped_bracket", "unmatched_bracket", "empty_field", "trailing_escape"],
+  "reference_solution": "def parse_nested_chunks(chunks: list[str]) -> dict:\n    emitted = []\n    current = []\n    depth = 0\n    pending_escape = False\n    slash = chr(92)\n    for chunk in chunks:\n        completed = []\n        for ch in chunk:\n            if pending_escape:\n                current.append(ch)\n                pending_escape = False\n            elif ch == slash:\n                pending_escape = True\n            elif ch == '[':\n                depth += 1\n                current.append(ch)\n            elif ch == ']':\n                if depth > 0:\n                    depth -= 1\n                current.append(ch)\n            elif ch == ';' and depth == 0:\n                completed.append(''.join(current))\n                current = []\n            else:\n                current.append(ch)\n        emitted.append(completed)\n    if pending_escape:\n        current.append(slash)\n    return {'emitted': emitted, 'final': [''.join(current)]}",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"chunks":["a;[b;c]",";d"]},"expected":{"emitted":[["a"],["[b;c]"]],"final":["d"]}},
+    {"id":"p-1","kwargs":{"chunks":["a\\;b;[x\\];y];z"]},"expected":{"emitted":[["a;b","[x];y]"]],"final":["z"]}}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"chunks":[]},"expected":{"emitted":[],"final":[""]}},
+    {"id":"a-1","kwargs":{"chunks":["a;[b",";c];d"]},"expected":{"emitted":[["a"],["[b;c]"]],"final":["d"]}},
+    {"id":"a-2","kwargs":{"chunks":["[a\\","]",";b];c"]},"expected":{"emitted":[[],[],["[a];b]"]],"final":["c"]}},
+    {"id":"a-3","kwargs":{"chunks":["];",";["]},"expected":{"emitted":[["]"],[""]],"final":["["]}},
+    {"id":"a-4","kwargs":{"chunks":["x;[a",";b\\",";c]",";tail\\"]},"expected":{"emitted":[["x"],[],[],["[a;b;c]"]],"final":["tail\\"]}}
+  ]
+}

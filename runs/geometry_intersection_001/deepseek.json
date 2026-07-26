@@ -1,0 +1,23 @@
+{
+  "schema_version": "platform-compatible-eval.v1",
+  "completed": 1,
+  "total": 1,
+  "complete": true,
+  "results": [
+    {
+      "problem_id": "exact_segment_intersection",
+      "problem_path": "runs\\geometry_intersection_001\\candidate.json",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://llm-yb8p0nwzmiqp3qbp.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "request_body_keys": [
+        "messages",
+        "model",
+        "stream",
+        "temperature",
+        "top_p"
+      ],
+      "request_has_max_tokens": false,
+      "transport_error": "TimeoutError: The read operation timed out"
+    }
+  ]
+}

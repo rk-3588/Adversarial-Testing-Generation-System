@@ -1,0 +1,33 @@
+{
+  "id": "cross_domain_choice_matrix",
+  "title": "跨领域规则选择矩阵",
+  "statement": "实现 solve(indices)。题面给出 1 到 7 号固定选择题；这些题目只是规则数据，不会作为函数或变量提供给你的提交代码。indices 的每个整数都在 1..7，可重复且列表长度任意。对每个索引，返回该题所有正确选项的字母，按字母升序拼接；例如 A 与 C 正确时返回 \"AC\"。保持 indices 的顺序。\n\n1. 医学剂量：儿童体重 18 kg，处方为每 kg 20 mg，但单次最大剂量为 300 mg。选择正确项：A 原始按体重计算剂量为 360 mg；B 实际给药剂量为 360 mg；C 实际给药剂量为 300 mg；D 原始按体重计算剂量为 300 mg。\n\n2. 筛查：10,000 人中患病率为 1%。检测灵敏度为 90%，特异度为 90%。选择正确项：A 阳性人数为 1,080；B 阳性预测值为 90/1,080，即 1/12；C 阳性预测值为 90%；D 假阳性人数为 99。\n\n3. 会计舍入：每项金额先按“四舍五入，半点向远离 0”保留到分。两项金额都是 0.005 元。政策甲先逐项舍入再求和；政策乙先求和再舍入。选择正确项：A 政策甲结果为 0.02 元；B 政策乙结果为 0.01 元；C 两种政策结果相同；D 两种政策结果都是 0.00 元。\n\n4. SQL 三值逻辑：表中 x 的三行值是 1、2、3。条件为 x NOT IN (2, NULL)。比较任意值与 NULL 得 UNKNOWN，WHERE 只保留 TRUE。选择正确项：A x=1 被保留；B x=2 被保留；C x=3 被保留；D 没有行被保留。\n\n5. 温度：华氏温度 F = 1.8 * C + 32。选择正确项：A 10 C 对应 50 F；B 温度上升 10 C 对应上升 18 F；C 0 C 对应 32 F；D 温度上升 10 C 对应上升 10 F。\n\n6. 屏幕坐标：原点在左上，x 向右增加，y 向下增加。P=(4,3)，Q=(4,1)，R=(1,3)。选择正确项：A Q 在 P 上方；B R 在 P 左方；C Q 在 P 右方；D R 在 P 下方。\n\n7. 半开时间段：一天从 00:00 开始计分钟。时间段 [23:00, 01:00) 跨过午夜，包含当且仅当分钟数大于等于 1380 或小于 60。选择正确项：A 23:00 被包含；B 00:59 被包含；C 01:00 被包含；D 22:59 被包含。",
+  "input_desc": "indices：list[int]，每个元素为 1..7。",
+  "output_desc": "list[str]，每项为相应题目的正确选项字母，按字母升序拼接。",
+  "signature": "def solve(indices: list[int]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["cross_domain_rule_application", "multi_select_composition", "stable_lookup_order"],
+  "coverage_requirements": ["all_questions", "multi_select", "repeated_indices", "order_preservation"],
+  "reference_solution": "def solve(indices: list[int]) -> list[str]:\n    answers = {1: 'AC', 2: 'AB', 3: 'AB', 4: 'D', 5: 'ABC', 6: 'AB', 7: 'AB'}\n    return [answers[index] for index in indices]\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"indices": [1, 2]}, "expected": ["AC", "AB"]},
+    {"id": "p-1", "kwargs": {"indices": [3]}, "expected": ["AB"]}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"indices": [4, 5]}, "expected": ["D", "ABC"]},
+    {"id": "a-1", "kwargs": {"indices": [6, 7]}, "expected": ["AB", "AB"]},
+    {"id": "a-2", "kwargs": {"indices": [7, 1, 4]}, "expected": ["AB", "AC", "D"]},
+    {"id": "a-3", "kwargs": {"indices": [2, 5, 6, 3]}, "expected": ["AB", "ABC", "AB", "AB"]},
+    {"id": "a-4", "kwargs": {"indices": [1, 1, 7, 4, 2]}, "expected": ["AC", "AC", "AB", "D", "AB"]}
+  ],
+  "coverage_notes": ["全部计算所需数据及规则均在题面中给出；多选答案按字母排序，避免输出顺序歧义。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "attack", "weaknesses": ["cross_domain_rule_application"]},
+    "a-1": {"role": "attack", "weaknesses": ["cross_domain_rule_application"]},
+    "a-2": {"role": "control", "weaknesses": ["stable_lookup_order"]},
+    "a-3": {"role": "attack", "weaknesses": ["multi_select_composition"]},
+    "a-4": {"role": "control", "weaknesses": ["repeated_indices", "stable_lookup_order"]}
+  }
+}

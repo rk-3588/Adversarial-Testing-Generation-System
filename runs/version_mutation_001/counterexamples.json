@@ -1,8 +1,0 @@
-{
-  "problem_id": "priority_label_nonstandard_compare",
-  "solver_model": "deepseek-v4-flash",
-  "generated_count": 24,
-  "reference_errors": [],
-  "divergences": [],
-  "raw_generator_output": "{\"tests\":[{\"kwargs\":{\"left\":\"000000000000\",\"right\":\"0\"}},{\"kwargs\":{\"left\":\"9.999999999999\",\"right\":\"9.1000000000000\"}},{\"kwargs\":{\"left\":\"1.02\",\"right\":\"1.2\"}},{\"kwargs\":{\"left\":\"1.2\",\"right\":\"1.02\"}},{\"kwargs\":{\"left\":\"1.0.0.0.0\",\"right\":\"1.0.0.0.0.0\"}},{\"kwargs\":{\"left\":\"1.0.0.0.00\",\"right\":\"1.0.0.0.0\"}},{\"kwargs\":{\"left\":\"1.2-001\",\"right\":\"1.02-999999999999\"}},{\"kwargs\":{\"left\":\"1.02-alpha\",\"right\":\"1.2\"}},{\"kwargs\":{\"left\":\"1.2\",\"right\":\"1.2-0\"}},{\"kwargs\":{\"left\":\"1.2-0\",\"right\":\"1.2-A\"}},{\"kwargs\":{\"left\":\"1.2-A\",\"right\":\"1.2-0\"}},{\"kwargs\":{\"left\":\"1.2-000000000000\",\"right\":\"1.2-0\"}},{\"kwargs\":{\"left\":\"1.2-000000000001\",\"right\":\"1.2-1\"}},{\"kwargs\":{\"left\":\"1.2-999999999999\",\"right\":\"1.2-A\"}},{\"kwargs\":{\"left\":\"1.2-a\",\"right\":\"1.2-B\"}},{\"kwargs\":{\"left\":\"1.2-Z\",\"right\":\"1.2-a\"}},{\"kwargs\":{\"left\":\"1.2-aa\",\"right\":\"1.2-b\"}},{\"kwargs\":{\"left\":\"1.2-a0\",\"right\":\"1.2-aA\"}},{\"kwargs\":{\"left\":\"1.2-a.1\",\"right\":\"1.2-a\"}},{\"kwargs\":{\"left\":\"1.2-a\",\"right\":\"1.2-a.0\"}},{\"kwargs\":{\"left\":\"1.2-a.01.B\",\"right\":\"1.2-a.1.A\"}},{\"kwargs\":{\"left\":\"1.2-a.1.2.3.4\",\"right\":\"1.2-a.1.2.3\"}},{\"kwargs\":{\"left\":\"1.2-ABCdef123456\",\"right\":\"1.2-ABCdef12345Z\"}},{\"kwargs\":{\"left\":\"123456789012.000000000001.2.03.4.000005-alpha.000000000000.Z9\",\"right\":\"123456789012.1.2.3.4.5-alpha.0.ZZ\"}}]}"
-}

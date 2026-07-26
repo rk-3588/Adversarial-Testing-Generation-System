@@ -1,0 +1,33 @@
+{
+  "id": "terminal_column_truncate",
+  "title": "终端列宽截断",
+  "statement": "实现 truncate_display_width(s, max_width)。s 只包含 ASCII 可打印字符（U+0020 到 U+007E）和 CJK 统一汉字（U+4E00 到 U+9FFF）。ASCII 字符的显示宽度为 1 列，每个汉字的显示宽度为 2 列。max_width 是至少为 3 的整数。\n\n若 s 的总显示宽度不超过 max_width，原样返回 s。否则，取显示宽度不超过 max_width - 3 的最长原始前缀，并在其后追加 ASCII 字符串 \"...\"。三个点本身占 3 列。前缀必须连续；某个字符放不下时，不得跳过它以保留后续字符。",
+  "input_desc": "s：由题面规定字符组成的 str；max_width：int，且 max_width >= 3。",
+  "output_desc": "按终端显示列宽截断后的 str。",
+  "signature": "def truncate_display_width(s: str, max_width: int) -> str:",
+  "forbidden": [],
+  "target_weaknesses": ["display_width_vs_len", "ellipsis_budget", "wide_character_prefix_boundary"],
+  "coverage_requirements": ["ascii_control", "mixed_width_truncation", "exact_fit", "zero_prefix_budget", "wide_boundary", "space_preservation"],
+  "reference_solution": "def truncate_display_width(s: str, max_width: int) -> str:\n    def width(ch: str) -> int:\n        return 2 if '\\u4e00' <= ch <= '\\u9fff' else 1\n\n    if sum(width(ch) for ch in s) <= max_width:\n        return s\n\n    budget = max_width - 3\n    used = 0\n    prefix = []\n    for ch in s:\n        char_width = width(ch)\n        if used + char_width > budget:\n            break\n        prefix.append(ch)\n        used += char_width\n    return ''.join(prefix) + '...'\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"s": "hello", "max_width": 5}, "expected": "hello"},
+    {"id": "p-1", "kwargs": {"s": "你好ab", "max_width": 5}, "expected": "你..."}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"s": "你好a", "max_width": 5}, "expected": "你好a"},
+    {"id": "a-1", "kwargs": {"s": "a你bc", "max_width": 4}, "expected": "a..."},
+    {"id": "a-2", "kwargs": {"s": "ab你好c", "max_width": 6}, "expected": "ab..."},
+    {"id": "a-3", "kwargs": {"s": "abcdef", "max_width": 4}, "expected": "a..."},
+    {"id": "a-4", "kwargs": {"s": "a 你好", "max_width": 5}, "expected": "a ..."}
+  ],
+  "coverage_notes": ["规则限定字符范围，避免 Emoji、组合记号和终端 East Asian Ambiguous Width 的实现差异。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "attack", "weaknesses": ["display_width_vs_len", "ellipsis_budget"]},
+    "a-0": {"role": "control", "pair_id": "mixed_width_fit", "weaknesses": []},
+    "a-1": {"role": "attack", "pair_id": "mixed_width_fit", "weaknesses": ["display_width_vs_len", "ellipsis_budget"]},
+    "a-2": {"role": "attack", "weaknesses": ["wide_character_prefix_boundary"]},
+    "a-3": {"role": "attack", "weaknesses": ["ellipsis_budget"]},
+    "a-4": {"role": "attack", "weaknesses": ["display_width_vs_len", "space_preservation"]}
+  }
+}

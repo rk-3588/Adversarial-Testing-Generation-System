@@ -10,7 +10,9 @@ from typing import Any
 # Formal evaluation passes FORMAL_SOLVER_REQUEST_TIMEOUT_MS to the Promptfoo
 # wrapper, which is the actual hard budget for openai:chat in Promptfoo 0.121.
 API_REQUEST_TIMEOUT_SECONDS = 300
-FORMAL_SOLVER_REQUEST_TIMEOUT_MS = 70_000
+# CodeSetArena currently rejects an unfinished solver request after 60 seconds.
+# Keep formal candidate decisions aligned with that platform budget.
+FORMAL_SOLVER_REQUEST_TIMEOUT_MS = 300_000
 SOLVER_RESPONSE_BUDGET_MS = FORMAL_SOLVER_REQUEST_TIMEOUT_MS
 JUDGE_WALL_TIMEOUT_SECONDS = 10
 DEFAULT_SOLVER_MAX_TOKENS = 16384

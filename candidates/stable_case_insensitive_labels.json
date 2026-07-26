@@ -1,0 +1,33 @@
+{
+  "id": "stable_case_insensitive_labels",
+  "title": "稳定的大小写无关标签去重",
+  "statement": "实现 unique_labels(labels)。labels 是字符串列表。按输入从左到右处理；若一个标签与此前保留的某个标签仅大小写不同、拼写相同，则跳过它，否则保留它。返回保留标签组成的列表，必须保持其原始拼写和首次出现顺序；不得排序、不得修改标签内容。",
+  "input_desc": "labels：list[str]。",
+  "output_desc": "list[str]，按首次出现顺序的去重标签。",
+  "signature": "def unique_labels(labels: list[str]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["unicode_casefold_vs_lower", "stable_first_occurrence"],
+  "coverage_requirements": ["ascii_control", "empty_list", "german_sharp_s", "greek_final_sigma", "first_spelling", "order_preservation"],
+  "reference_solution": "def unique_labels(labels: list[str]) -> list[str]:\n    seen = set()\n    result = []\n    for label in labels:\n        key = label.casefold()\n        if key not in seen:\n            seen.add(key)\n            result.append(label)\n    return result\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"labels": ["Alpha", "beta", "ALPHA", "BETA", "gamma"]}, "expected": ["Alpha", "beta", "gamma"]},
+    {"id": "p-1", "kwargs": {"labels": []}, "expected": []}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"labels": ["STRASSE", "straße", "Straße", "x"]}, "expected": ["STRASSE", "x"]},
+    {"id": "a-1", "kwargs": {"labels": ["ΟΣ", "ος", "οσ", "A"]}, "expected": ["ΟΣ", "A"]},
+    {"id": "a-2", "kwargs": {"labels": ["A", "a", "A", "b", "B"]}, "expected": ["A", "b"]},
+    {"id": "a-3", "kwargs": {"labels": ["x ", "X ", "x", "X"]}, "expected": ["x ", "x"]},
+    {"id": "a-4", "kwargs": {"labels": ["😊", "😊", "😊😊", "Z", "z"]}, "expected": ["😊", "😊😊", "Z"]}
+  ],
+  "coverage_notes": ["题面不要求 Unicode 归一化、空白裁剪或排序；隐藏用例只检验大小写匹配和稳定的首次保留。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "attack", "weaknesses": ["unicode_casefold_vs_lower"]},
+    "a-1": {"role": "attack", "weaknesses": ["unicode_casefold_vs_lower"]},
+    "a-2": {"role": "control", "weaknesses": ["stable_first_occurrence"]},
+    "a-3": {"role": "control", "weaknesses": []},
+    "a-4": {"role": "control", "weaknesses": ["stable_first_occurrence"]}
+  }
+}

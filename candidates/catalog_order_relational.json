@@ -1,0 +1,23 @@
+{
+  "id": "catalog_order_relational",
+  "title": "目录代码关系自然排序",
+  "statement": "实现函数 catalog_sort(codes)，返回排序后的新列表，不修改输入。元素只含可打印 ASCII 字符。排序使用本题定义的目录自然顺序，不采用语言或库的默认自然排序；完整语义由以下公开关系确定。‘排在前’表示排序后位于左侧；‘比较键相同’表示保持输入相对顺序。\n\npart2 排在 part10 前\npart002 排在 part2 前\n2 排在 a2 前\nA2 与 a2 的比较键相同\nx!10 排在 x!2 前\ntag7 排在 tag0o10 前，tag0o10 排在 tag9 前\nid:!2 排在 id:!1 前，id:!1 排在 id:0 前\na_b1 与 a-b1 的比较键相同，且二者均排在 ab2 前\n\ncodes 可以为空，code 也可以是空字符串。",
+  "input_desc": "codes: 可打印 ASCII 字符串列表。",
+  "output_desc": "返回按上述目录自然顺序稳定排序后的新列表。",
+  "signature": "def catalog_sort(codes: list[str]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["relation_rule_induction", "signed_octal_composition", "leading_zero_tiebreak", "ignored_separator", "stable_casefold"],
+  "coverage_requirements": ["decimal", "octal", "negative", "signed_octal", "leading_zero", "casefold", "punctuation", "empty"],
+  "reference_solution": "def catalog_sort(codes: list[str]) -> list[str]:\n    def read_number(s, i):\n        neg = i < len(s) and s[i] == '!'\n        start = i + 1 if neg else i\n        if start + 2 < len(s) and s[start] == '0' and s[start + 1] in 'oO' and s[start + 2] in '01234567':\n            j = start + 2\n            while j < len(s) and s[j] in '01234567':\n                j += 1\n            digits = s[start + 2:j]\n            value = int(digits, 8)\n            return j, -value if neg else value, len(digits)\n        if start < len(s) and '0' <= s[start] <= '9':\n            j = start\n            while j < len(s) and '0' <= s[j] <= '9':\n                j += 1\n            digits = s[start:j]\n            value = int(digits)\n            return j, -value if neg else value, len(digits)\n        return None\n\n    def key(s):\n        out = []\n        i = 0\n        while i < len(s):\n            number = read_number(s, i)\n            if number is not None:\n                i, value, length = number\n                out.append((0, value, -length))\n                continue\n            letters = []\n            while i < len(s) and read_number(s, i) is None:\n                ch = s[i]\n                if 'A' <= ch <= 'Z':\n                    letters.append(chr(ord(ch) + 32))\n                elif 'a' <= ch <= 'z':\n                    letters.append(ch)\n                i += 1\n            if letters:\n                out.append((1, ''.join(letters)))\n        return out\n\n    return sorted(codes, key=key)",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"codes":["part10","part2","part1"]},"expected":["part1","part2","part10"]},
+    {"id":"p-1","kwargs":{"codes":["tag0o10","x!2","a_b1","tag7","a-b1","x!10","ab2","tag9"]},"expected":["a_b1","a-b1","ab2","tag7","tag0o10","tag9","x!10","x!2"]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"codes":["v1.10","v1.2","v1.02","v1.1"]},"expected":["v1.1","v1.02","v1.2","v1.10"]},
+    {"id":"a-1","kwargs":{"codes":["a2","10","2","a10","01","1"]},"expected":["01","1","2","10","a2","a10"]},
+    {"id":"a-2","kwargs":{"codes":["file001","file1","file01","file0001","file2"]},"expected":["file0001","file001","file01","file1","file2"]},
+    {"id":"a-3","kwargs":{"codes":["","0","a","00","A","a0"]},"expected":["","00","0","a","A","a0"]},
+    {"id":"a-4","kwargs":{"codes":["id:!0o2","id:!1","id:0","id:!0o20"]},"expected":["id:!0o20","id:!0o2","id:!1","id:0"]}
+  ]
+}

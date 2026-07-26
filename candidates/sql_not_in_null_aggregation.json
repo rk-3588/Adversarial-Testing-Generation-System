@@ -1,0 +1,103 @@
+{
+  "id": "sql_not_in_null_aggregation",
+  "title": "SQL NOT IN 的 NULL 聚合语义",
+  "statement": "实现函数 sql_not_in_summary(orders, blocked)。orders 中每一项为 [dept, amount]，dept 是非空 ASCII 字符串，amount 是整数或 None；blocked 中每一项也是整数或 None。函数模拟以下 SQL 查询，并返回查询结果：SELECT dept, COUNT(*), COUNT(amount), SUM(amount) FROM orders WHERE amount NOT IN (blocked 中的所有值) GROUP BY dept ORDER BY dept。\n\n必须严格使用 SQL 三值逻辑 TRUE、FALSE、UNKNOWN：任意值与 None 比较的结果都是 UNKNOWN，包括 None 与 None；否则相等为 TRUE，不等为 FALSE。x IN blocked 等价于所有 x = blocked[i] 的 OR：只要有 TRUE 就是 TRUE；没有 TRUE 但至少有 UNKNOWN 就是 UNKNOWN；否则为 FALSE。特别规定 blocked 为空时，x IN blocked 为 FALSE。NOT 将 TRUE/FALSE 互换，UNKNOWN 仍为 UNKNOWN。WHERE 只保留条件为 TRUE 的行，FALSE 和 UNKNOWN 都丢弃。\n\n分组只包含至少有一行通过 WHERE 的 dept。COUNT(*) 统计组内全部行；COUNT(amount) 只统计 amount 不是 None 的行；SUM(amount) 忽略 None，若组内 amount 全为 None 则结果为 None。结果按 dept 的 ASCII 字典序升序排列，每组输出 [dept, count_all, count_amount, sum_amount]。不得调用数据库或 SQL 引擎。",
+  "input_desc": "orders：list[list[object]]，每项为 [dept, amount]；blocked：list[object]，元素为 int 或 None。",
+  "output_desc": "list[list[object]]，按 dept 排序的聚合结果。",
+  "signature": "def sql_not_in_summary(orders: list[list[object]], blocked: list[object]) -> list[list[object]]:",
+  "forbidden": [
+    "sqlite",
+    "duckdb",
+    "sqlalchemy"
+  ],
+  "target_weaknesses": [
+    "sql_three_valued_logic",
+    "not_in_null_semantics",
+    "sql_null_aggregation"
+  ],
+  "coverage_requirements": [
+    "ordinary_not_in",
+    "null_in_blocked",
+    "empty_blocked",
+    "null_amount",
+    "count_star_vs_count_column",
+    "sum_all_null",
+    "empty_result",
+    "group_order"
+  ],
+  "reference_solution": "def sql_not_in_summary(orders: list[list[object]], blocked: list[object]) -> list[list[object]]:\n    def sql_equal(left, right):\n        if left is None or right is None:\n            return None\n        return left == right\n\n    def sql_in(value):\n        saw_unknown = False\n        for item in blocked:\n            result = sql_equal(value, item)\n            if result is True:\n                return True\n            if result is None:\n                saw_unknown = True\n        return None if saw_unknown else False\n\n    groups = {}\n    for dept, amount in orders:\n        in_result = sql_in(amount)\n        not_in_result = None if in_result is None else not in_result\n        if not_in_result is not True:\n            continue\n        if dept not in groups:\n            groups[dept] = [0, 0, 0]\n        aggregate = groups[dept]\n        aggregate[0] += 1\n        if amount is not None:\n            aggregate[1] += 1\n            aggregate[2] += amount\n\n    output = []\n    for dept in sorted(groups):\n        count_all, count_amount, total = groups[dept]\n        output.append([dept, count_all, count_amount, total if count_amount else None])\n    return output\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "orders": [["A", 1], ["A", 2], ["B", 3]],
+        "blocked": [2]
+      },
+      "expected": [["A", 1, 1, 1], ["B", 1, 1, 3]]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "orders": [["A", 1], ["A", 2], ["B", 3]],
+        "blocked": [2, null]
+      },
+      "expected": []
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "orders": [["A", 0], ["B", -1], ["C", null]],
+        "blocked": [null]
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "orders": [["A", null], ["A", 5], ["B", null]],
+        "blocked": []
+      },
+      "expected": [["A", 2, 1, 5], ["B", 1, 0, null]]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "orders": [["A", null], ["A", 1], ["A", 2], ["A", 2], ["B", -1], ["B", 0]],
+        "blocked": [2]
+      },
+      "expected": [["A", 1, 1, 1], ["B", 2, 2, -1]]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "orders": [["C", null], ["C", 3], ["D", 2]],
+        "blocked": [2, 2]
+      },
+      "expected": [["C", 1, 1, 3]]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "orders": [["Z", null], ["A", 10], ["A", null], ["Z", 5], ["Z", null]],
+        "blocked": []
+      },
+      "expected": [["A", 2, 1, 10], ["Z", 3, 1, 5]]
+    }
+  ],
+  "coverage_notes": [
+    "p-0 与 p-1 只在 blocked 末尾增加 None；后者公开展示 SQL NOT IN 遇到 NULL 时未命中值变为 UNKNOWN。",
+    "a-1 和 a-4 使用空 blocked，使 None 行通过 WHERE，专门检查三种聚合对 NULL 的不同处理。",
+    "a-2 和 a-3 检查 blocked 不含 NULL 时，amount=None 仍因 UNKNOWN 被丢弃。"
+  ],
+  "test_roles": {
+    "p-0": {"role": "control", "pair_id": "public_blocked_null", "weaknesses": []},
+    "p-1": {"role": "attack", "pair_id": "public_blocked_null", "weaknesses": ["not_in_null_semantics"]},
+    "a-0": {"role": "attack", "weaknesses": ["sql_three_valued_logic", "not_in_null_semantics"]},
+    "a-1": {"role": "attack", "weaknesses": ["sql_null_aggregation", "count_star_vs_count_column"]},
+    "a-2": {"role": "control", "pair_id": "hidden_null_amount", "weaknesses": ["sql_three_valued_logic"]},
+    "a-3": {"role": "attack", "pair_id": "hidden_null_amount", "weaknesses": ["sql_three_valued_logic"]},
+    "a-4": {"role": "attack", "weaknesses": ["sql_null_aggregation", "group_order"]}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "circular_next_greater_equal",
+  "title": "环形下一大于等于距离",
+  "statement": "实现函数 next_greater_equal_distances(nums)。把 nums 视为首尾相接的环。对每个下标 i，从 i+1 开始沿下标递增方向循环查找，返回第一个值大于或等于 nums[i] 的元素与 i 之间经过的步数；最多只能查看其余 len(nums)-1 个元素，不能把 i 自己绕一圈后当作答案。若不存在则返回 -1。注意相等值符合条件，而且必须选择遇到的第一个。空列表返回空列表，单元素列表返回 [-1]。nums 长度不超过 100000，不得修改输入。",
+  "input_desc": "nums: 整数列表，按环形顺序解释。",
+  "output_desc": "返回每个位置到环形方向上第一个大于等于值的正距离，不存在为 -1。",
+  "signature": "def next_greater_equal_distances(nums: list[int]) -> list[int]:",
+  "forbidden": [],
+  "target_weaknesses": ["greater_equal_not_strict", "circular_self_exclusion", "nearest_equal", "monotonic_stack_equality", "wrap_distance"],
+  "coverage_requirements": ["empty", "single", "all_equal", "strictly_decreasing", "wraparound", "nearer_equal_before_greater"],
+  "reference_solution": "def next_greater_equal_distances(nums: list[int]) -> list[int]:\n    n = len(nums)\n    if n == 0:\n        return []\n    answer = [-1] * n\n    stack = []\n    for pos in range(2 * n - 2, -1, -1):\n        i = pos % n\n        while stack and nums[stack[-1] % n] < nums[i]:\n            stack.pop()\n        if pos < n and stack and stack[-1] != pos + n:\n            answer[i] = stack[-1] - pos\n        stack.append(pos)\n    return answer",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"nums":[1,2,1]},"expected":[1,-1,1]},
+    {"id":"p-1","kwargs":{"nums":[3,1,2]},"expected":[-1,1,1]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"nums":[]},"expected":[]},
+    {"id":"a-1","kwargs":{"nums":[8]},"expected":[-1]},
+    {"id":"a-2","kwargs":{"nums":[4,4,4,4]},"expected":[1,1,1,1]},
+    {"id":"a-3","kwargs":{"nums":[5,3,3,4,2]},"expected":[-1,1,1,2,1]},
+    {"id":"a-4","kwargs":{"nums":[2,5,1,2,2,4]},"expected":[1,-1,1,1,1,2]}
+  ]
+}

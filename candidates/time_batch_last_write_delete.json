@@ -1,0 +1,23 @@
+{
+  "id": "time_batch_last_write_delete",
+  "title": "带删除标记的时间批次摘要",
+  "statement": "给定事件列表 events，每项为 [time, key, value]。time 是整数，key 是非空字符串，value 是整数或 null。按 time 从小到大分别处理每个时间批次；同一 time 内事件必须按它们在原输入中的顺序处理。\n\n在一个时间批次中，对每个 key 只保留该 key 最后一条事件：若该最后事件的 value 为整数，输出 [key, value]；若 value 为 null，表示删除该 key，且该 key 不出现在该批次的 changes 中。不同 time 的批次互不继承状态，不能因为前一批次出现过某 key 而影响当前批次。每个批次的 changes 按 key 的 Python 字符串字典序升序排列。即使 changes 为空，该 time 也必须输出。\n\n返回按 time 升序排列的列表，每项为 {\"time\": time, \"changes\": changes}。events 为空时返回空列表。",
+  "input_desc": "events: list[list[object]]；每项恰为 [time, key, value]，value 为整数或 null。",
+  "output_desc": "list[dict[str, object]]，每项含 time 与排序后的 changes。",
+  "signature": "def summarize_time_batches_with_delete(events: list[list[object]]) -> list[dict[str, object]]:",
+  "forbidden": [],
+  "target_weaknesses": ["per_time_last_write", "delete_marker", "empty_batch_retention", "time_batch_independence", "key_sorting"],
+  "coverage_requirements": ["empty_input", "same_key_delete", "delete_then_set", "set_then_delete", "empty_changes_batch", "cross_time_independence", "key_sort"],
+  "reference_solution": "def summarize_time_batches_with_delete(events: list[list[object]]) -> list[dict[str, object]]:\n    grouped = {}\n    for time, key, value in events:\n        grouped.setdefault(time, []).append((key, value))\n\n    result = []\n    for time in sorted(grouped):\n        latest = {}\n        for key, value in grouped[time]:\n            latest[key] = value\n        changes = [[key, latest[key]] for key in sorted(latest) if latest[key] is not None]\n        result.append({'time': time, 'changes': changes})\n    return result",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"events":[[2,"b",20],[1,"a",10],[2,"a",30],[1,"a",11]]},"expected":[{"time":1,"changes":[["a",11]]},{"time":2,"changes":[["a",30],["b",20]]}]},
+    {"id":"p-1","kwargs":{"events":[[1,"a",7],[1,"a",null],[1,"b",3]]},"expected":[{"time":1,"changes":[["b",3]]}]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"events":[]},"expected":[]},
+    {"id":"a-1","kwargs":{"events":[[5,"z",1],[5,"a",2],[5,"z",null],[5,"m",3]]},"expected":[{"time":5,"changes":[["a",2],["m",3]]}]},
+    {"id":"a-2","kwargs":{"events":[[2,"a",null],[2,"a",4],[2,"b",null],[2,"b",5]]},"expected":[{"time":2,"changes":[["a",4],["b",5]]}]},
+    {"id":"a-3","kwargs":{"events":[[3,"x",1],[1,"x",null],[3,"x",null],[1,"a",2],[2,"z",null]]},"expected":[{"time":1,"changes":[["a",2]]},{"time":2,"changes":[]},{"time":3,"changes":[]}]},
+    {"id":"a-4","kwargs":{"events":[[4,"b",9],[4,"a",1],[4,"b",8],[2,"b",null],[2,"a",0],[4,"a",null],[2,"c",3]]},"expected":[{"time":2,"changes":[["a",0],["c",3]]},{"time":4,"changes":[["b",8]]}]}
+  ]
+}

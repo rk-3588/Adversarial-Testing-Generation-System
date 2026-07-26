@@ -1,0 +1,23 @@
+{
+  "id": "swap_dynamic_cell_states",
+  "title": "动态引用单元的状态交换",
+  "statement": "维护以字符串命名的单元。一个存在的单元要么处于值态并保存一个整数，要么处于引用态并动态引用另一个名称；不存在的单元解析为 NULL。operations 按顺序执行，且保证任意时刻的引用关系均不含环。每项是一个字符串列表，操作含义如下。['SET', name, value]：创建或覆盖 name，使其进入值态并保存 value。['LINK', name, target]：创建或覆盖 name，使其进入引用态并动态引用 target；target 即使不存在也不创建。['SWAP', left, right]：若 left 和 right 都存在，交换它们的完整状态；也就是说，值态的整数或引用态的目标名称随状态一起交换，不能把引用先解析成整数再交换。若任一单元不存在，忽略该操作。['GET', name]：沿引用不断解析，直到遇到值态返回其十进制字符串，或遇到不存在的单元返回 'NULL'。SET 和 LINK 覆盖 name 原先的完整状态。返回所有 GET 的结果，顺序与 GET 出现顺序一致。",
+  "input_desc": "operations: list[list[str]]。操作格式合法；value 为十进制整数；名称非空；所有操作执行后都不会形成引用环。",
+  "output_desc": "list[str]，依次给出全部 GET 操作的解析结果。",
+  "signature": "def simulate_cell_swaps(operations: list[list[str]]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["swap_complete_state", "dynamic_reference_after_swap", "dangling_reference", "overwrite_before_swap"],
+  "coverage_requirements": ["dynamic_link", "value_link_swap", "link_value_swap", "swap_two_links", "missing_swap_noop", "overwrite_link", "dangling_target"],
+  "reference_solution": "def simulate_cell_swaps(operations: list[list[str]]) -> list[str]:\n    cells = {}\n\n    def resolve(name: str):\n        while True:\n            state = cells.get(name)\n            if state is None:\n                return 'NULL'\n            if state[0] == 'value':\n                return str(state[1])\n            name = state[1]\n\n    result = []\n    for op in operations:\n        kind = op[0]\n        if kind == 'SET':\n            cells[op[1]] = ('value', int(op[2]))\n        elif kind == 'LINK':\n            cells[op[1]] = ('link', op[2])\n        elif kind == 'SWAP':\n            left, right = op[1], op[2]\n            if left in cells and right in cells:\n                cells[left], cells[right] = cells[right], cells[left]\n        else:\n            result.append(resolve(op[1]))\n    return result",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"operations":[["SET","A","10"],["LINK","B","A"],["GET","B"],["SET","A","20"],["GET","B"]]},"expected":["10","20"]},
+    {"id":"p-1","kwargs":{"operations":[["SET","A","10"],["LINK","B","C"],["SWAP","A","B"],["GET","A"],["GET","B"]]},"expected":["NULL","10"]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"operations":[["SET","X","1"],["LINK","A","X"],["SET","B","9"],["SWAP","A","B"],["SET","X","2"],["GET","A"],["GET","B"]]},"expected":["9","2"]},
+    {"id":"a-1","kwargs":{"operations":[["SET","X","3"],["SET","Y","7"],["LINK","A","X"],["LINK","B","Y"],["SWAP","A","B"],["SET","X","4"],["SET","Y","8"],["GET","A"],["GET","B"]]},"expected":["8","4"]},
+    {"id":"a-2","kwargs":{"operations":[["SET","A","5"],["SWAP","A","MISSING"],["GET","A"],["GET","MISSING"]]},"expected":["5","NULL"]},
+    {"id":"a-3","kwargs":{"operations":[["SET","A","10"],["LINK","B","C"],["SWAP","A","B"],["SET","C","11"],["GET","A"],["GET","B"]]},"expected":["11","10"]},
+    {"id":"a-4","kwargs":{"operations":[["SET","T","1"],["LINK","A","T"],["SET","A","6"],["LINK","B","T"],["SWAP","A","B"],["SET","T","2"],["GET","A"],["GET","B"]]},"expected":["2","6"]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "platform-current-revalidation.v1",
+  "platform_budget_seconds": 60,
+  "model": "deepseek-v4-flash",
+  "results": [
+    {
+      "candidate": "swap_dynamic_cell_states",
+      "platform_problem_id": "pb_1886fff50f13",
+      "reference_validation": "passed",
+      "verdict": "passed",
+      "decision": "reject_historical_swap_failure_did_not_transfer"
+    },
+    {
+      "candidate": "settle_decimal_unicode_precise",
+      "platform_problem_id": "pb_d86f764f5fbf",
+      "reference_validation": "passed",
+      "verdict": "passed",
+      "decision": "reject_historical_decimal_wrong_output_not_reproducible"
+    }
+  ]
+}

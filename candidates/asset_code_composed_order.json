@@ -1,0 +1,23 @@
+{
+  "id": "asset_code_composed_order",
+  "title": "资产代码组合语法排序",
+  "statement": "实现函数 sort_asset_codes(codes)，返回稳定排序后的新列表，不修改输入。每个 code 只包含可打印 ASCII 字符。先按以下规则从左到右扫描并生成 token 列表。\n\n数字 token 的识别优先于文本 token。数字可以带一个紧邻的前缀 '~'，它表示负号。去掉可选 '~' 后：如果当前位置是 0b 或 0B，且其后至少有一个字符 0 或 1，则识别为二进制 token，并连续读取最长的 0/1 串；否则如果当前位置是 ASCII 数字 0-9，则识别为十进制 token，并连续读取最长的数字串；否则当前位置不开始数字 token。二进制的有效数字串不包含 0b 前缀，十进制的有效数字串就是读取到的数字。数字 token 的比较键为 (0, 整数值, -有效数字串长度)，其中 '~' 使整数值取负。因而数字值较小者在前；值相同时，有效数字更多者在前；值和长度都相同则 token 相同。\n\n若当前位置不开始数字 token，则连续读取字符，直到字符串结束或下一个可以开始数字 token 的位置。在这段字符中只保留 ASCII 字母 A-Z、a-z，并统一转成小写；其他字符全部忽略。如果保留后为空，则不产生 token，否则产生比较键为 (1, 小写字母串) 的文本 token。\n\n两个 code 的 token 列表按 Python 列表的字典序逐 token 比较；数字 token 的类型 0 小于文本 token 的类型 1；一个列表是另一个列表的前缀时，较短列表在前。整个 token 列表相同的 code 必须保持输入相对顺序。空字符串允许，其 token 列表为空。",
+  "input_desc": "codes: 由可打印 ASCII 字符串组成的列表。",
+  "output_desc": "返回按上述 token 键稳定排序后的新字符串列表。",
+  "signature": "def sort_asset_codes(codes: list[str]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["composed_tokenization", "signed_binary_number", "numeric_length_tiebreak", "ignored_punctuation", "stable_equal_key"],
+  "coverage_requirements": ["decimal_natural_order", "binary_number", "negative_number", "leading_zero_tiebreak", "casefold_text", "punctuation_ignored", "multi_segment_composition"],
+  "reference_solution": "def sort_asset_codes(codes: list[str]) -> list[str]:\n    def read_number(s, i):\n        neg = i < len(s) and s[i] == '~'\n        start = i + 1 if neg else i\n        if start + 2 < len(s) and s[start] == '0' and s[start + 1] in 'bB' and s[start + 2] in '01':\n            j = start + 2\n            while j < len(s) and s[j] in '01':\n                j += 1\n            digits = s[start + 2:j]\n            value = int(digits, 2)\n            return j, -value if neg else value, len(digits)\n        if start < len(s) and '0' <= s[start] <= '9':\n            j = start\n            while j < len(s) and '0' <= s[j] <= '9':\n                j += 1\n            digits = s[start:j]\n            value = int(digits)\n            return j, -value if neg else value, len(digits)\n        return None\n\n    def key(s):\n        out = []\n        i = 0\n        while i < len(s):\n            number = read_number(s, i)\n            if number is not None:\n                i, value, length = number\n                out.append((0, value, -length))\n                continue\n            letters = []\n            while i < len(s) and read_number(s, i) is None:\n                ch = s[i]\n                if 'A' <= ch <= 'Z':\n                    letters.append(chr(ord(ch) + 32))\n                elif 'a' <= ch <= 'z':\n                    letters.append(ch)\n                i += 1\n            if letters:\n                out.append((1, ''.join(letters)))\n        return out\n\n    return sorted(codes, key=key)",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"codes":["unit10","unit2","un-it2","unit002","Unit2"]},"expected":["unit002","unit2","un-it2","Unit2","unit10"]},
+    {"id":"p-1","kwargs":{"codes":["rev~2","rev~10","rev0","rev0b10","rev0b11","rev3"]},"expected":["rev~10","rev~2","rev0","rev0b10","rev0b11","rev3"]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"codes":["v1.10","v1.2","v1.02","v1.1"]},"expected":["v1.1","v1.02","v1.2","v1.10"]},
+    {"id":"a-1","kwargs":{"codes":["a2","10","2","a10","01","1"]},"expected":["01","1","2","10","a2","a10"]},
+    {"id":"a-2","kwargs":{"codes":["file001","file1","file01","file0001","file2"]},"expected":["file0001","file001","file01","file1","file2"]},
+    {"id":"a-3","kwargs":{"codes":["","0","a","00","A","a0","___"]},"expected":["","___","00","0","a","A","a0"]},
+    {"id":"a-4","kwargs":{"codes":["pkg~0b10","pkg~1","pkg0","pkg~0b10000","pkg~16","pkg0b10","pkg2"]},"expected":["pkg~0b10000","pkg~16","pkg~0b10","pkg~1","pkg0","pkg0b10","pkg2"]}
+  ]
+}

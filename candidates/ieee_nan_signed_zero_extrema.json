@@ -1,0 +1,74 @@
+{
+  "id": "ieee_nan_signed_zero_extrema",
+  "title": "IEEE 极值中的 NaN 与有符号零",
+  "statement": "实现函数 ieee_extrema(rows)。每行是非空字符串列表，元素只可能是 NaN、Infinity、-Infinity、-0、0，或无前导零的十进制整数字符串。为每行返回 [最小值, 最大值]，仍使用上述规范字符串。规则：只要一行含 NaN，该行结果就是 [NaN, NaN]。否则按通常数值顺序比较；-0 与 0 数值相等，但求最小值时只要候选零中存在 -0 就返回 -0，求最大值时只要候选零中存在 0 就返回 0。保持各行顺序。",
+  "input_desc": "rows：list[list[str]]，每行非空，元素为题面规定的规范数值 token。",
+  "output_desc": "list[list[str]]，每行对应 [minimum, maximum]。",
+  "signature": "def ieee_extrema(rows: list[list[str]]) -> list[list[str]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "nan_propagation",
+    "signed_zero_tie_break"
+  ],
+  "coverage_requirements": [
+    "ordinary_integers",
+    "nan_any_position",
+    "infinities",
+    "mixed_signed_zero",
+    "single_negative_zero",
+    "row_order"
+  ],
+  "reference_solution": "def ieee_extrema(rows: list[list[str]]) -> list[list[str]]:\n    def value(token):\n        if token == 'Infinity':\n            return float('inf')\n        if token == '-Infinity':\n            return float('-inf')\n        if token in ('-0', '0'):\n            return 0\n        return int(token)\n\n    answer = []\n    for row in rows:\n        if 'NaN' in row:\n            answer.append(['NaN', 'NaN'])\n            continue\n        low_value = min(value(token) for token in row)\n        high_value = max(value(token) for token in row)\n        low = '-Infinity' if low_value == float('-inf') else 'Infinity' if low_value == float('inf') else str(low_value)\n        high = '-Infinity' if high_value == float('-inf') else 'Infinity' if high_value == float('inf') else str(high_value)\n        if low_value == 0:\n            low = '-0' if '-0' in row else '0'\n        if high_value == 0:\n            high = '0' if '0' in row else '-0'\n        answer.append([low, high])\n    return answer\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {"rows": [["-2", "0", "3"], ["7"]]},
+      "expected": [["-2", "3"], ["7", "7"]]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {"rows": [["-0", "0"], ["1", "NaN", "-1"]]},
+      "expected": [["-0", "0"], ["NaN", "NaN"]]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {"rows": [["NaN", "1"], ["1", "NaN"], ["NaN"]]},
+      "expected": [["NaN", "NaN"], ["NaN", "NaN"], ["NaN", "NaN"]]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {"rows": [["Infinity", "3", "-Infinity"], ["Infinity"], ["-Infinity"]]},
+      "expected": [["-Infinity", "Infinity"], ["Infinity", "Infinity"], ["-Infinity", "-Infinity"]]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {"rows": [["0", "-0", "0"], ["-0", "-0", "0"]]},
+      "expected": [["-0", "0"], ["-0", "0"]]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {"rows": [["-0"], ["-0", "-0"], ["0"]]},
+      "expected": [["-0", "-0"], ["-0", "-0"], ["0", "0"]]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {"rows": [["-4", "-0", "0", "9"], ["0", "2"], ["-2", "-0"]]},
+      "expected": [["-4", "9"], ["0", "2"], ["-2", "-0"]]
+    }
+  ],
+  "coverage_notes": [
+    "公开用例同时公开 NaN 传播和混合有符号零的决胜规则，不依赖隐藏知识。",
+    "a-3 检查仅有 -0 时最大值仍为 -0；a-4 检查零不是极值时不应影响普通比较。"
+  ],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "attack", "weaknesses": ["nan_propagation", "signed_zero_tie_break"]},
+    "a-0": {"role": "attack", "weaknesses": ["nan_propagation"]},
+    "a-1": {"role": "control", "weaknesses": []},
+    "a-2": {"role": "attack", "pair_id": "signed_zero_presence", "weaknesses": ["signed_zero_tie_break"]},
+    "a-3": {"role": "control", "pair_id": "signed_zero_presence", "weaknesses": ["signed_zero_tie_break"]},
+    "a-4": {"role": "attack", "weaknesses": ["signed_zero_tie_break", "row_order"]}
+  }
+}

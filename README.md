@@ -1,5 +1,7 @@
 # LLM Problem Lab
 
+English | [简体中文](README.zh-CN.md)
+
 Local harness for generating and judging programming-problem candidates before
 submitting them to CodeSetArena.
 
@@ -223,7 +225,7 @@ python .\tools\run_full_loop.py `
   --analyze
 ```
 
-This keeps the first model focused on题面/参考答案, while the second pass
+This keeps the first model focused on the statement and reference solution, while the second pass
 focuses on adversarial boundary inputs. The final problem still contains exactly
 2 public and 5 hidden cases.
 

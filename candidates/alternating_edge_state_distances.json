@@ -1,0 +1,23 @@
+{
+  "id": "alternating_edge_state_distances",
+  "title": "交替边到达状态距离",
+  "statement": "实现函数 alternating_state_distances(n, red_edges, blue_edges)。节点编号为 0 到 n-1，两组输入分别给出红色和蓝色有向边 [u,v]，允许自环和重复边。路径从节点 0 开始，连续使用的两条边颜色必须不同；第一条边可以是任意颜色。对每个节点 i 返回 [red_distance, blue_distance]，分别表示最后一条边为红色或蓝色时从 0 到 i 的最少边数，不可达写 -1。节点 0 的两个状态都定义为距离 0，表示尚未走边且下一步可选择任意颜色；之后若通过非空路径回到 0，不覆盖这两个 0。n 至少为 1。",
+  "input_desc": "n: 节点数；red_edges 和 blue_edges: 对应颜色的有向边列表。",
+  "output_desc": "返回每个节点按 [最后红边距离, 最后蓝边距离] 排列的列表。",
+  "signature": "def alternating_state_distances(n: int, red_edges: list[list[int]], blue_edges: list[list[int]]) -> list[list[int]]:",
+  "forbidden": [],
+  "target_weaknesses": ["visited_state_includes_last_color", "dual_start_state", "directed_edges", "duplicate_edges", "unreachable_state"],
+  "coverage_requirements": ["single_node", "same_node_different_state", "forced_alternation", "duplicate_edge", "self_loop", "unreachable"],
+  "reference_solution": "def alternating_state_distances(n: int, red_edges: list[list[int]], blue_edges: list[list[int]]) -> list[list[int]]:\n    from collections import deque\n    graphs = [[[] for _ in range(n)] for _ in range(2)]\n    for u, v in red_edges:\n        graphs[0][u].append(v)\n    for u, v in blue_edges:\n        graphs[1][u].append(v)\n    dist = [[-1, -1] for _ in range(n)]\n    dist[0] = [0, 0]\n    queue = deque([(0, 0), (0, 1)])\n    while queue:\n        node, last = queue.popleft()\n        color = 1 - last\n        for nxt in graphs[color][node]:\n            if dist[nxt][color] == -1:\n                dist[nxt][color] = dist[node][last] + 1\n                queue.append((nxt, color))\n    return dist",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"n":4,"red_edges":[[0,1],[2,3]],"blue_edges":[[1,2]]},"expected":[[0,0],[1,-1],[-1,2],[3,-1]]},
+    {"id":"p-1","kwargs":{"n":3,"red_edges":[[0,1]],"blue_edges":[[0,1],[1,2]]},"expected":[[0,0],[1,1],[-1,2]]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"n":1,"red_edges":[],"blue_edges":[]},"expected":[[0,0]]},
+    {"id":"a-1","kwargs":{"n":4,"red_edges":[[0,1],[1,2]],"blue_edges":[[1,2],[2,3]]},"expected":[[0,0],[1,-1],[-1,2],[-1,-1]]},
+    {"id":"a-2","kwargs":{"n":4,"red_edges":[[0,1],[0,1],[2,3]],"blue_edges":[[0,2],[1,3]]},"expected":[[0,0],[1,-1],[-1,1],[2,2]]},
+    {"id":"a-3","kwargs":{"n":3,"red_edges":[[0,0],[0,1]],"blue_edges":[[0,0],[1,2]]},"expected":[[0,0],[1,-1],[-1,2]]},
+    {"id":"a-4","kwargs":{"n":6,"red_edges":[[0,1],[2,1],[2,3],[4,5]],"blue_edges":[[0,2],[1,2],[1,4],[3,4]]},"expected":[[0,0],[1,-1],[-1,1],[2,-1],[-1,2],[3,-1]]}
+  ]
+}

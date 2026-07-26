@@ -1,0 +1,23 @@
+{
+  "id":"transactional_link_swap",
+  "title":"无环引用的原子交换",
+  "statement":"维护若干字符串名称的单元。存在的单元保存一个整数，或直接引用另一个名称；不存在的名称解析为 'NULL'。按顺序执行 operations：['SET', name, value] 覆盖 name 为整数值；['LINK', name, target] 尝试覆盖 name 为对 target 的动态引用；['SWAP', left, right] 尝试交换 left、right 的完整状态；['GET', name] 查询 name。\n\n引用动态跟随目标当前状态，target 不存在也允许引用。系统始终必须无引用环。LINK 先假设覆盖成功；若此时存在环，本次 LINK 无效，name 保持原状态。SWAP 仅当 left、right 都存在时尝试；交换的是完整状态（整数或目标名称），先假设交换成功；若此时存在环，本次 SWAP 无效，两个单元都保持原状态。left 等于 right 时不变。GET 沿引用解析，遇到整数返回十进制字符串，遇到不存在名称返回 'NULL'。返回全部 GET 结果。",
+  "input_desc":"operations: list[list[str]]，长度不超过 100；格式合法；value 为十进制整数。",
+  "output_desc":"list[str]，按 GET 出现顺序给出结果。",
+  "signature":"def run_link_swap(operations: list[list[str]]) -> list[str]:",
+  "forbidden":[],
+  "target_weaknesses":["atomic_link_rejection","atomic_swap_rejection","swap_complete_state","dynamic_reference"],
+  "coverage_requirements":["link_cycle","swap_cycle","link_value_swap","two_links_swap","missing_swap","dynamic_update"],
+  "reference_solution":"def run_link_swap(operations: list[list[str]]) -> list[str]:\n    cells = {}\n\n    def cyclic():\n        for start in cells:\n            seen = set()\n            name = start\n            while name in cells and cells[name][0] == 'link':\n                if name in seen:\n                    return True\n                seen.add(name)\n                name = cells[name][1]\n        return False\n\n    def get(name):\n        while True:\n            state = cells.get(name)\n            if state is None:\n                return 'NULL'\n            if state[0] == 'value':\n                return str(state[1])\n            name = state[1]\n\n    out = []\n    for op in operations:\n        if op[0] == 'SET':\n            cells[op[1]] = ('value', int(op[2]))\n        elif op[0] == 'LINK':\n            name = op[1]\n            old = cells.get(name)\n            cells[name] = ('link', op[2])\n            if cyclic():\n                if old is None:\n                    del cells[name]\n                else:\n                    cells[name] = old\n        elif op[0] == 'SWAP':\n            a, b = op[1], op[2]\n            if a in cells and b in cells and a != b:\n                cells[a], cells[b] = cells[b], cells[a]\n                if cyclic():\n                    cells[a], cells[b] = cells[b], cells[a]\n        else:\n            out.append(get(op[1]))\n    return out",
+  "public_tests":[
+    {"id":"p-0","kwargs":{"operations":[["SET","A","1"],["LINK","B","A"],["GET","B"],["SET","A","2"],["GET","B"]]},"expected":["1","2"]},
+    {"id":"p-1","kwargs":{"operations":[["SET","A","10"],["LINK","B","C"],["SWAP","A","B"],["GET","A"],["GET","B"]]},"expected":["NULL","10"]}
+  ],
+  "hidden_tests":[
+    {"id":"a-0","kwargs":{"operations":[["SET","A","1"],["LINK","B","A"],["LINK","A","B"],["GET","A"],["GET","B"]]},"expected":["1","1"]},
+    {"id":"a-1","kwargs":{"operations":[["SET","B","1"],["LINK","A","B"],["LINK","C","A"],["SWAP","B","C"],["GET","B"],["GET","C"]]},"expected":["1","1"]},
+    {"id":"a-2","kwargs":{"operations":[["SET","X","3"],["SET","Y","7"],["LINK","A","X"],["LINK","B","Y"],["SWAP","A","B"],["SET","X","4"],["SET","Y","8"],["GET","A"],["GET","B"]]},"expected":["8","4"]},
+    {"id":"a-3","kwargs":{"operations":[["SET","A","5"],["SWAP","A","M"],["GET","A"],["GET","M"]]},"expected":["5","NULL"]},
+    {"id":"a-4","kwargs":{"operations":[["LINK","A","B"],["SET","B","6"],["LINK","C","A"],["SET","D","9"],["SWAP","C","D"],["SET","B","8"],["GET","C"],["GET","D"]]},"expected":["9","8"]}
+  ]
+}

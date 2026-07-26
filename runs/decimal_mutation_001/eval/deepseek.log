@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "F:\.program\llm-problem-lab\tools\evaluate_platform_compatible.py", line 136, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "F:\.program\llm-problem-lab\tools\evaluate_platform_compatible.py", line 131, in main
-    print(json.dumps(report, ensure_ascii=False, indent=2))
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-UnicodeEncodeError: 'gbk' codec can't encode character '\u200b' in position 4910: illegal multibyte sequence

@@ -1,0 +1,33 @@
+{
+  "id": "exact_ratio_half_away",
+  "title": "整数分数的半点远离零舍入",
+  "statement": "实现函数 round_ratios(pairs)。每项 [n, d] 都是整数且 d > 0。将精确分数 n/d 舍入到最近整数；距离相同时向远离 0 的方向取整。不得先转换为浮点数。返回各项结果并保持顺序。",
+  "input_desc": "pairs：list[list[int]]，每项为 [n, d] 且 d > 0。",
+  "output_desc": "list[int]，精确舍入结果。",
+  "signature": "def round_ratios(pairs: list[list[int]]) -> list[int]:",
+  "forbidden": ["float"],
+  "target_weaknesses": ["negative_half_away", "large_integer_precision"],
+  "coverage_requirements": ["ordinary_rounding", "positive_tie", "negative_tie", "large_integer", "near_tie", "zero"],
+  "reference_solution": "def round_ratios(pairs: list[list[int]]) -> list[int]:\n    answer = []\n    for n, d in pairs:\n        q, r = divmod(abs(n), d)\n        if r * 2 >= d:\n            q += 1\n        answer.append(-q if n < 0 else q)\n    return answer\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"pairs": [[7, 3], [-7, 3], [1, 4]]}, "expected": [2, -2, 0]},
+    {"id": "p-1", "kwargs": {"pairs": [[1, 2], [3, 2], [5, 2]]}, "expected": [1, 2, 3]}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"pairs": [[-1, 2], [-3, 2], [-5, 2]]}, "expected": [-1, -2, -3]},
+    {"id": "a-1", "kwargs": {"pairs": [[-4, 3], [-5, 3], [4, 3], [5, 3]]}, "expected": [-1, -2, 1, 2]},
+    {"id": "a-2", "kwargs": {"pairs": [[20000000000000001, 2], [-20000000000000001, 2]]}, "expected": [10000000000000001, -10000000000000001]},
+    {"id": "a-3", "kwargs": {"pairs": [[14, 10], [15, 10], [-14, 10], [-15, 10]]}, "expected": [1, 2, -1, -2]},
+    {"id": "a-4", "kwargs": {"pairs": [[0, 7], [12, 3], [-12, 3], [2, 5]]}, "expected": [0, 4, -4, 0]}
+  ],
+  "coverage_notes": ["规则在题面中完整给出；隐藏测试只检查负半点、近半点和浮点精度，不增加新语义。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "control", "pair_id": "tie_sign", "weaknesses": []},
+    "a-0": {"role": "attack", "pair_id": "tie_sign", "weaknesses": ["negative_half_away"]},
+    "a-1": {"role": "control", "weaknesses": []},
+    "a-2": {"role": "attack", "weaknesses": ["large_integer_precision"]},
+    "a-3": {"role": "attack", "weaknesses": ["negative_half_away"]},
+    "a-4": {"role": "baseline", "weaknesses": []}
+  }
+}

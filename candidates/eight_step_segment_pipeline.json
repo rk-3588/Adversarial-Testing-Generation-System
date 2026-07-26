@@ -1,0 +1,80 @@
+{
+  "id": "eight_step_segment_pipeline",
+  "title": "八步片段管道转换",
+  "statement": "给定一个只包含小写字母、数字 0-9 和符号 # 的原始字符串 raw，按以下 8 步确定性处理并返回结果字符串。1. 以 # 作为分隔符切分字符串为子片段列表；每个 # 都形成一次切分，连续多个 # 会产生中间空片段，字符串开头或结尾的 # 也会保留对应空片段，例如 \"##ab#\" 切分为 [\"\", \"\", \"ab\", \"\"]。2. 遍历每个子片段，删除片段内所有数字，只保留小写字母，字母原相对顺序暂时不变。3. 删掉列表中清洗后长度为 0 的所有片段。4. 对每个剩余片段，将片段内部字母按 a-z 升序重排。5. 删除列表中完全重复的片段，只保留第一次出现的副本，并保持剩余片段的先后顺序不变。6. 对每一段，统计该段中每个字母连续重复的次数，按“字母 + 次数”格式压缩；连续出现 1 次的字母只写字母，不追加数字。由于第 4 步已排序，同一字母在同段内只会形成一个连续块。7. 用竖线 | 将所有处理完的压缩片段拼接为一条长字符串；若没有片段则拼接结果为空字符串。8. 若拼接结果为空字符串，直接返回空字符串；若拼接结果首字符是字母且尾字符是字母，直接返回；若开头为 |，删除第一个 |；若结尾为 |，删除最后一个 |；首尾各最多删除一个 |。所有步骤必须按顺序执行。",
+  "input_desc": "raw: 只包含小写字母、数字 0-9 和 # 的原始字符串。",
+  "output_desc": "按题面 8 步管道处理后的字符串。",
+  "signature": "def transform_pipeline(raw: str) -> str:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "ordered_deduplication",
+    "empty_segment_handling",
+    "pipeline_order_dependency",
+    "run_length_encoding_after_sort",
+    "edge_trim_rule"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "all_digits",
+    "leading_trailing_hash",
+    "consecutive_hash",
+    "duplicate_after_sort",
+    "single_count_omission",
+    "multi_digit_counts",
+    "stable_first_occurrence"
+  ],
+  "reference_solution": "def transform_pipeline(raw: str) -> str:\n    parts = raw.split('#')\n    cleaned = []\n    for part in parts:\n        letters = ''.join(ch for ch in part if 'a' <= ch <= 'z')\n        if letters:\n            cleaned.append(''.join(sorted(letters)))\n\n    seen = set()\n    unique = []\n    for part in cleaned:\n        if part not in seen:\n            seen.add(part)\n            unique.append(part)\n\n    compressed = []\n    for part in unique:\n        out = []\n        i = 0\n        while i < len(part):\n            j = i + 1\n            while j < len(part) and part[j] == part[i]:\n                j += 1\n            count = j - i\n            out.append(part[i] if count == 1 else part[i] + str(count))\n            i = j\n        compressed.append(''.join(out))\n\n    result = '|'.join(compressed)\n    if not result:\n        return result\n    if result[0] == '|':\n        result = result[1:]\n    if result and result[-1] == '|':\n        result = result[:-1]\n    return result",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "raw": "##ab#"
+      },
+      "expected": "ab"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "raw": "b2a#c11c#ba#d3dd"
+      },
+      "expected": "ab|c2|d3"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "raw": ""
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "raw": "123#4#56"
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "raw": "z9y8x#xzy#zyx#abc#cba#abbba"
+      },
+      "expected": "xyz|abc|a2b3"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "raw": "a1a1a#bbb#baba#111#ccccc#c5c5"
+      },
+      "expected": "a3|b3|a2b2|c5|c2"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "raw": "#9a#111#b2b2#b#aa#aaa#"
+      },
+      "expected": "a|b2|b|a2|a3"
+    }
+  ]
+}

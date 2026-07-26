@@ -1,0 +1,50 @@
+{
+  "id": "natural_sort_composed_tokens",
+  "title": "自然排序语法组合",
+  "statement": "实现 natural_sort(items)，返回排序后的新列表，不修改输入。元素只含可打印 ASCII 字符。排序使用本题定义的自然顺序，不采用任何语言或库的默认自然排序；完整语义由以下关系确定。\"排在前\"表示排序后左侧在右侧之前；\"比较键相同\"表示二者保持输入相对顺序。\n\nitem2 排在 item10 前\nfile002 排在 file2 前\n2 排在 a2 前\nA2 与 a2 的比较键相同\nx-10 排在 x-2 前\nid15 排在 id0x10 前，id0x10 排在 id17 前\nid:-2 排在 id:-1 前，id:-1 排在 id:0 前\na_b1 与 a-b1 的比较键相同，且二者均排在 ab2 前\n\n输入：items: list[str]。输出：list[str]。",
+  "input_desc": "items: list[str]。",
+  "output_desc": "返回按题目自然顺序稳定排序后的新列表。",
+  "signature": "def natural_sort(items: list[str]) -> list[str]:",
+  "reference_solution": "def natural_sort(items: list[str]) -> list[str]:\n    hexdigits = \"0123456789abcdefABCDEF\"\n\n    def read_number(s, i):\n        neg = i < len(s) and s[i] == \"-\"\n        start = i + 1 if neg else i\n        if start + 2 < len(s) and s[start] == \"0\" and s[start + 1] in \"xX\" and s[start + 2] in hexdigits:\n            j = start + 2\n            while j < len(s) and s[j] in hexdigits:\n                j += 1\n            digits = s[start + 2:j]\n            value = int(digits, 16)\n            return j, -value if neg else value, len(digits)\n        if start < len(s) and \"0\" <= s[start] <= \"9\":\n            j = start\n            while j < len(s) and \"0\" <= s[j] <= \"9\":\n                j += 1\n            digits = s[start:j]\n            value = int(digits)\n            return j, -value if neg else value, len(digits)\n        return None\n\n    def key(s):\n        out = []\n        i = 0\n        while i < len(s):\n            number = read_number(s, i)\n            if number is not None:\n                i, value, digits_len = number\n                out.append((0, value, -digits_len))\n                continue\n\n            letters = []\n            while i < len(s) and read_number(s, i) is None:\n                ch = s[i]\n                if \"A\" <= ch <= \"Z\":\n                    letters.append(chr(ord(ch) + 32))\n                elif \"a\" <= ch <= \"z\":\n                    letters.append(ch)\n                i += 1\n            if letters:\n                out.append((1, \"\".join(letters)))\n        return out\n\n    return sorted(items, key=key)",
+  "forbidden": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {"items": ["item10", "item2", "item1"]},
+      "expected": ["item1", "item2", "item10"]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {"items": ["id0x10", "x-2", "a_b1", "id15", "a-b1", "x-10", "ab2", "id17"]},
+      "expected": ["a_b1", "a-b1", "ab2", "id15", "id0x10", "id17", "x-10", "x-2"]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {"items": ["v1.10", "v1.2", "v1.02", "v1.1"]},
+      "expected": ["v1.1", "v1.02", "v1.2", "v1.10"]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {"items": ["a2", "10", "2", "a10", "01", "1"]},
+      "expected": ["01", "1", "2", "10", "a2", "a10"]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {"items": ["file001", "file1", "file01", "file0001", "file2"]},
+      "expected": ["file0001", "file001", "file01", "file1", "file2"]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {"items": ["", "0", "a", "00", "A", "a0"]},
+      "expected": ["", "00", "0", "a", "A", "a0"]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {"items": ["id:-0x2", "id:-1", "id:0", "id:-0x10"]},
+      "expected": ["id:-0x10", "id:-0x2", "id:-1", "id:0"]
+    }
+  ],
+  "notes": "公开基本语法，隐藏测试组合有符号数与十六进制。"
+}

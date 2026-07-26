@@ -1,0 +1,95 @@
+{
+  "id": "pb_5b5efd934389",
+  "title": "current platform export",
+  "statement": "编写函数 all_divisible_by(lst, n)，判断列表中的所有元素是否都能被 n 整除。\n\n整除定义：\n\n整数 x 能被 整数 n 整除，当且仅当 x % n == 0\n\n返回值：\n\n如果列表非空且所有元素都能被 n 整除，返回 True\n其他所有情况返回 False",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def all_divisible_by(lst, n):",
+  "reference_solution": "def all_divisible_by(lst, n):\n    # 1. 检查列表非空\n    if not lst:\n        return False\n    \n    # 2. 检查 n 是整数（排除布尔值）\n    if type(n) is not int:\n        return False\n    \n    # 3. 检查 n 不为 0\n    if n == 0:\n        return False\n    \n    # 4. 检查所有元素都是整数（排除布尔值）\n    for x in lst:\n        if type(x) is not int:\n            return False\n    \n    # 5. 检查所有元素都能被 n 整除\n    for x in lst:\n        if x % n != 0:\n            return False\n    \n    return True",
+  "forbidden": [],
+  "target_weaknesses": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "lst": [
+          4,
+          8,
+          12
+        ],
+        "n": 2
+      },
+      "expected": true
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "lst": [
+          1,
+          2,
+          3
+        ],
+        "n": 1
+      },
+      "expected": true
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "lst": [],
+        "n": 2
+      },
+      "expected": false
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "lst": [
+          4,
+          8,
+          12
+        ],
+        "n": 0
+      },
+      "expected": false
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "lst": [
+          4,
+          8,
+          12
+        ],
+        "n": 2.0
+      },
+      "expected": false
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "lst": [
+          2,
+          4,
+          6
+        ],
+        "n": false
+      },
+      "expected": false
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "lst": [
+          "4",
+          "8",
+          "12"
+        ],
+        "n": 2
+      },
+      "expected": false
+    }
+  ]
+}

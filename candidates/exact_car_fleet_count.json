@@ -1,0 +1,142 @@
+{
+  "id": "exact_car_fleet_count",
+  "title": "精确车队合并计数",
+  "statement": "给定终点位置 target，以及 N 辆车的初始位置 position 和速度 speed。第 i 辆车从 position[i] 出发，以 speed[i] 向坐标增大的方向行驶到 target。所有 position[i] 互不相同，且都满足 0 <= position[i] < target；所有 speed[i] 都为正整数；position 与 speed 长度相同，可以为空。车不能超车：如果一辆后车在到达终点前追上前方车辆或车队，它会立即降速并加入该车队，之后与该车队以同一到达时间前进；如果后车恰好在终点处追上前方车辆或车队，也视为同一个最终车队。每辆车只向终点行驶，不会掉头。请返回最终到达终点的车队数量。判断追上关系时必须按精确有理数到达时间处理，不能因为浮点误差改变结果。确定性规则：先按初始位置从大到小处理车辆；当前车辆单独到达终点所需时间若严格大于它前方最近未合并车队的到达时间，则它无法追上前方车队，形成新车队；否则它会并入前方车队。",
+  "input_desc": "target 表示终点坐标；position[i] 表示第 i 辆车初始位置；speed[i] 表示第 i 辆车速度。position 和 speed 长度相同。",
+  "output_desc": "返回最终到达终点的车队数量。",
+  "signature": "def car_fleet_count(target: int, position: list[int], speed: list[int]) -> int:",
+  "forbidden": [
+    "float("
+  ],
+  "target_weaknesses": [
+    "rational_time_comparison",
+    "reverse_position_scan",
+    "equal_arrival_merge",
+    "unsorted_input_handling"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "single_car",
+    "equal_arrival",
+    "no_merge",
+    "all_merge",
+    "unsorted_input",
+    "large_integer_precision"
+  ],
+  "reference_solution": "def car_fleet_count(target: int, position: list[int], speed: list[int]) -> int:\n    cars = sorted(zip(position, speed), reverse=True)\n    fleets = 0\n    cur_num, cur_den = -1, 1\n    for pos, spd in cars:\n        num = target - pos\n        den = spd\n        if num * cur_den > cur_num * den:\n            fleets += 1\n            cur_num, cur_den = num, den\n    return fleets",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "target": 12,
+        "position": [
+          10,
+          8,
+          0,
+          5,
+          3
+        ],
+        "speed": [
+          2,
+          4,
+          1,
+          1,
+          3
+        ]
+      },
+      "expected": 3
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "target": 5,
+        "position": [
+          2
+        ],
+        "speed": [
+          3
+        ]
+      },
+      "expected": 1
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "target": 10,
+        "position": [],
+        "speed": []
+      },
+      "expected": 0
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "target": 10,
+        "position": [
+          6,
+          8
+        ],
+        "speed": [
+          2,
+          1
+        ]
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "target": 100,
+        "position": [
+          80,
+          60,
+          40
+        ],
+        "speed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": 3
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "target": 10,
+        "position": [
+          0,
+          2,
+          4
+        ],
+        "speed": [
+          10,
+          8,
+          6
+        ]
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "target": 1000000000000000000,
+        "position": [
+          999999999999999997,
+          999999999999999991,
+          0,
+          999999999999999900
+        ],
+        "speed": [
+          3,
+          9,
+          1,
+          50
+        ]
+      },
+      "expected": 3
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "six_step_hash_pipeline_rle",
+  "title": "六步井号管道压缩",
+  "statement": "实现函数 process_hash_pipeline(s)。输入字符串 s 只包含小写英文字母、数字和字符 #。按以下 6 个步骤确定性处理：1. 以一个或多个连续 # 作为一个分隔符切分字符串；连续多个 # 只算一个分隔符，且开头或结尾的 # 不产生空片段。例如 \"a##b\" 切成 [\"a\", \"b\"]，\"#a#\" 切成 [\"a\"]，\"###\" 切成 []。2. 对每个片段，删除其中所有数字字符，保留字母相对顺序。3. 删除此时变成空字符串的片段。4. 对每个剩余片段，将片段内部字母逆序。5. 对每个逆序后的片段做游程压缩：每一段连续相同字母输出为 字母 + 连续次数；如果连续次数为 1，则只输出该字母，不输出数字。例如 \"aaabbc\" 压缩为 \"a3b2c\"。6. 将所有压缩后的片段用 / 拼接；若拼接结果首字符是 /，删除第一个 /；若尾字符是 /，删除最后一个 /。若没有剩余片段，返回空字符串。不得改变片段顺序，所有规则必须严格按步骤执行。",
+  "input_desc": "s: 仅由小写字母、数字和 # 组成的字符串，长度可以为 0。",
+  "output_desc": "按六步管道处理后得到的字符串。",
+  "signature": "def process_hash_pipeline(s: str) -> str:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "consecutive_delimiter_handling",
+    "empty_segment_after_filter",
+    "ordered_pipeline_steps",
+    "run_length_encode_single_omission",
+    "edge_trim_assumption"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "only_separators",
+    "digit_only_segments",
+    "consecutive_hash",
+    "leading_trailing_hash",
+    "single_run_omission",
+    "multi_digit_counts"
+  ],
+  "reference_solution": "def process_hash_pipeline(s: str) -> str:\n    parts = []\n    current = []\n    in_part = False\n    for ch in s:\n        if ch == '#':\n            if in_part:\n                parts.append(''.join(current))\n                current = []\n                in_part = False\n        else:\n            current.append(ch)\n            in_part = True\n    if in_part:\n        parts.append(''.join(current))\n\n    compressed_parts = []\n    for part in parts:\n        letters = ''.join(ch for ch in part if not ch.isdigit())\n        if not letters:\n            continue\n        rev = letters[::-1]\n        out = []\n        i = 0\n        while i < len(rev):\n            j = i + 1\n            while j < len(rev) and rev[j] == rev[i]:\n                j += 1\n            count = j - i\n            out.append(rev[i] if count == 1 else rev[i] + str(count))\n            i = j\n        compressed_parts.append(''.join(out))\n    result = '/'.join(compressed_parts)\n    if result.startswith('/'):\n        result = result[1:]\n    if result.endswith('/'):\n        result = result[:-1]\n    return result",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "s": "ab12c##33dd#e"
+      },
+      "expected": "cba/d2/e"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "s": "###123##a1a1a#bb2b#"
+      },
+      "expected": "a3/b3"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "s": ""
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "s": "1#2##3###"
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "s": "aaab###c111dd#9zzzz9"
+      },
+      "expected": "ba3/d2c/z4"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "s": "a1b2c3#000#x##yyyzz"
+      },
+      "expected": "cba/x/z2y3"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "s": "aaaaaaaaaa1#12bbbbbbbbbbbba#c9c9c9"
+      },
+      "expected": "a10/ab12/c3"
+    }
+  ]
+}

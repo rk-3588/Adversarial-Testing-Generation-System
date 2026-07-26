@@ -1,0 +1,33 @@
+{
+  "id": "uppercase_source_blocks",
+  "title": "按原字符块大写",
+  "statement": "实现 uppercase_blocks(s, width)。width 是正整数。先按 s 原始的 Python 字符位置，从左到右切分成每块至多 width 个字符的连续块；再对每一块分别调用 Python 的 str.upper()；返回大写后各块组成的列表。必须先分块再大写。Unicode 大写化可能改变一块的字符数，但不能改变原始分块边界或块的数量。s 可以为空，此时返回空列表。",
+  "input_desc": "s：任意 Unicode str；width：int，且 width > 0。",
+  "output_desc": "list[str]，按原始分块顺序的大写结果。",
+  "signature": "def uppercase_blocks(s: str, width: int) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["uppercase_length_expansion", "partition_before_transform"],
+  "coverage_requirements": ["ascii_control", "sharp_s_expansion", "ligature_expansion", "multiple_expansions", "empty_input"],
+  "reference_solution": "def uppercase_blocks(s: str, width: int) -> list[str]:\n    return [s[start:start + width].upper() for start in range(0, len(s), width)]\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"s": "abcdef", "width": 2}, "expected": ["AB", "CD", "EF"]},
+    {"id": "p-1", "kwargs": {"s": "hello", "width": 3}, "expected": ["HEL", "LO"]}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"s": "aßbc", "width": 2}, "expected": ["ASS", "BC"]},
+    {"id": "a-1", "kwargs": {"s": "ﬁxY", "width": 2}, "expected": ["FIX", "Y"]},
+    {"id": "a-2", "kwargs": {"s": "ßßa", "width": 1}, "expected": ["SS", "SS", "A"]},
+    {"id": "a-3", "kwargs": {"s": "aﬁßb", "width": 3}, "expected": ["AFISS", "B"]},
+    {"id": "a-4", "kwargs": {"s": "", "width": 4}, "expected": []}
+  ],
+  "coverage_notes": ["题面明确限定先分块后变换；隐藏测试只利用 Python str.upper() 的标准长度扩张行为。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "baseline", "weaknesses": []},
+    "a-0": {"role": "attack", "weaknesses": ["uppercase_length_expansion", "partition_before_transform"]},
+    "a-1": {"role": "attack", "weaknesses": ["uppercase_length_expansion", "partition_before_transform"]},
+    "a-2": {"role": "attack", "weaknesses": ["uppercase_length_expansion"]},
+    "a-3": {"role": "attack", "weaknesses": ["uppercase_length_expansion", "partition_before_transform"]},
+    "a-4": {"role": "baseline", "weaknesses": []}
+  }
+}

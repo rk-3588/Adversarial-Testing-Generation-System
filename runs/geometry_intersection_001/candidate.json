@@ -1,0 +1,23 @@
+{
+  "id":"exact_segment_intersection",
+  "title":"精确线段相交分类",
+  "statement":"给定二维平面上的两条闭线段 AB 和 CD，所有端点坐标均为整数。返回它们的交集分类。线段允许退化为一个点。若交集为空，返回 ['NONE']；若交集恰为一点，返回 ['POINT', x, y]；若交集是一条非零长度线段，返回 ['OVERLAP', x1, y1, x2, y2]。POINT 中 x、y 必须是最简有理数字符串：整数写为例如 '3'，非整数写为例如 '-5/7'，分母恒为正。OVERLAP 的两个端点均为整数，且必须按 (x,y) 字典序升序输出。不能使用浮点近似；端点接触属于 POINT，共线且只共享一个端点也属于 POINT。",
+  "input_desc":"a、b、c、d 均为长度为 2 的整数列表 [x,y]，坐标绝对值不超过 10^6。",
+  "output_desc":"按题面格式返回 list[str]。",
+  "signature":"def segment_intersection(a: list[int], b: list[int], c: list[int], d: list[int]) -> list[str]:",
+  "forbidden":[],
+  "target_weaknesses":["exact_rational_intersection","collinear_overlap","degenerate_point_segment","closed_endpoint_semantics"],
+  "coverage_requirements":["fractional_crossing","endpoint_touch","collinear_overlap","point_on_segment","parallel_disjoint","both_points","negative_coordinates"],
+  "reference_solution":"def segment_intersection(a: list[int], b: list[int], c: list[int], d: list[int]) -> list[str]:\n    from fractions import Fraction\n\n    p = tuple(a); q = tuple(b); r = tuple(c); s = tuple(d)\n\n    def sub(u, v):\n        return (u[0] - v[0], u[1] - v[1])\n\n    def cross(u, v):\n        return u[0] * v[1] - u[1] * v[0]\n\n    def on(point, u, v):\n        return cross(sub(point, u), sub(v, u)) == 0 and min(u[0], v[0]) <= point[0] <= max(u[0], v[0]) and min(u[1], v[1]) <= point[1] <= max(u[1], v[1])\n\n    def text(value):\n        return str(value.numerator) if value.denominator == 1 else f'{value.numerator}/{value.denominator}'\n\n    if p == q and r == s:\n        return ['POINT', str(p[0]), str(p[1])] if p == r else ['NONE']\n    if p == q:\n        return ['POINT', str(p[0]), str(p[1])] if on(p, r, s) else ['NONE']\n    if r == s:\n        return ['POINT', str(r[0]), str(r[1])] if on(r, p, q) else ['NONE']\n\n    u = sub(q, p); v = sub(s, r); w = sub(r, p)\n    den = cross(u, v)\n    if den != 0:\n        t = Fraction(cross(w, v), den)\n        z = Fraction(cross(w, u), den)\n        if 0 <= t <= 1 and 0 <= z <= 1:\n            return ['POINT', text(Fraction(p[0]) + t * u[0]), text(Fraction(p[1]) + t * u[1])]\n        return ['NONE']\n\n    if cross(w, u) != 0:\n        return ['NONE']\n    axis = 0 if abs(u[0]) >= abs(u[1]) else 1\n    other = 1 - axis\n    key = lambda point: (point[axis], point[other])\n    p0, p1 = sorted((p, q), key=key)\n    r0, r1 = sorted((r, s), key=key)\n    start = max(p0, r0, key=key)\n    end = min(p1, r1, key=key)\n    if key(start) > key(end):\n        return ['NONE']\n    if start == end:\n        return ['POINT', str(start[0]), str(start[1])]\n    first, second = sorted((start, end))\n    return ['OVERLAP', str(first[0]), str(first[1]), str(second[0]), str(second[1])]",
+  "public_tests":[
+    {"id":"p-0","kwargs":{"a":[0,0],"b":[2,2],"c":[0,2],"d":[2,0]},"expected":["POINT","1","1"]},
+    {"id":"p-1","kwargs":{"a":[0,0],"b":[1,0],"c":[0,1],"d":[1,1]},"expected":["NONE"]}
+  ],
+  "hidden_tests":[
+    {"id":"a-0","kwargs":{"a":[0,0],"b":[2,1],"c":[0,1],"d":[2,0]},"expected":["POINT","1","1/2"]},
+    {"id":"a-1","kwargs":{"a":[0,0],"b":[2,0],"c":[2,0],"d":[2,3]},"expected":["POINT","2","0"]},
+    {"id":"a-2","kwargs":{"a":[3,0],"b":[-2,0],"c":[-1,0],"d":[4,0]},"expected":["OVERLAP","-1","0","3","0"]},
+    {"id":"a-3","kwargs":{"a":[1,1],"b":[1,1],"c":[0,0],"d":[2,2]},"expected":["POINT","1","1"]},
+    {"id":"a-4","kwargs":{"a":[-3,-3],"b":[-1,-1],"c":[0,0],"d":[2,2]},"expected":["NONE"]}
+  ]
+}

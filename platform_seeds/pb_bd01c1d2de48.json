@@ -1,7 +1,7 @@
 {
   "id": "pb_bd01c1d2de48",
-  "title": "[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能",
-  "statement": "[预选]给定若干结算记录 records，每条记录为 [amount, factor]。二者都是数字的字符串表示，但可能因来源系统不同而混入各种携带格式的冗余字符，包括但不限于：\n\n前导/后导及中间的空白字符（普通空格、制表符、全角空格、不间断空格、零宽空格等所有 Unicode 空白类别）\n\n千位分隔符：半角逗号 ,、下划线 _、单引号 '\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n合法的科学计数法（e 或 E，后可选正负号及指数）\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号、科学计数标记 e/E 及可能的指数符号），再按十进制精确计算。\n\n计算规则：\n\ncontribution = amount * factor（十进制精确乘法）\n\n对每个 contribution 采用“传统四舍五入”（向远离 0 的方向进位）保留 4 位小数\n\n将所有已保留 4 位小数的 contribution 精确累加得到 total\n\n对 total 同样用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n自行import Decimal",
+  "title": "[预选]格式化金额的精确汇总",
+  "statement": "给定结算记录 records。每条记录是 [amount, factor]，二者都是数字字符串。\n\n对 amount 和 factor 分别按此顺序处理：\n\n1. 执行 unicodedata.normalize(\"NFKC\", s)。\n2. 删除普通空格、制表符和零宽空格 U+200B。\n3. 删除 ,、_ 和 '。\n\n处理后的字符串是合法的 Decimal 数字，可以使用 e/E 科学计数法。\n\n对每条记录计算 Decimal(amount) * Decimal(factor)，立刻用 ROUND_HALF_UP 保留 4 位小数。累加这些结果，再用 ROUND_HALF_UP 保留 2 位小数。返回固定两位小数的字符串。\n\n可自行 import Decimal、ROUND_HALF_UP 和 unicodedata。",
   "input_desc": "records: list[list[str]]，可以为空。",
   "output_desc": "str。",
   "signature": "def settle_decimal(records: list[list[str]]) -> str:",

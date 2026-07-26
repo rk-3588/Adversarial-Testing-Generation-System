@@ -1,0 +1,23 @@
+{
+  "id": "exact_hop_min_cost_counts",
+  "title": "精确跳数的最低费用与方案数",
+  "statement": "实现函数 exact_hop_routes(n, edges, source, hops)。节点编号为 0 到 n-1，edges 中每个 [u,v,w] 表示一条权重为正整数的有向边。边按输入下标区分，因此即使两条边的 u、v、w 完全相同，它们仍是两种不同选择。对每个节点返回 [cost,count]：只考虑从 source 出发且恰好使用 hops 条边的路线，cost 是最低总权重，count 是达到该最低权重的边下标序列数量，对 1000000007 取模；不可达返回 [-1,0]。必须是恰好 hops 条边，不是至多 hops 条。路线允许重复经过节点和边。hops 为 0 时，只有 source 的结果为 [0,1]。n 至少为 1，hops 不超过 50。",
+  "input_desc": "n: 节点数；edges: 有向边 [u,v,w] 列表；source: 起点；hops: 必须使用的边数。",
+  "output_desc": "返回每个节点在恰好 hops 条边下的 [最低费用, 最优路线数]。",
+  "signature": "def exact_hop_routes(n: int, edges: list[list[int]], source: int, hops: int) -> list[list[int]]:",
+  "forbidden": [],
+  "target_weaknesses": ["exact_vs_at_most_hops", "layer_snapshot", "parallel_edge_multiplicity", "equal_cost_path_count", "cycle_revisit"],
+  "coverage_requirements": ["zero_hops", "unreachable", "parallel_edges", "equal_cost_paths", "cycle", "cheaper_fewer_hops_rejected"],
+  "reference_solution": "def exact_hop_routes(n: int, edges: list[list[int]], source: int, hops: int) -> list[list[int]]:\n    mod = 1000000007\n    inf = 10 ** 100\n    costs = [inf] * n\n    counts = [0] * n\n    costs[source] = 0\n    counts[source] = 1\n    for _ in range(hops):\n        next_costs = [inf] * n\n        next_counts = [0] * n\n        for u, v, w in edges:\n            if costs[u] == inf:\n                continue\n            value = costs[u] + w\n            if value < next_costs[v]:\n                next_costs[v] = value\n                next_counts[v] = counts[u]\n            elif value == next_costs[v]:\n                next_counts[v] = (next_counts[v] + counts[u]) % mod\n        costs, counts = next_costs, next_counts\n    return [[-1, 0] if costs[i] == inf else [costs[i], counts[i] % mod] for i in range(n)]",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"n":4,"edges":[[0,1,5],[0,2,2],[2,1,3],[1,3,4],[2,3,10]],"source":0,"hops":2},"expected":[[-1,0],[5,1],[-1,0],[9,1]]},
+    {"id":"p-1","kwargs":{"n":3,"edges":[[0,1,4],[0,1,4]],"source":0,"hops":1},"expected":[[-1,0],[4,2],[-1,0]]}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"n":4,"edges":[[0,1,2]],"source":2,"hops":0},"expected":[[-1,0],[-1,0],[0,1],[-1,0]]},
+    {"id":"a-1","kwargs":{"n":3,"edges":[[0,1,1],[1,1,1],[1,2,1],[0,2,1]],"source":0,"hops":3},"expected":[[-1,0],[3,1],[3,1]]},
+    {"id":"a-2","kwargs":{"n":4,"edges":[[0,1,2],[0,1,2],[1,3,5],[1,3,5],[0,2,3],[2,3,4]],"source":0,"hops":2},"expected":[[-1,0],[-1,0],[-1,0],[7,5]]},
+    {"id":"a-3","kwargs":{"n":3,"edges":[[0,1,1],[1,0,1],[0,2,10],[1,2,1]],"source":0,"hops":4},"expected":[[4,1],[-1,0],[4,1]]},
+    {"id":"a-4","kwargs":{"n":5,"edges":[[0,1,1],[0,2,1],[1,3,2],[2,3,2],[1,2,1],[2,1,1],[3,4,1]],"source":0,"hops":3},"expected":[[-1,0],[3,1],[3,1],[4,2],[4,2]]}
+  ]
+}

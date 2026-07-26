@@ -1,0 +1,73 @@
+{
+  "id": "excel_1900_serial_dates",
+  "title": "Excel 1900 日期序号",
+  "statement": "实现函数 excel_1900_dates(serials)。serials 中每个整数都在 1 到 65 之间。按 Excel 的 1900 日期系统转换为 YYYY-MM-DD 字符串并保持输入顺序：1 是 1900-01-01，59 是 1900-02-28，Excel 把不存在的 1900-02-29 保留为序号 60，61 是 1900-03-01，之后每天递增。返回转换后的字符串列表。",
+  "input_desc": "serials：list[int]，每个元素在 1..65。",
+  "output_desc": "list[str]，与输入等长的 YYYY-MM-DD 日期字符串。",
+  "signature": "def excel_1900_dates(serials: list[int]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "excel_1900_leap_bug",
+    "date_boundary_offset"
+  ],
+  "coverage_requirements": [
+    "january",
+    "february",
+    "fictional_leap_day",
+    "march_offset",
+    "order_and_duplicates"
+  ],
+  "reference_solution": "def excel_1900_dates(serials: list[int]) -> list[str]:\n    result = []\n    for serial in serials:\n        if serial <= 31:\n            result.append('1900-01-' + str(serial).zfill(2))\n        elif serial <= 59:\n            result.append('1900-02-' + str(serial - 31).zfill(2))\n        elif serial == 60:\n            result.append('1900-02-29')\n        else:\n            result.append('1900-03-' + str(serial - 60).zfill(2))\n    return result\n",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {"serials": [1, 2, 31, 32]},
+      "expected": ["1900-01-01", "1900-01-02", "1900-01-31", "1900-02-01"]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {"serials": [59, 60, 61]},
+      "expected": ["1900-02-28", "1900-02-29", "1900-03-01"]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {"serials": [58, 59, 60, 61, 62]},
+      "expected": ["1900-02-27", "1900-02-28", "1900-02-29", "1900-03-01", "1900-03-02"]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {"serials": [32, 35, 45, 59]},
+      "expected": ["1900-02-01", "1900-02-04", "1900-02-14", "1900-02-28"]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {"serials": [61, 62, 65]},
+      "expected": ["1900-03-01", "1900-03-02", "1900-03-05"]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {"serials": [60, 1, 60, 61, 59]},
+      "expected": ["1900-02-29", "1900-01-01", "1900-02-29", "1900-03-01", "1900-02-28"]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {"serials": [31, 32, 59, 60, 61, 65]},
+      "expected": ["1900-01-31", "1900-02-01", "1900-02-28", "1900-02-29", "1900-03-01", "1900-03-05"]
+    }
+  ],
+  "coverage_notes": [
+    "公开用例直接给出 59、60、61 三个关键边界，不要求模型猜测 Excel 的历史兼容规则。",
+    "隐藏用例只检查边界实现、偏移和顺序保持，不引入未公开日期范围。"
+  ],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "attack", "weaknesses": ["excel_1900_leap_bug"]},
+    "a-0": {"role": "attack", "weaknesses": ["excel_1900_leap_bug", "date_boundary_offset"]},
+    "a-1": {"role": "control", "pair_id": "month_offset", "weaknesses": []},
+    "a-2": {"role": "attack", "pair_id": "month_offset", "weaknesses": ["date_boundary_offset"]},
+    "a-3": {"role": "attack", "weaknesses": ["excel_1900_leap_bug", "order_and_duplicates"]},
+    "a-4": {"role": "attack", "weaknesses": ["excel_1900_leap_bug", "date_boundary_offset"]}
+  }
+}

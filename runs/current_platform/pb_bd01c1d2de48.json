@@ -1,0 +1,85 @@
+{
+  "id": "pb_bd01c1d2de48",
+  "title": "current platform export",
+  "statement": "给定一条结算记录 record，记录为 [amount, factor]。二者都是数字的字符串表示，但可能混入各种携带格式的冗余字符，包括：\n\n前导/后导及中间的空白字符（ Unicode 空白类别，即Zs/Zl/Zp）\n\n全角字符：全角数字 ０～９、全角句点 ．、全角逗号 ，\n\n你必须先将字符串清洗为一个纯净的数字字符串（只含数字、小数点、正负号），再按十进制精确计算。\n\n最后计算amount * factor后用传统四舍五入保留 2 位小数，返回固定 2 位小数格式的字符串\n\n注意：不允许使用NFKC 转换，直接手动转换\n输入：records: list[str]。可以为空[]，此时返回0.00\n输出：str。",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def settle_decimal(record: list[str]) -> str:",
+  "reference_solution": "from decimal import Decimal, ROUND_HALF_UP\nimport unicodedata\n\n\ndef _clean_number(s: str) -> str:\n    # Unicode 兼容规范化（全角数字、全角标点、全角正负号等）\n    s = unicodedata.normalize(\"NFKC\", s)\n\n    # 删除所有 Unicode 空白字符以及格式控制字符（如零宽空格）\n    s = \"\".join(\n        ch\n        for ch in s\n        if not ch.isspace() and unicodedata.category(ch) != \"Cf\"\n    )\n\n    # 删除千位分隔符\n    s = s.replace(\",\", \"\").replace(\"_\", \"\").replace(\"'\", \"\")\n\n    return s\n\n\ndef settle_decimal(record: list[str]) -> str:\n    \"\"\"\n    接收一维数组 record，包含两个字符串元素：[金额字符串, 系数字符串]。\n    计算金额 × 系数，保留两位小数（四舍五入）后返回格式化字符串。\n    \"\"\"\n    amount_str, factor_str = record\n    amount = Decimal(_clean_number(amount_str))\n    factor = Decimal(_clean_number(factor_str))\n\n    total = (amount * factor).quantize(\n        Decimal(\"0.0001\"),\n        rounding=ROUND_HALF_UP,\n    )\n\n    total = total.quantize(\n        Decimal(\"0.01\"),\n        rounding=ROUND_HALF_UP,\n    )\n\n    return format(total, \".2f\")",
+  "forbidden": [],
+  "target_weaknesses": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "record": [
+          "2.675",
+          "1"
+        ]
+      },
+      "expected": "2.68"
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "record": [
+          "0.0166",
+          "1"
+        ]
+      },
+      "expected": "0.02"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "record": [
+          "1 234.56​",
+          "2"
+        ]
+      },
+      "expected": "2469.12"
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "record": [
+          "+0001.000e+20",
+          "1"
+        ]
+      },
+      "expected": "100000000000000000000.00"
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "record": [
+          "​\t＋１，２３４_５６７'８９０．１２３４５００e-3 ",
+          "－２．０e+0"
+        ]
+      },
+      "expected": "-2469135.78"
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "record": [
+          "＋１２３．４５",
+          "２"
+        ]
+      },
+      "expected": "246.90"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "record": [
+          "\t 2.005e1\t",
+          "1'000"
+        ]
+      },
+      "expected": "20050.00"
+    }
+  ]
+}

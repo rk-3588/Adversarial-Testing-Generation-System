@@ -1,0 +1,64 @@
+{
+  "id": "pb_5753ed871bfa",
+  "title": "current platform export",
+  "statement": "实现 count_unique_words(text)。\n\n给定一段文本,统计其中不同单词的数量。单词由任意空白分隔。判断\"是否为同一个单词\"时,采用大小写不敏感的比较:大小写不同但拼写相同的视为同一个单词。返回一个整数。",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def  count_unique_words(text)-> int:",
+  "reference_solution": "def count_unique_words(text):\n    return len({w.casefold() for w in text.split()})",
+  "forbidden": [],
+  "target_weaknesses": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "text": "Hello hello HELLO"
+      },
+      "expected": 1
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "text": "cat CAT dog"
+      },
+      "expected": 2
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "text": ""
+      },
+      "expected": 0
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "text": "STRASSE straße"
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "text": "0123 123 0123"
+      },
+      "expected": 2
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "text": "foo Foo"
+      },
+      "expected": 1
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "text": "😊 😊😊"
+      },
+      "expected": 2
+    }
+  ]
+}

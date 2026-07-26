@@ -1,0 +1,89 @@
+{
+  "id": "pb_aafed9337bf3",
+  "title": "current platform export",
+  "statement": "编写函数 is_strictly_increasing(lst)，判断一个列表是否严格递增。\n\n严格递增定义：\n\n列表中每个整数都严格小于下一个整数\n列表至少包含一个元素\n返回值：\n\n如果列表严格递增，返回 True\n其他所有情况返回 False",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def is_strictly_increasing(lst):",
+  "reference_solution": "def is_strictly_increasing(lst):\n    # 空列表返回 False\n    if not lst:\n        return False\n    \n    # 检查所有元素都是 int 类型（排除 bool）\n    for x in lst:\n        if type(x) is not int:\n            return False\n    \n    # 检查严格递增\n    for i in range(len(lst) - 1):\n        if lst[i] >= lst[i + 1]:\n            return False\n    \n    return True",
+  "forbidden": [],
+  "target_weaknesses": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "lst": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "lst": [
+          1,
+          3,
+          2,
+          4
+        ]
+      },
+      "expected": false
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "lst": []
+      },
+      "expected": false
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "lst": [
+          1,
+          2.5,
+          3
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "lst": [
+          0,
+          true,
+          2
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "lst": [
+          true,
+          false
+        ]
+      },
+      "expected": false
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "lst": [
+          1,
+          "2",
+          3
+        ]
+      },
+      "expected": false
+    }
+  ]
+}

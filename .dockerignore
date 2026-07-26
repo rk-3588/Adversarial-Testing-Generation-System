@@ -1,0 +1,11 @@
+.git
+.promptfoo
+.env
+.env.*
+!.env.example
+web/node_modules
+web/dist
+**/__pycache__
+*.pyc
+*.log
+api.txt

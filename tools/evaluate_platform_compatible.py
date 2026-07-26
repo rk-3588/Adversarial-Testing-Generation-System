@@ -84,11 +84,14 @@ def evaluate_one(problem_path: Path, model: str, base_url: str, api_key: str, ti
         response, latency = invoke(base_url, api_key, body, timeout)
         message = response["choices"][0]["message"]
         output = message.get("content") or ""
+        reasoning = message.get("reasoning_content")
         row.update(
             {
                 "latency_sec": latency,
                 "response_usage": response.get("usage"),
                 "finish_reason": response.get("choices", [{}])[0].get("finish_reason"),
+                "message_keys": sorted(message),
+                "reasoning_content": reasoning,
                 "output": output,
                 "judge": judge(problem, output, timeout=case_timeout, check_forbidden=True, wall_timeout=wall_timeout),
             }
@@ -123,6 +126,7 @@ def main() -> int:
         raise ValueError("at least one model is required")
 
     output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     total = len(args.problems) * len(models)
     rows = []
     for problem_path in args.problems:

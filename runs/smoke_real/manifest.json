@@ -1,9 +1,0 @@
-{
-  "run_id": "smoke_real",
-  "created_at": "20260708_195645",
-  "ideas": "ideas\\seed_ideas.jsonl",
-  "base_url": "https://api.deepseek.com",
-  "model": "deepseek-v4-flash",
-  "cycles": 1,
-  "attempts": 2
-}

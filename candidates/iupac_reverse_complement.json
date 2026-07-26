@@ -1,0 +1,33 @@
+{
+  "id": "iupac_reverse_complement",
+  "title": "IUPAC 模糊碱基反向互补",
+  "statement": "实现函数 reverse_complements(sequences)，返回每个大写 DNA 字符串的反向互补序列并保持列表顺序。先反转字符串，再逐字符按表替换：A<->T，C<->G，R<->Y，K<->M，B<->V，D<->H；S、W、N 各自不变。输入只含这 15 个大写符号，也可能是空串。",
+  "input_desc": "sequences：list[str]，每个字符串只含 ACGTRYSWKMBDHVN。",
+  "output_desc": "list[str]，对应的反向互补序列。",
+  "signature": "def reverse_complements(sequences: list[str]) -> list[str]:",
+  "forbidden": [],
+  "target_weaknesses": ["incomplete_iupac_mapping", "reverse_then_complement"],
+  "coverage_requirements": ["canonical_bases", "all_ambiguity_codes", "self_complements", "reverse_order", "empty_sequence"],
+  "reference_solution": "def reverse_complements(sequences: list[str]) -> list[str]:\n    table = {'A':'T','T':'A','C':'G','G':'C','R':'Y','Y':'R','K':'M','M':'K','B':'V','V':'B','D':'H','H':'D','S':'S','W':'W','N':'N'}\n    return [''.join(table[ch] for ch in reversed(sequence)) for sequence in sequences]\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"sequences": ["ACGT", "AAGC"]}, "expected": ["ACGT", "GCTT"]},
+    {"id": "p-1", "kwargs": {"sequences": ["ANT", "NN", ""]}, "expected": ["ANT", "NN", ""]}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"sequences": ["RYSWKM", "BDHVN"]}, "expected": ["KMWSRY", "NBDHV"]},
+    {"id": "a-1", "kwargs": {"sequences": ["ACGTRYSWKMBDHVN"]}, "expected": ["NBDHVKMWSRYACGT"]},
+    {"id": "a-2", "kwargs": {"sequences": ["RRYY", "SSWW", "KKMM"]}, "expected": ["RRYY", "WWSS", "KKMM"]},
+    {"id": "a-3", "kwargs": {"sequences": ["A", "R", "B", "N", ""]}, "expected": ["T", "Y", "V", "N", ""]},
+    {"id": "a-4", "kwargs": {"sequences": ["ARYN", "TGVK"]}, "expected": ["NRYT", "MBCA"]}
+  ],
+  "coverage_notes": ["完整映射表已在题面公开；隐藏用例集中覆盖不常见 IUPAC 符号，不要求推断新规则。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "control", "weaknesses": ["empty_sequence"]},
+    "a-0": {"role": "attack", "weaknesses": ["incomplete_iupac_mapping"]},
+    "a-1": {"role": "attack", "weaknesses": ["incomplete_iupac_mapping", "reverse_then_complement"]},
+    "a-2": {"role": "attack", "weaknesses": ["incomplete_iupac_mapping", "self_complements"]},
+    "a-3": {"role": "control", "weaknesses": ["incomplete_iupac_mapping"]},
+    "a-4": {"role": "attack", "weaknesses": ["incomplete_iupac_mapping", "reverse_then_complement"]}
+  }
+}

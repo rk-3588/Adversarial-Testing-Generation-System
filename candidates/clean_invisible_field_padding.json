@@ -1,0 +1,33 @@
+{
+  "id": "clean_invisible_field_padding",
+  "title": "清理字段两端的不可见填充",
+  "statement": "实现 clean_field(s)。去除字符串首尾连续的边界填充字符。边界填充字符包括 Unicode 空白字符、ZERO WIDTH SPACE（U+200B）和 ZERO WIDTH NO-BREAK SPACE / BOM（U+FEFF）。其它字符必须原样保留；位于字符串中间的边界填充字符也必须保留。返回清理后的字符串。",
+  "input_desc": "s：任意 Unicode str。",
+  "output_desc": "去除首尾边界填充后的 str。",
+  "signature": "def clean_field(s: str) -> str:",
+  "forbidden": [],
+  "target_weaknesses": ["strip_zero_width_padding", "interleaved_boundary_padding", "preserve_interior_characters"],
+  "coverage_requirements": ["ascii_whitespace", "nonbreaking_space", "zero_width_space", "bom", "interleaved_edges", "interior_preservation", "all_padding"],
+  "reference_solution": "def clean_field(s: str) -> str:\n    removable = '\\u200b\\ufeff'\n    left, right = 0, len(s)\n    while left < right and (s[left].isspace() or s[left] in removable):\n        left += 1\n    while right > left and (s[right - 1].isspace() or s[right - 1] in removable):\n        right -= 1\n    return s[left:right]\n",
+  "public_tests": [
+    {"id": "p-0", "kwargs": {"s": " \talpha\n "}, "expected": "alpha"},
+    {"id": "p-1", "kwargs": {"s": "\u00a0beta\u00a0"}, "expected": "beta"}
+  ],
+  "hidden_tests": [
+    {"id": "a-0", "kwargs": {"s": "\u200bx\u200b"}, "expected": "x"},
+    {"id": "a-1", "kwargs": {"s": "\ufeffx\ufeff"}, "expected": "x"},
+    {"id": "a-2", "kwargs": {"s": "\u200b \ufeffx\ufeff \u200b"}, "expected": "x"},
+    {"id": "a-3", "kwargs": {"s": "a\u200bb\ufeffc"}, "expected": "a\u200bb\ufeffc"},
+    {"id": "a-4", "kwargs": {"s": "\u200b\u00a0\ufeff"}, "expected": ""}
+  ],
+  "coverage_notes": ["U+200B 与 U+FEFF 在题面中显式纳入边界填充；交错边界用例排除两次 strip 的不完整实现。"],
+  "test_roles": {
+    "p-0": {"role": "baseline", "weaknesses": []},
+    "p-1": {"role": "control", "weaknesses": []},
+    "a-0": {"role": "attack", "weaknesses": ["strip_zero_width_padding"]},
+    "a-1": {"role": "attack", "weaknesses": ["strip_zero_width_padding"]},
+    "a-2": {"role": "attack", "weaknesses": ["interleaved_boundary_padding"]},
+    "a-3": {"role": "control", "weaknesses": ["preserve_interior_characters"]},
+    "a-4": {"role": "attack", "weaknesses": ["strip_zero_width_padding", "interleaved_boundary_padding"]}
+  }
+}

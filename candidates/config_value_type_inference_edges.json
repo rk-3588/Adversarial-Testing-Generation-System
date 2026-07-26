@@ -1,0 +1,141 @@
+{
+  "id": "config_value_type_inference_edges",
+  "title": "配置值类型推断",
+  "statement": "实现一个解析配置项的函数：输入中的每个字符串都是形如 \"key=value\" 的键值对，按第一个等号分割，后出现的同名 key 覆盖先前值，返回结果按 key 字典序升序排列。value 需要自动推断为 Python 原生类型：小写 yes/true 为 True，小写 no/false 为 False；规范十进制整数转 int，规范带小数点十进制数转 float；其他值保留为 str。规范数字不允许前导零，除非整数部分恰好为 \"0\"，浮点数必须有小数点且小数点两侧都有数字，不支持科学计数法；空值保留为空字符串。",
+  "input_desc": "entries 是字符串列表，每个元素为一个配置项 \"key=value\"，key 可以是非空字符串，value 可以为空字符串。",
+  "output_desc": "返回按 key 升序排列的 dict，值为推断后的 int、float、bool 或 str；同名 key 使用最后一次出现的配置值。",
+  "signature": "def parse_config_values(entries: list[str]) -> dict[str, object]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "ambiguous_type_priority",
+    "leading_zero_numbers",
+    "scientific_notation_rejection",
+    "empty_value_handling",
+    "duplicate_key_overwrite"
+  ],
+  "coverage_requirements": [
+    "zero_is_int",
+    "leading_zero_string",
+    "empty_value",
+    "scientific_notation_string",
+    "bool_false_words",
+    "duplicate_key",
+    "sorted_keys"
+  ],
+  "reference_solution": "def parse_config_values(entries: list[str]) -> dict[str, object]:\n    def canon_int(s: str) -> bool:\n        t = s[1:] if s.startswith('-') else s\n        return t == '0' or (len(t) > 0 and t[0] in '123456789' and t.isdigit())\n    def parse(v: str) -> object:\n        if v in ('yes', 'true'):\n            return True\n        if v in ('no', 'false'):\n            return False\n        if canon_int(v):\n            return int(v)\n        if '.' in v:\n            a, b = v.split('.', 1)\n            if b.isdigit() and canon_int(a):\n                return float(v)\n        return v\n    data = {}\n    for e in entries:\n        k, v = e.split('=', 1)\n        data[k] = parse(v)\n    return {k: data[k] for k in sorted(data)}",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "entries": [
+          "port=8080",
+          "host=localhost"
+        ]
+      },
+      "expected": {
+        "host": "localhost",
+        "port": 8080
+      }
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "entries": [
+          "debug=true",
+          "mode=prod"
+        ]
+      },
+      "expected": {
+        "debug": true,
+        "mode": "prod"
+      }
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "entries": [
+          "zero=0",
+          "off=no",
+          "disabled=false",
+          "on=yes"
+        ]
+      },
+      "expected": {
+        "disabled": false,
+        "off": false,
+        "on": true,
+        "zero": 0
+      }
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "entries": [
+          "code=0123",
+          "neg=-01",
+          "plain=123",
+          "minus=-7"
+        ]
+      },
+      "expected": {
+        "code": "0123",
+        "minus": -7,
+        "neg": "-01",
+        "plain": 123
+      }
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "entries": [
+          "empty=",
+          "name=alice",
+          "z=0.5",
+          "bad=.5"
+        ]
+      },
+      "expected": {
+        "bad": ".5",
+        "empty": "",
+        "name": "alice",
+        "z": 0.5
+      }
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "entries": [
+          "big=1e5",
+          "small=-0.25",
+          "whole=10.0",
+          "bad=01.2"
+        ]
+      },
+      "expected": {
+        "bad": "01.2",
+        "big": "1e5",
+        "small": -0.25,
+        "whole": 10.0
+      }
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "entries": [
+          "b=2",
+          "a=no",
+          "b=false",
+          "c=001",
+          "a=5"
+        ]
+      },
+      "expected": {
+        "a": 5,
+        "b": false,
+        "c": "001"
+      }
+    }
+  ]
+}

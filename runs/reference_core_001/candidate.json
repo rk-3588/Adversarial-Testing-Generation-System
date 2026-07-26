@@ -1,0 +1,23 @@
+{
+  "id":"reference_snapshot_core",
+  "title":"引用单元快照",
+  "statement":"维护若干以字符串命名的单元。单元要么保存整数值，要么直接引用另一个单元；不存在的单元解析为 NULL。输入 operations 按顺序执行且保证 LINK 不会形成环。每个操作是字符串列表：['SET', name, value] 将 name 设为整数值；['LINK', name, target] 让 name 动态引用 target，target 可不存在；['COPY', name, target] 将 target 当前解析值快照复制到 name，若 target 为 NULL 则此操作失败且 name 保持原状态；['UNLINK', name] 仅当 name 当前为引用且解析值非 NULL 时，将 name 冻结为该整数值，否则失败且状态不变；['CLEAR', name] 删除 name，但不改变其它单元的引用；['GET', name] 输出当前解析整数的十进制字符串或 'NULL'；['REFS', name] 输出当前直接引用 name 的单元数。SET、LINK、COPY 都会覆盖 name 先前状态。返回所有 GET 和 REFS 的输出，顺序与查询操作一致。",
+  "input_desc":"operations: list[list[str]]。操作名和参数数量符合题面；value 是十进制整数；单元名非空。",
+  "output_desc":"list[str]，包含每个 GET 或 REFS 查询的结果。",
+  "signature":"def resolve_cells(operations: list[list[str]]) -> list[str]:",
+  "forbidden":[],
+  "target_weaknesses":["dynamic_reference_vs_snapshot","unlink_null_transaction","dangling_direct_reference_count","overwrite_reference_state"],
+  "coverage_requirements":["dynamic_link","copy_snapshot","clear_dangling","unlink_failure","copy_failure","direct_refs_only","overwrite"],
+  "reference_solution":"def resolve_cells(operations: list[list[str]]) -> list[str]:\n    cells = {}\n\n    def value_of(name: str):\n        seen = set()\n        while True:\n            if name in seen:\n                return None\n            seen.add(name)\n            state = cells.get(name)\n            if state is None:\n                return None\n            if state[0] == 'value':\n                return state[1]\n            name = state[1]\n\n    result = []\n    for op in operations:\n        kind = op[0]\n        if kind == 'SET':\n            cells[op[1]] = ('value', int(op[2]))\n        elif kind == 'LINK':\n            cells[op[1]] = ('link', op[2])\n        elif kind == 'COPY':\n            value = value_of(op[2])\n            if value is not None:\n                cells[op[1]] = ('value', value)\n        elif kind == 'UNLINK':\n            state = cells.get(op[1])\n            if state is not None and state[0] == 'link':\n                value = value_of(op[1])\n                if value is not None:\n                    cells[op[1]] = ('value', value)\n        elif kind == 'CLEAR':\n            cells.pop(op[1], None)\n        elif kind == 'GET':\n            value = value_of(op[1])\n            result.append('NULL' if value is None else str(value))\n        else:\n            target = op[1]\n            result.append(str(sum(1 for state in cells.values() if state[0] == 'link' and state[1] == target)))\n    return result",
+  "public_tests":[
+    {"id":"p-0","kwargs":{"operations":[["SET","A","10"],["LINK","B","A"],["GET","B"],["SET","A","20"],["GET","B"]]},"expected":["10","20"]},
+    {"id":"p-1","kwargs":{"operations":[["SET","A","10"],["COPY","C","A"],["SET","A","20"],["GET","C"],["GET","A"]]},"expected":["10","20"]}
+  ],
+  "hidden_tests":[
+    {"id":"a-0","kwargs":{"operations":[["SET","A","7"],["LINK","B","A"],["LINK","C","A"],["CLEAR","A"],["REFS","A"],["GET","B"]]},"expected":["2","NULL"]},
+    {"id":"a-1","kwargs":{"operations":[["LINK","A","B"],["UNLINK","A"],["SET","B","3"],["GET","A"]]},"expected":["3"]},
+    {"id":"a-2","kwargs":{"operations":[["SET","T","1"],["LINK","A","M"],["COPY","T","A"],["GET","T"],["SET","M","9"],["COPY","T","A"],["GET","T"]]},"expected":["1","9"]},
+    {"id":"a-3","kwargs":{"operations":[["SET","A","4"],["LINK","B","A"],["UNLINK","B"],["SET","A","8"],["GET","B"],["COPY","C","A"],["SET","A","9"],["GET","C"]]},"expected":["4","8"]},
+    {"id":"a-4","kwargs":{"operations":[["SET","A","1"],["LINK","B","A"],["LINK","C","A"],["REFS","A"],["SET","B","2"],["REFS","A"],["LINK","C","X"],["REFS","A"],["REFS","X"]]},"expected":["2","1","0","1"]}
+  ]
+}

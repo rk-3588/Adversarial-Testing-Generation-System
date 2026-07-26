@@ -1,0 +1,23 @@
+{
+  "id": "streaming_escaped_field_batches",
+  "title": "跨块转义字段流解析",
+  "statement": "实现函数 parse_field_chunks(chunks)。chunks 按顺序组成一个字符流，但必须逐块处理并记录字段在哪个块内完成。字符 ';' 是字段分隔符，反斜杠 '\\' 是转义符。\n\n解析器维护当前字段和一个 pending_escape 状态。普通字符加入当前字段。遇到反斜杠时，反斜杠本身暂不加入字段，并令 pending_escape 为真；pending_escape 为真时读到的下一个字符无论是 ';' 还是反斜杠，都按普通字符加入当前字段，然后清除 pending_escape。该状态必须跨块保留：一个块最后的反斜杠可以转义下一块的第一个字符。未被转义的 ';' 会立即完成当前字段，将字段加入“当前这个块”的完成列表，然后清空当前字段。空字段必须保留。空块不读取字符，也不能清除任何状态。\n\n所有块处理完后执行一次 finish：若 pending_escape 仍为真，说明整个流以未配对的反斜杠结束，此时把一个字面量反斜杠加入当前字段；然后把当前字段作为唯一的最终字段返回，即使它为空。\n\n返回 {\"emitted\": emitted, \"final\": [tail]}。emitted 与 chunks 等长，emitted[i] 是处理 chunks[i] 时由未转义分号完成的字段列表；final 始终是只含 finish 产生字段的单元素列表。chunks 为空时返回 {\"emitted\": [], \"final\": [\"\"]}。",
+  "input_desc": "chunks: 按顺序到达的字符串块列表，每个字符均为可打印 ASCII 字符。",
+  "output_desc": "返回每块完成的字段列表 emitted，以及流结束时结算的单个字段 final。",
+  "signature": "def parse_field_chunks(chunks: list[str]) -> dict:",
+  "forbidden": [],
+  "target_weaknesses": ["escape_state_across_chunks", "emission_chunk_attribution", "empty_field_preservation", "trailing_escape_finish", "empty_chunk_state"],
+  "coverage_requirements": ["basic_chunks", "escaped_separator", "cross_chunk_escape", "empty_chunks", "consecutive_separator", "trailing_escape", "final_empty_field"],
+  "reference_solution": "def parse_field_chunks(chunks: list[str]) -> dict:\n    emitted = []\n    current = []\n    pending_escape = False\n    slash = chr(92)\n    for chunk in chunks:\n        completed = []\n        for ch in chunk:\n            if pending_escape:\n                current.append(ch)\n                pending_escape = False\n            elif ch == slash:\n                pending_escape = True\n            elif ch == ';':\n                completed.append(''.join(current))\n                current = []\n            else:\n                current.append(ch)\n        emitted.append(completed)\n    if pending_escape:\n        current.append(slash)\n    return {'emitted': emitted, 'final': [''.join(current)]}",
+  "public_tests": [
+    {"id":"p-0","kwargs":{"chunks":["a;b",";c"]},"expected":{"emitted":[["a"],["b"]],"final":["c"]}},
+    {"id":"p-1","kwargs":{"chunks":["a\\;b;c"]},"expected":{"emitted":[["a;b"]],"final":["c"]}}
+  ],
+  "hidden_tests": [
+    {"id":"a-0","kwargs":{"chunks":[]},"expected":{"emitted":[],"final":[""]}},
+    {"id":"a-1","kwargs":{"chunks":["a\\",";b;c"]},"expected":{"emitted":[[],["a;b"]],"final":["c"]}},
+    {"id":"a-2","kwargs":{"chunks":["",";",";x",""]},"expected":{"emitted":[[],[""],[""],[]],"final":["x"]}},
+    {"id":"a-3","kwargs":{"chunks":["x\\",""]},"expected":{"emitted":[[],[]],"final":["x\\"]}},
+    {"id":"a-4","kwargs":{"chunks":["a\\\\",";b\\",";c;",""]},"expected":{"emitted":[[],["a\\"],["b;c"],[]],"final":[""]}}
+  ]
+}

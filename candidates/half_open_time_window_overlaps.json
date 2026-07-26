@@ -1,0 +1,168 @@
+{
+  "id": "half_open_time_window_overlaps",
+  "title": "时间窗口重叠下标",
+  "statement": "给定若干时间窗口，每个窗口由两个 \"HH:MM\" 字符串组成，表示同一天内的半开区间 [start, end)，请返回所有在时间上有重叠的窗口下标对 [i, j]。若 start >= end，则该窗口视为无效窗口，不参与任何重叠判断；端点刚好相接不算重叠。结果必须按 i 从小到大、同一 i 下 j 从小到大排序，其中 0 <= i < j < len(windows)。",
+  "input_desc": "windows 是窗口列表，每个元素为 [start, end]，start 和 end 均为 \"HH:MM\" 格式字符串。",
+  "output_desc": "返回所有有重叠关系的窗口下标对列表，每个下标对为长度为 2 的列表 [i, j]。",
+  "signature": "def find_overlapping_windows(windows: list[list[str]]) -> list[list[int]]:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "endpoint_touch_overlap",
+    "cross_midnight_invalid",
+    "half_open_interval",
+    "invalid_window_filtering",
+    "stable_pair_order"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "single_window",
+    "endpoint_touch",
+    "cross_midnight",
+    "zero_length",
+    "nested_overlap",
+    "pair_order"
+  ],
+  "reference_solution": "def find_overlapping_windows(windows: list[list[str]]) -> list[list[int]]:\n    def to_minutes(s: str) -> int:\n        h, m = s.split(':')\n        return int(h) * 60 + int(m)\n\n    intervals = []\n    for idx, pair in enumerate(windows):\n        start = to_minutes(pair[0])\n        end = to_minutes(pair[1])\n        if start < end:\n            intervals.append((idx, start, end))\n\n    ans = []\n    for a in range(len(intervals)):\n        i, s1, e1 = intervals[a]\n        for b in range(a + 1, len(intervals)):\n            j, s2, e2 = intervals[b]\n            if max(s1, s2) < min(e1, e2):\n                ans.append([i, j])\n    return ans",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "windows": [
+          [
+            "08:00",
+            "10:00"
+          ],
+          [
+            "09:30",
+            "11:00"
+          ],
+          [
+            "12:00",
+            "13:00"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "windows": [
+          [
+            "08:00",
+            "09:00"
+          ],
+          [
+            "10:00",
+            "11:00"
+          ],
+          [
+            "12:00",
+            "13:00"
+          ]
+        ]
+      },
+      "expected": []
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "windows": [
+          [
+            "08:00",
+            "09:00"
+          ],
+          [
+            "09:00",
+            "10:00"
+          ],
+          [
+            "08:30",
+            "09:00"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "windows": [
+          [
+            "23:00",
+            "02:00"
+          ],
+          [
+            "01:00",
+            "03:00"
+          ],
+          [
+            "22:00",
+            "23:30"
+          ]
+        ]
+      },
+      "expected": []
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "windows": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "windows": [
+          [
+            "00:00",
+            "23:59"
+          ]
+        ]
+      },
+      "expected": []
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "windows": [
+          [
+            "09:00",
+            "09:00"
+          ],
+          [
+            "08:59",
+            "09:01"
+          ],
+          [
+            "09:00",
+            "09:30"
+          ],
+          [
+            "08:00",
+            "08:59"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}

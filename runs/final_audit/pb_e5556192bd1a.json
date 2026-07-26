@@ -1,0 +1,114 @@
+{
+  "id": "pb_e5556192bd1a",
+  "title": "current platform export",
+  "statement": "实现函数def solve(lst: list)，接收一个列表，返回其中不重复的元素列表。要求保留所有不同类型的唯一值，按首次出现顺序排列。",
+  "input_desc": "",
+  "output_desc": "",
+  "signature": "def solve(lst: list) -> list:",
+  "reference_solution": "def solve(lst: list) -> list:\n    result = []\n    for x in lst:\n        if not any(type(x) is type(old) and x == old for old in result):\n            result.append(x)\n    return result",
+  "forbidden": [],
+  "target_weaknesses": [],
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "lst": [
+          1,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "lst": [
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      "expected": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "lst": []
+      },
+      "expected": []
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "lst": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "lst": [
+          1,
+          2,
+          "1",
+          "2"
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "lst": [
+          1,
+          1.0,
+          true
+        ]
+      },
+      "expected": [
+        1,
+        1.0,
+        true
+      ]
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "lst": [
+          1,
+          2,
+          1,
+          "3"
+        ]
+      },
+      "expected": [
+        1,
+        2,
+        "3"
+      ]
+    }
+  ]
+}

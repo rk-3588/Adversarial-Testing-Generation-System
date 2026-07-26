@@ -1,0 +1,78 @@
+{
+  "id": "domino_force_arrival_times",
+  "title": "多米诺骨牌最终状态",
+  "statement": "给定一个字符串 state，表示一排从左到右排列的多米诺骨牌。每个字符只可能是 'L'、'R' 或 '.'：'L' 表示该骨牌初始向左倒，'R' 表示初始向右倒，'.' 表示初始直立。推倒过程按离散时间同步发生：在每一步中，当前方向为 'L' 的骨牌会尝试把紧邻左侧仍为直立的骨牌推成 'L'；当前方向为 'R' 的骨牌会尝试把紧邻右侧仍为直立的骨牌推成 'R'。所有尝试在同一步同时生效。若同一张直立骨牌在同一步同时受到来自左侧的向右力和来自右侧的向左力，则它保持直立，且之后也不会倒下。已经倒下或保持直立的冲突骨牌不会被相反方向覆盖。当没有更多骨牌会改变状态时过程结束。请返回最终状态字符串。空字符串允许，返回空字符串。结果必须完全由上述同步规则决定，不允许使用随机、时间或外部状态。",
+  "input_desc": "state: 初始骨牌状态字符串，只包含字符 'L'、'R' 和 '.'，长度可以为 0。",
+  "output_desc": "返回推倒过程结束后的最终状态字符串。",
+  "signature": "def domino_final_state(state: str) -> str:",
+  "forbidden": [],
+  "target_weaknesses": [
+    "simultaneous_update",
+    "opposing_force_tie",
+    "boundary_propagation",
+    "arrival_time_comparison"
+  ],
+  "coverage_requirements": [
+    "empty_input",
+    "all_standing",
+    "one_sided_left",
+    "one_sided_right",
+    "odd_gap_tie",
+    "even_gap_no_tie",
+    "separated_segments"
+  ],
+  "reference_solution": "def domino_final_state(state: str) -> str:\n    n = len(state)\n    inf = n + 1\n    right_time = [inf] * n\n    left_time = [inf] * n\n    last_r = -1\n    blocked = True\n    for i, ch in enumerate(state):\n        if ch == 'R':\n            last_r = i\n            blocked = False\n        elif ch == 'L':\n            last_r = -1\n            blocked = True\n        elif last_r != -1 and not blocked:\n            right_time[i] = i - last_r\n    last_l = -1\n    blocked = True\n    for i in range(n - 1, -1, -1):\n        ch = state[i]\n        if ch == 'L':\n            last_l = i\n            blocked = False\n        elif ch == 'R':\n            last_l = -1\n            blocked = True\n        elif last_l != -1 and not blocked:\n            left_time[i] = last_l - i\n    ans = list(state)\n    for i, ch in enumerate(state):\n        if ch == '.':\n            if right_time[i] < left_time[i]:\n                ans[i] = 'R'\n            elif left_time[i] < right_time[i]:\n                ans[i] = 'L'\n    return ''.join(ans)",
+  "public_tests": [
+    {
+      "id": "p-0",
+      "kwargs": {
+        "state": ".L.R...LR..L.."
+      },
+      "expected": "LL.RR.LLRRLL.."
+    },
+    {
+      "id": "p-1",
+      "kwargs": {
+        "state": "R...L"
+      },
+      "expected": "RR.LL"
+    }
+  ],
+  "hidden_tests": [
+    {
+      "id": "a-0",
+      "kwargs": {
+        "state": ""
+      },
+      "expected": ""
+    },
+    {
+      "id": "a-1",
+      "kwargs": {
+        "state": "...."
+      },
+      "expected": "...."
+    },
+    {
+      "id": "a-2",
+      "kwargs": {
+        "state": "L...."
+      },
+      "expected": "L...."
+    },
+    {
+      "id": "a-3",
+      "kwargs": {
+        "state": "....R"
+      },
+      "expected": "....R"
+    },
+    {
+      "id": "a-4",
+      "kwargs": {
+        "state": "R..L..R...L."
+      },
+      "expected": "RRLL..RR.LL."
+    }
+  ]
+}
